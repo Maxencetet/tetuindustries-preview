@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fiche boutique — Studio — Tetu Industries</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../data.js"></script>
+<script src="../app.js" defer></script>
+</head>
+<body class="app studio" data-space="studio">
+<div class="preview-banner" role="note"><div class="wrap">Version de relecture — non indexée, ce n’est pas le site officiel.</div></div>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/logo-ti-noir-68.png" alt="" width="34" height="38"><span>Tetu Industries</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="site-nav" id="nav" aria-label="Liens"><ul>
+    <li><a href="../index.html">Voir la vitrine</a></li>
+    <li><a href="../ma-boutique/index.html">Vue client (Ma boutique)</a></li>
+    <li><a href="index.html" aria-current="page">Studio</a></li>
+  </ul></nav>
+</div></header>
+<div class="demo-banner" role="note"><div class="wrap"><strong>Démonstration</strong> — données fictives, aucun client réel.</div></div>
+<div class="space-bar" data-private hidden><div class="wrap"><span><b>Studio</b> · Espace interne</span><span><button type="button" data-reset>Réinitialiser la démonstration</button> · <button type="button" data-logout>Quitter</button></span></div></div>
+<nav class="subnav" aria-label="Studio" data-private hidden><ul>
+  <li><a href="index.html">Vue d'ensemble</a></li>
+  <li><a href="demandes.html">Demandes</a></li>
+  <li><a href="a-valider.html">À valider</a></li>
+  <li><a href="boutique.html" aria-current="page">Fiches boutiques</a></li>
+</ul></nav>
+
+<main id="contenu"><div class="wrap">
+  <section class="gate" data-gate aria-label="Connexion"><p>Chargement…</p></section>
+  <div data-private hidden data-render="studio-shop">
+    <nav class="shop-pick" id="shop-pick" aria-label="Choisir une boutique"></nav>
+    <div class="page-head shop-head">
+      <div><h1 id="shop-name">Boutique</h1><p class="muted m-0">Exemple — données fictives</p></div>
+      <div id="shop-state"></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <section class="panel" aria-labelledby="h-fiche"><div class="panel-head"><h2 id="h-fiche">Fiche</h2></div><dl class="dl" id="shop-dl"></dl></section>
+        <section class="panel" aria-labelledby="h-et"><div class="panel-head"><h2 id="h-et">Étapes</h2></div><ol class="timeline" id="shop-steps"></ol></section>
+        <section class="panel" aria-labelledby="h-rq"><div class="panel-head"><h2 id="h-rq">Demandes</h2><a href="demandes.html">File complète</a></div><div id="shop-req"></div></section>
+      </div>
+      <div>
+        <section class="panel" aria-labelledby="h-pay"><div class="panel-head"><h2 id="h-pay">Paiements</h2></div><div id="shop-pay"></div></section>
+        <section class="panel" aria-labelledby="h-vl"><div class="panel-head"><h2 id="h-vl">À valider</h2><a href="a-valider.html">Ouvrir</a></div><ul id="shop-val" class="m-0"></ul></section>
+        <section class="panel" aria-labelledby="h-dc"><div class="panel-head"><h2 id="h-dc">Documents</h2></div><ul class="docs" id="shop-docs"></ul></section>
+      </div>
+    </div>
+  </div>
+</div></main>
+<footer class="site-footer"><div class="wrap"><div class="footer-end plain"><span>Espace interne. Exemple — données fictives.</span><a href="../index.html">Vitrine</a></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demandes — Studio — Tetu Industries</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../data.js"></script>
+<script src="../app.js" defer></script>
+</head>
+<body class="app studio" data-space="studio">
+<div class="preview-banner" role="note"><div class="wrap">Version de relecture — non indexée, ce n’est pas le site officiel.</div></div>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/logo-ti-noir-68.png" alt="" width="34" height="38"><span>Tetu Industries</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="site-nav" id="nav" aria-label="Liens"><ul>
+    <li><a href="../index.html">Voir la vitrine</a></li>
+    <li><a href="../ma-boutique/index.html">Vue client (Ma boutique)</a></li>
+    <li><a href="index.html" aria-current="page">Studio</a></li>
+  </ul></nav>
+</div></header>
+<div class="demo-banner" role="note"><div class="wrap"><strong>Démonstration</strong> — données fictives, aucun client réel.</div></div>
+<div class="space-bar" data-private hidden><div class="wrap"><span><b>Studio</b> · Espace interne</span><span><button type="button" data-reset>Réinitialiser la démonstration</button> · <button type="button" data-logout>Quitter</button></span></div></div>
+<nav class="subnav" aria-label="Studio" data-private hidden><ul>
+  <li><a href="index.html">Vue d'ensemble</a></li>
+  <li><a href="demandes.html" aria-current="page">Demandes</a></li>
+  <li><a href="a-valider.html">À valider</a></li>
+  <li><a href="boutique.html">Fiches boutiques</a></li>
+</ul></nav>
+
+<main id="contenu"><div class="wrap">
+  <section class="gate" data-gate aria-label="Connexion"><p>Chargement…</p></section>
+  <div data-private hidden>
+    <div class="page-head page-head-row">
+      <div><h1>File des demandes clients</h1><p class="muted">Priorité fixée par Louis. Statuts : Reçue, Chez Eiffel, À valider par Max, Livrée.</p></div>
+      <span class="fict">Exemple — données fictives</span>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtres">
+      <div class="field"><label for="f-status">Statut</label><select id="f-status"><option value="">Tous</option></select></div>
+      <div class="field"><label for="f-client">Client</label><select id="f-client"><option value="">Tous</option></select></div>
+      <div class="field"><label for="f-prio">Priorité</label><select id="f-prio"><option value="">Toutes</option></select></div>
+      <div class="field only-mobile"><label for="f-sort">Trier par</label><select id="f-sort"><option value="prio">Priorité</option><option value="status">Statut</option><option value="received">Date de réception</option><option value="due">Échéance</option></select></div>
+      <button class="btn btn-small" type="button" id="f-reset">Effacer les filtres</button>
+    </div>
+    <p class="count" id="req-count" role="status"></p>
+    <div class="table-wrap stack-wrap"><table class="stack">
+      <thead><tr>
+        <th>N°</th><th>Client</th><th>Objet</th>
+        <th data-col="prio"><button type="button" data-sort="prio">Priorité</button></th>
+        <th data-col="status"><button type="button" data-sort="status">Statut</button></th>
+        <th>Bot en charge</th>
+        <th data-col="received"><button type="button" data-sort="received">Reçue le</button></th>
+        <th data-col="due"><button type="button" data-sort="due">Échéance</button></th>
+      </tr></thead>
+      <tbody id="req-body" data-render="studio-requests"></tbody>
+    </table></div>
+    <p class="hint">Cliquez sur un en-tête (ou choisissez « Trier par » sur mobile) pour trier ; une flèche indique la colonne active. Les demandes saisies depuis Ma boutique apparaissent ici avec la priorité « à définir ».</p>
+  </div>
+</div></main>
+<footer class="site-footer"><div class="wrap"><div class="footer-end plain"><span>Espace interne de démonstration. Données fictives.</span><a href="../index.html">Vitrine</a></div></div></footer>
+</body>
+</html>

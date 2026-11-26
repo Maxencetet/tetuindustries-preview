@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mes demandes — Ma boutique — Tetu Industries</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../data.js"></script>
+<script src="../app.js" defer></script>
+</head>
+<body class="app client" data-space="client">
+<div class="preview-banner" role="note"><div class="wrap">Version de relecture — non indexée, ce n’est pas le site officiel.</div></div>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/logo-ti-noir-68.png" alt="" width="34" height="38"><span>Tetu Industries</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="site-nav" id="nav" aria-label="Navigation principale"><ul>
+    <li><a href="../index.html">Accueil</a></li>
+    <li><a href="../portfolio.html">Portfolio</a></li>
+    <li><a href="../audit.html">Audit</a></li>
+    <li><a href="../rendez-vous.html">Rendez-vous</a></li>
+    <li><a href="index.html" aria-current="page">Ma boutique</a></li>
+  </ul></nav>
+</div></header>
+<div class="demo-banner" role="note"><div class="wrap"><strong>Démonstration</strong> — données fictives, aucun client réel.</div></div>
+<div class="space-bar" data-private hidden><div class="wrap"><span><b>Ma boutique</b> · Atelier Tilleul</span><span><span class="fict">Exemple — données fictives</span> <button type="button" data-logout>Se déconnecter</button></span></div></div>
+<nav class="subnav" aria-label="Ma boutique" data-private hidden><ul>
+  <li><a href="index.html">Tableau de bord</a></li>
+  <li><a href="demandes.html" aria-current="page">Mes demandes</a></li>
+  <li><a href="documents.html">Documents</a></li>
+  <li><a href="messages.html">Messages</a></li>
+</ul></nav>
+
+<main id="contenu"><div class="wrap">
+  <section class="gate" data-gate aria-label="Connexion"><p>Chargement…</p></section>
+  <div data-private hidden>
+    <div class="page-head page-head-row">
+      <div><h1>Mes demandes</h1><p class="muted">Une modification, une question, un ajout : écrivez-le ici, je m'en occupe.</p></div>
+      <a class="btn btn-primary" href="#nouvelle">Nouvelle demande</a>
+    </div>
+    <p class="hint mb-1">Statuts : Reçue, En cours, En relecture, Livrée.</p>
+    <div id="client-requests" data-render="client-requests"></div>
+
+    <section class="panel mt-3 mw-form" id="nouvelle" aria-labelledby="h-new">
+      <h2 id="h-new">Nouvelle demande</h2>
+      <form id="new-request-form">
+        <div class="field"><label for="req-object">Objet de la demande</label><input id="req-object" placeholder="Par exemple : changer la photo de l'accueil"></div>
+        <div class="field"><label for="req-detail">Détails (facultatif)</label><textarea id="req-detail"></textarea></div>
+        <button class="btn" type="submit">Envoyer la demande</button>
+        <p class="hint">Réponse sous 24 h ouvrées. Les demandes qui dépassent le forfait vous sont proposées sur devis.</p>
+      </form>
+    </section>
+  </div>
+</div></main>
+<footer class="site-footer"><div class="wrap"><div class="footer-end plain"><span>Démonstration : les demandes restent sur cet ordinateur.</span><span class="legal-links"><a href="../confidentialite.html">Confidentialité</a> · <a href="../studio/index.html">Studio</a></span></div></div></footer>
+</body>
+</html>

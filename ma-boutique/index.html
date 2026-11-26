@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ma boutique — Tetu Industries</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../data.js"></script>
+<script src="../app.js" defer></script>
+</head>
+<body class="app client" data-space="client">
+<div class="preview-banner" role="note"><div class="wrap">Version de relecture — non indexée, ce n’est pas le site officiel.</div></div>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/logo-ti-noir-68.png" alt="" width="34" height="38"><span>Tetu Industries</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="site-nav" id="nav" aria-label="Navigation principale"><ul>
+    <li><a href="../index.html">Accueil</a></li>
+    <li><a href="../portfolio.html">Portfolio</a></li>
+    <li><a href="../audit.html">Audit</a></li>
+    <li><a href="../rendez-vous.html">Rendez-vous</a></li>
+    <li><a href="index.html" aria-current="page">Ma boutique</a></li>
+  </ul></nav>
+</div></header>
+<div class="demo-banner" role="note"><div class="wrap"><strong>Démonstration</strong> — données fictives, aucun client réel.</div></div>
+<div class="space-bar" data-private hidden><div class="wrap"><span><b>Ma boutique</b> · Atelier Tilleul</span><span><span class="fict">Exemple — données fictives</span> <button type="button" data-logout>Se déconnecter</button></span></div></div>
+<nav class="subnav" aria-label="Ma boutique" data-private hidden><ul>
+  <li><a href="index.html" aria-current="page">Tableau de bord</a></li>
+  <li><a href="demandes.html">Mes demandes</a></li>
+  <li><a href="documents.html">Documents</a></li>
+  <li><a href="messages.html">Messages</a></li>
+</ul></nav>
+
+<main id="contenu">
+  <div class="wrap">
+    <section class="gate" data-gate aria-label="Connexion"><p>Chargement…</p><noscript><p>Cette page demande JavaScript pour la connexion simulée.</p></noscript></section>
+
+    <div data-private hidden>
+      <div class="page-head">
+        <h1>Bonjour, voici l'avancement de votre boutique.</h1>
+        <p class="muted">Tout ce qui a été fait, ce qui vient ensuite, et ce que j'attends de vous.</p>
+      </div>
+
+      <section class="panel" data-render="client-summary" aria-label="Résumé"></section>
+
+      <section aria-labelledby="h-valider">
+        <div class="panel-head"><h2 id="h-valider">À valider par vous</h2><span class="muted" data-count-validate></span></div>
+        <div id="validate-list" data-render="client-validations"></div>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel" aria-labelledby="h-etapes">
+          <div class="panel-head"><h2 id="h-etapes">Les étapes</h2><span class="muted small">Un livrable à chaque étape</span></div>
+          <ol class="timeline" data-render="steps"></ol>
+        </section>
+
+        <div>
+          <section class="panel" aria-labelledby="h-acces">
+            <div class="panel-head"><h2 id="h-acces">Accès à fournir</h2></div>
+            <ul class="access" data-render="access"></ul>
+            <p class="hint">Ne m'envoyez jamais de mot de passe par message. Je vous envoie une invitation.</p>
+          </section>
+          <section class="panel" aria-labelledby="h-dem">
+            <div class="panel-head"><h2 id="h-dem">Mes demandes</h2><a class="btn btn-small" href="demandes.html#nouvelle">Nouvelle demande</a></div>
+            <div data-render="client-requests" data-limit="3" id="client-requests"></div>
+            <p class="small mt-1 m-0"><a href="demandes.html">Toutes mes demandes</a></p>
+          </section>
+          <section class="panel" aria-labelledby="h-doc">
+            <div class="panel-head"><h2 id="h-doc">Derniers documents</h2></div>
+            <ul class="docs" data-render="docs" data-limit="3"></ul>
+            <p class="small mt-1 m-0"><a href="documents.html">Tous les documents</a> · <a href="messages.html">Écrire à Maxence</a></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-end plain"><span>Démonstration. Une question ? <a href="messages.html">Écrivez-moi</a>.</span><span class="legal-links"><a href="../confidentialite.html">Confidentialité</a> · <a href="../studio/index.html">Studio</a></span></div></div></footer>
+</body>
+</html>
