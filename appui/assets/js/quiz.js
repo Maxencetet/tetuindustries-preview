@@ -45,14 +45,14 @@
       '<p class="tag-s" id="qz-t" tabindex="-1"><span class="sr">Votre taille : </span>' + r.s + '</p><div class="tag-f"><span>équivalent FR ' + ta.fr + '</span><span>Tour ' + ta.tour + ' · Bonnet ' + ta.bonnet + '</span></div></div>' +
       (r.adv ? '<p class="adv">' + r.adv + '</p>' : '') +
       '<div class="offer"><p class="h3">' + esc(off) + '</p><label class="sr" for="qz-m">Votre e-mail (facultatif)</label><input class="field" id="qz-m" type="email" autocomplete="email" inputmode="email" placeholder="Votre e-mail (facultatif)">' +
-      '<label class="chk"><input type="checkbox" id="qz-c"><span>J\'accepte de recevoir mon code et les e-mails d\'Appui. Désinscription en un clic.</span></label><a class="ul on small" href="' + R + 'legal/confidentialite.html">Confidentialité</a>' +
-      '<a class="btn btn-buy btn-full" data-see href="' + R + 'produit.html?taille=' + r.s + '">Voir le modèle en ' + r.s + '</a><p class="ok" role="status" data-ok></p></div></div>' +
+      '<label class="chk"><input type="checkbox" id="qz-c"><span>J\'accepte de recevoir mon code et les e-mails d\'Appui. Désinscription en un clic.</span></label><a class="ul on small" href="' + U.r('legal/confidentialite.html') + '">Confidentialité</a>' +
+      '<a class="btn btn-buy btn-full" data-see href="' + U.r('produit.html') + '?taille=' + r.s + '">Voir le modèle en ' + r.s + '</a><p class="ok" role="status" data-ok></p></div></div>' +
       foot('Selon vos réponses', '<button type="button" class="ey ul on" data-restart>Refaire</button>');
   }
   function nofit() {
     return top('Votre résultat') + '<div class="qz-b"><p class="ey mute">Bonnets A et B</p><h2 class="qz-q" id="qz-t">Ce modèle n\'est pas <em>adapté</em> à votre taille.</h2>' +
       '<p>Ce modèle est conçu pour les bonnets A et B, du tour ' + MIN + ' au ' + MAX + '. Nous préférons vous le dire plutôt que de vous proposer une taille qui ne vous irait pas.</p>' +
-      '<div class="qz-row" style="margin-top:32px;justify-content:flex-start;flex-wrap:wrap"><button type="button" class="btn btn-ink" data-restart>Refaire le quiz</button><a class="ul on small tl" href="' + R + 'guide-des-tailles.html" data-guide-open>Voir le guide des tailles</a></div></div>' +
+      '<div class="qz-row" style="margin-top:32px;justify-content:flex-start;flex-wrap:wrap"><button type="button" class="btn btn-ink" data-restart>Refaire le quiz</button><a class="ul on small tl" href="' + U.r('guide-des-tailles.html') + '" data-guide-open>Voir le guide des tailles</a></div></div>' +
       foot('Selon vos réponses', '<span class="ey">Tenir sans serrer</span>');
   }
   function show(h, step) {

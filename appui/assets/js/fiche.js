@@ -69,7 +69,7 @@
 
     // JSON-LD Product (sans aggregateRating, sans composition chiffrée, sans prix si null)
     var ld = { '@context': 'https://schema.org', '@type': 'Product', name: P.nom, description: P.accroche, brand: { '@type': 'Brand', name: 'Appui' },
-      image: P.galerie.map(function (g) { return new URL('assets/img/produit/' + g.image + '-' + APPUI_IMG[g.image].widths.slice(-1)[0] + '.jpg', location.href).href; }),
+      image: P.galerie.map(function (g) { return new URL(U.a('assets/img/produit/' + g.image + '-' + APPUI_IMG[g.image].widths.slice(-1)[0] + '.jpg'), location.href).href; }),
       color: cols.map(function (c) { return c.nom; }).join(', '), size: P.tailles.map(function (t) { return t.id; }).join(', ') };
     if (C.prix != null) ld.offers = { '@type': 'Offer', price: String(C.prix), priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: location.href.split('?')[0] };
     var s = d.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); d.head.appendChild(s);

@@ -28,7 +28,7 @@
     return '<p>' + br(a.t) + '</p>';
   }
   function item(a, i) {
-    var ph = (a.ph || []).map(function (p, j) { return '<button type="button" data-lb="' + esc(R + p) + '" aria-label="Agrandir la photo cliente ' + (j + 1) + '"><img src="' + esc(R + p) + '" width="72" height="72" loading="lazy" decoding="async" alt=""></button>'; }).join('');
+    var ph = (a.ph || []).map(function (p, j) { return '<button type="button" data-lb="' + esc(U.a(p)) + '" aria-label="Agrandir la photo cliente ' + (j + 1) + '"><img src="' + esc(U.a(p)) + '" width="72" height="72" loading="lazy" decoding="async" alt=""></button>'; }).join('');
     return '<li><p class="rnote">' + a.n + ' sur 5</p><p class="rmeta">' + meta(a) + '</p><div class="rtxt">' + body(a) + '</div>' + (ph ? '<div class="rph">' + ph + '</div>' : '') + '</li>';
   }
 

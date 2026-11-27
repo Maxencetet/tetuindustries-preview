@@ -1,9 +1,14 @@
 /* APPUI · socle commun : images, données, panier, calques (menu, guide, tiroir), révélations. Vanilla, aucune lib. */
 (function () {
+  (window.APPUI_OVR || []).forEach(function (f) { try { f(window.APPUI); } catch (e) {} }); /* surcharges du thème Shopify (réglages, metafields) */
   var A = window.APPUI, C = A.config, P = A.produit, IMG = window.APPUI_IMG || {};
   var d = document, R = d.documentElement.getAttribute('data-root') || '';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var U = window.APPUI_UI = { root: R, RM: RM };
+  /* Hooks thème Shopify : assets à plat (asset_url) et routes. Absents = preview statique. */
+  var AB = window.APPUI_ASSET_BASE, RT = window.APPUI_ROUTES || {};
+  U.a = function (f) { return AB ? AB + f.replace(/^assets\/img\/produit\//, 'p-').replace(/^assets\/img\/avis\//, 'av-').replace(/^assets\/img\//, '') : R + f; };
+  U.r = function (p) { return RT[p] || R + p; };
   function $(s, c) { return (c || d).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -19,7 +24,7 @@
   U.coloris = function (id) { for (var i = 0; i < P.coloris.length; i++) if (P.coloris[i].id === id) return P.coloris[i]; return null; };
 
   /* Images : <picture> avif/webp/jpg, srcset, width/height, ?v= ; jamais au-delà de la largeur native */
-  function url(n, w, e) { return R + 'assets/img/produit/' + n + '-' + w + '.' + e + '?v=' + IMG[n].v; }
+  function url(n, w, e) { return U.a('assets/img/produit/' + n + '-' + w + '.' + e) + (AB ? '' : '?v=' + IMG[n].v); }
   function set(n, e) { return IMG[n].widths.map(function (w) { return url(n, w, e) + ' ' + w + 'w'; }).join(', '); }
   function sources(n, sizes, media) {
     var m = IMG[n], a = media ? ' media="' + media + '"' : '', wh = ' width="' + m.w + '" height="' + m.h + '"';
@@ -150,7 +155,7 @@
   };
   function cartHTML(page) {
     var c = get(), S = C.seuil_livraison_offerte;
-    if (!c.length) return '<div class="empty"><p class="ey mute">Votre panier</p><h2 class="d3" style="margin-top:12px">Rien pour <em>l\'instant</em>.</h2><p>Un seul modèle, deux coloris, huit tailles. Commencez par la vôtre.</p><a class="btn btn-buy" href="' + R + 'produit.html">Choisir ma taille</a><p style="margin-top:20px"><button type="button" class="ul on" data-quiz-open>Trouvez votre taille</button></p></div>';
+    if (!c.length) return '<div class="empty"><p class="ey mute">Votre panier</p><h2 class="d3" style="margin-top:12px">Rien pour <em>l\'instant</em>.</h2><p>Un seul modèle, deux coloris, huit tailles. Commencez par la vôtre.</p><a class="btn btn-buy" href="' + U.r('produit.html') + '">Choisir ma taille</a><p style="margin-top:20px"><button type="button" class="ul on" data-quiz-open>Trouvez votre taille</button></p></div>';
     var tot = C.prix == null ? null : c.reduce(function (s, l) { return s + l.q * C.prix; }, 0), h = '<ul>';
     c.forEach(function (l) {
       var co = U.coloris(l.c) || P.coloris[0], ta = U.taille(l.t) || {};
@@ -161,7 +166,7 @@
     h += '</ul><div class="ctot"><div class="kv"><span class="ey">Sous-total</span>' + (tot == null ? '<span class="price na">Prix à confirmer</span>' : '<span class="price">' + eur(tot) + '</span>') + '</div>';
     if (S != null) h += '<p class="prog">' + (tot == null ? 'Livraison offerte dès ' + eur(S) + '.' : tot >= S ? 'La livraison vous est offerte.' : 'Plus que ' + eur(S - tot) + ' pour la livraison offerte.') + '</p>';
     h += '<p class="small mute" style="margin-bottom:16px">' + esc(U.delai()) + '. Retours ' + C.retours_jours + ' jours.</p><button type="button" class="btn btn-buy btn-full" data-checkout>Passer commande</button><p class="ok" role="status" data-co-msg></p>' +
-      (page ? '' : '<p style="margin-top:14px;text-align:center"><a class="ul small" href="' + R + 'panier.html">Voir le panier</a></p>') + '</div>';
+      (page ? '' : '<p style="margin-top:14px;text-align:center"><a class="ul small" href="' + U.r('panier.html') + '">Voir le panier</a></p>') + '</div>';
     return h;
   }
   function renderAll() { $$('[data-cart]').forEach(function (e) { e.innerHTML = cartHTML(e.getAttribute('data-cart') === 'page'); }); }
@@ -185,9 +190,9 @@
   /* Menu mobile */
   function openMenu(btn) {
     var items = [['produit.html', 'Le Seconde-peau'], ['index.html#coloris', 'Coloris'], ['guide-des-tailles.html', 'Guide des tailles'], ['a-propos.html', 'Notre histoire'], ['collection.html', 'Les soutiens-gorge']];
-    var e = mk('<div class="menu-top"><a class="logo" href="' + R + 'index.html"><img src="' + R + 'assets/img/logo-appui.svg" width="396" height="126" alt="Appui, accueil"></a><button type="button" class="x" data-close aria-label="Fermer le menu"></button></div>' +
+    var e = mk('<div class="menu-top"><a class="logo" href="' + U.r('index.html') + '"><img src="' + U.a('assets/img/logo-appui.svg') + '" width="396" height="126" alt="Appui, accueil"></a><button type="button" class="x" data-close aria-label="Fermer le menu"></button></div>' +
       '<nav aria-label="Menu" id="mn-t"><ol>' + items.map(function (i) { return '<li><a href="' + R + i[0] + '">' + i[1] + '</a></li>'; }).join('') + '<li><button type="button" data-quiz-open>Trouvez votre taille</button></li></ol></nav>' +
-      '<div class="menu-foot"><a class="ey tl ul" href="' + R + 'faq.html">Questions fréquentes</a><a class="ey tl ul" href="' + R + 'contact.html">Contact</a><p class="small mute">Pensé pour les bonnets A et B.</p></div>', 'menu', 'mn-t');
+      '<div class="menu-foot"><a class="ey tl ul" href="' + U.r('faq.html') + '">Questions fréquentes</a><a class="ey tl ul" href="' + U.r('contact.html') + '">Contact</a><p class="small mute">Pensé pour les bonnets A et B.</p></div>', 'menu', 'mn-t');
     e.setAttribute('aria-label', 'Menu'); e.removeAttribute('aria-labelledby');
     btn.setAttribute('aria-expanded', 'true');
     var L = U.layer(e, { opener: btn, veil: false, anim: false, onClose: function () { btn.setAttribute('aria-expanded', 'false'); } });
@@ -199,7 +204,7 @@
   d.addEventListener('click', function (e) {
     var t = e.target.closest('[data-guide-open],[data-cart-open],[data-menu-open],[data-quiz-open]'); if (!t) return;
     e.preventDefault();
-    if (t.hasAttribute('data-quiz-open')) { if (U.openQuiz) U.openQuiz(t); else location.href = R + 'index.html?popup=open'; }
+    if (t.hasAttribute('data-quiz-open')) { if (U.openQuiz) U.openQuiz(t); else location.href = U.r('index.html') + '?popup=open'; }
     else if (t.hasAttribute('data-guide-open')) U.openGuide(t);
     else if (t.hasAttribute('data-cart-open')) U.openCart(t);
     else openMenu(t);
