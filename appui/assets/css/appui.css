@@ -166,7 +166,7 @@ html.no-ac .ac{display:none}
 .ly-bretelles{top:0;height:40.7%;transform:translate3d(0,calc(var(--e)*-26%),0)}
 .ly-bonnets{top:39.5%;height:49.1%}
 .ly-bande{top:87.5%;height:12.5%;transform:translate3d(0,calc(var(--e)*110%),0)}
-.call{position:absolute;display:flex;align-items:center;gap:8px;font:500 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.28;transition:opacity .35s}
+.call{position:absolute;display:flex;align-items:center;gap:8px;font:500 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7;transition:opacity .35s}
 .call::before{content:"";width:28px;height:1px;background:currentColor}
 .call.on{opacity:1;color:var(--garance)}
 .c-bretelles{top:6%;right:-2%;transform:translate3d(0,calc(var(--e)*-60%),0)}
