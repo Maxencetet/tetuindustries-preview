@@ -553,6 +553,22 @@
   }
 
   /* ---------- Formulaire d'accès anticipé / footer ---------- */
+  /* Formulaires des pages contact / suivi : simulation uniquement */
+  function initDemoForms() {
+    $$('form[data-demo-form]').forEach(function (f) {
+      var msg = $('.form-msg', f);
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (msg) {
+          msg.classList.remove('is-err');
+          msg.classList.add('is-ok');
+          msg.textContent = 'C’EST NOTÉ. (DÉMO' + NNBSP + ': RIEN N’EST ENVOYÉ.)';
+        }
+        f.reset();
+      });
+    });
+  }
+
   function initSignupForms() {
     $$('form[data-signup]').forEach(function (f) {
       var input = $('input', f), msg = $('.form-msg', f), allowPhone = f.dataset.signup === 'both';
@@ -601,5 +617,6 @@
   initCuts();
   initPopup();
   initSignupForms();
+  initDemoForms();
   window.addEventListener('storage', function (e) { if (e.key === S.storageKey) { Cart.load(); doc.dispatchEvent(new CustomEvent('cart:change')); } });
 })();

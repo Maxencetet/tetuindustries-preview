@@ -830,3 +830,41 @@ a.logo:hover b { color: var(--papier); }
 .concept-banner a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .countdown-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; }
 .countdown__note { max-width: 100%; color: var(--papier, #F2F2EE); line-height: 1.35; white-space: normal; }
+
+
+/* ---------- Pages de contenu (à propos, FAQ, contact, légal) ---------- */
+.doc-page { padding: 0; }
+.doc-hero { padding: var(--pad); border-bottom: var(--rule); display: grid; gap: 20px; }
+.doc-hero .meta { color: var(--beton); }
+.doc-hero h1 { font-size: clamp(52px, 12vw, 160px); line-height: .8; letter-spacing: -.04em; max-width: 14ch; }
+.doc-hero .lead { font-size: clamp(16px, 1.6vw, 20px); max-width: 46ch; color: var(--papier); }
+.doc-body { max-width: 920px; }
+.doc-body .cell h2 { font-size: clamp(28px, 4vw, 48px); line-height: .9; margin-bottom: 16px; }
+.doc-body .cell p, .doc-body .cell li { max-width: 62ch; }
+.doc-body .cell p + p, .doc-body .cell ul { margin-top: 12px; }
+.doc-body .cell ul { padding-left: 0; }
+.doc-body .cell li { padding-left: 1.2em; position: relative; margin-top: 6px; }
+.doc-body .cell li::before { content: "→"; position: absolute; left: 0; color: var(--signal); }
+.doc-note { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--beton); margin-top: 24px; }
+.faq-list { border-top: var(--rule); }
+.faq-list details { border-bottom: var(--rule); }
+.faq-list summary {
+  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline;
+  gap: 16px; padding: 20px var(--pad); font-size: clamp(16px, 2vw, 22px); font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "[+]"; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: var(--signal); flex: none; }
+.faq-list details[open] summary::after { content: "[−]"; }
+.faq-list .faq-a { padding: 0 var(--pad) 28px; max-width: 62ch; color: var(--papier); }
+.size-block { overflow-x: auto; }
+.size-block table { min-width: 520px; font-variant-numeric: tabular-nums; }
+.size-block th, .size-block td { padding: 10px 14px; text-align: left; border-bottom: var(--rule); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.size-block th { color: var(--beton); font-weight: 600; }
+.contact-form { display: grid; gap: 0; }
+.contact-form label { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 16px 0 8px; color: var(--beton); }
+.contact-form .input, .contact-form textarea {
+  width: 100%; min-height: 56px; padding: 12px 16px; background: var(--noir); border: var(--bw) solid var(--papier);
+  color: var(--papier); font: inherit; border-radius: 0;
+}
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-form .btn { margin-top: 20px; min-width: 220px; }
