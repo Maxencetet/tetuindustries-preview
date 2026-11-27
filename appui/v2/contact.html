@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Contact — Appui</title>
+<meta name="description" content="Écrire à Appui : une question de taille, de commande, d'échange ou de retour.">
+<meta name="theme-color" content="#140E0C">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="contact" data-cursor>
+<div id="site-header"></div>
+
+<main id="main">
+<div class="page-head"><div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+  <span class="label">Contact</span>
+  <h1 class="h1">Une question ? <em>Écrivez-nous.</em></h1>
+  <p class="lead">Réponse <span data-cfg="delai_reponse">sous 48 h ouvrées</span>. Pour une taille, le <a class="link" href="trouver-ma-taille.html">quiz</a> répond en deux minutes ; pour un retour, le <a class="link" href="retractation.html">formulaire de rétractation</a> est en ligne.</p>
+</div></div>
+<div class="wrap" style="padding-bottom:120px"><div style="max-width:820px">
+  <form class="calc" id="ct-form" novalidate>
+    <div class="form-grid form-grid--2">
+      <div class="field"><label for="ct-n">Prénom</label><input class="input" id="ct-n" name="n" autocomplete="given-name"></div>
+      <div class="field"><label for="ct-m">E-mail</label><input class="input" id="ct-m" name="m" type="email" autocomplete="email" required></div>
+      <div class="field full"><label for="ct-s">Sujet</label><select class="select input" id="ct-s" name="s"><option>Ma taille</option><option>Ma commande</option><option>Un échange ou un retour</option><option>Autre</option></select></div>
+      <div class="field full"><label for="ct-t">Message</label><textarea class="textarea" id="ct-t" name="t" required></textarea></div>
+    </div>
+    <p class="form-error" id="ct-err" role="alert" style="margin-top:10px"></p>
+    <button class="btn btn--primary magnetic" type="submit" style="margin-top:12px">Envoyer</button>
+    <p class="form-note" style="margin-top:12px">Vos données servent uniquement à vous répondre. <a href="confidentialite.html">Confidentialité</a>. Prototype : rien n'est envoyé.</p>
+  </form>
+  <p class="small muted" style="margin-top:24px" data-if="email">Ou directement : <span data-cfg="email"></span></p></div>
+</div>
+</main>
+
+<div id="site-footer"></div>
+<div class="grain" aria-hidden="true"></div>
+<script src="assets/js/logo.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/sizing.js"></script>
+<script src="assets/js/app.js"></script>
+<script>APPUI.init();</script>
+<script>(function(){var f=document.getElementById("ct-form");f.addEventListener("submit",function(e){e.preventDefault();var m=f.m,t=f.t,ok=/^\S+@\S+\.\S+$/.test(m.value)&&t.value.trim();m.setAttribute("aria-invalid",String(!/^\S+@\S+\.\S+$/.test(m.value)));if(!ok){document.getElementById("ct-err").textContent="Indiquez votre e-mail et votre message.";return;}f.innerHTML='<p class="h3">Merci, c\'est noté.</p><p class="muted" style="margin-top:10px">Prototype : aucun message n\'est réellement envoyé.</p>';});})();</script>
+</body>
+</html>

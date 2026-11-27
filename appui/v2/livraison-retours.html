@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Livraison et retours — Appui</title>
+<meta name="description" content="Livraison en France métropolitaine, délai réel affiché et daté. Échange de taille, retours, hygiène et rétractation en ligne : tout est écrit.">
+<meta name="theme-color" content="#140E0C">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="livraison-retours" data-cursor>
+<div id="site-header"></div>
+
+<main id="main">
+
+  <div class="proto-note" role="note"><div class="wrap"><strong>À relire</strong><span>À relire et compléter par Max : transporteur, adresse de retour, prise en charge des frais de retour. Faire valider par un juriste.</span></div></div>
+
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Livraison et retours</span></nav>
+      <span class="label">Aide · Livraison et retours</span>
+      <h1 class="h1">Le vrai délai, <em>et le bon retour</em></h1>
+      <p class="lead">Nous affichons le délai le plus long que nous constatons, pas le plus court. Et si la taille ne va pas, on cherche la bonne avec vous.</p>
+      <ul class="lr-resume">
+        <li><strong><span data-cfg="delai_court">7 à 12 j ouvrés</span></strong><span>De la commande à votre boîte aux lettres, préparation comprise.</span></li>
+        <li><strong>Offerte dès <span data-cfg="seuil">60 €</span></strong><span>Sinon <span data-cfg="frais">4,90 €</span> TTC. France métropolitaine.</span></li>
+        <li><strong><span data-cfg="echange">14 jours</span></strong><span>Pour changer d'avis<span data-if="echange_taille"> ou de taille</span>, à compter de la réception.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap layout-side">
+    <nav class="toc" aria-label="Sommaire">
+      <a href="#delais">Délais de livraison</a>
+      <a href="#frais">Frais et zone</a>
+      <a href="#colis">Le colis</a>
+      <a href="#echange">Échange de taille</a>
+      <a href="#retour">Retour et rétractation</a>
+      <a href="#hygiene">Hygiène : ce qui est exclu</a>
+      <a href="#remboursement">Remboursement</a>
+      <a href="#probleme">Colis abîmé ou erreur</a>
+    </nav>
+    <div class="prose">
+      <h2 id="delais" style="margin-top:0">Délais de livraison</h2>
+      <p>Votre commande part en deux temps.</p>
+      <ol class="steps">
+        <li><strong>Préparation : <span data-cfg="prep">3 jours ouvrés</span> au plus.</strong> Votre commande est contrôlée, emballée, puis remise au transporteur. Vous recevez alors un e-mail avec le numéro de suivi.</li>
+        <li><strong>Transport : le reste du délai.</strong> Le colis voyage jusqu'à vous.</li>
+      </ol>
+      <p><strong>Total : <span data-cfg="delai">7 à 12 jours ouvrés</span></strong> entre la commande et la réception. Les jours ouvrés vont du lundi au vendredi, hors jours fériés. La borne haute, c'est notre pire cas réaliste, pas une moyenne flatteuse. La date estimée est affichée sur la fiche produit et dans le panier. Ces délais seront confirmés après une commande test chez le fournisseur <span class="ac">à confirmer</span></p>
+      <p>Si un colis prend du retard, nous vous écrivons avant que vous ayez à nous le demander.</p>
+
+      <h2 id="frais">Frais et zone de livraison</h2>
+      <div class="table-wrap">
+        <table class="size-table size-table--compact">
+          <caption>Frais de livraison, prix TTC</caption>
+          <thead><tr><th scope="col">Montant de la commande</th><th scope="col">Frais</th><th scope="col">Délai total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Moins de <span data-cfg="seuil">60 €</span></th><td><span data-cfg="frais">4,90 €</span></td><td><span data-cfg="delai_court">7 à 12 j ouvrés</span></td></tr>
+            <tr><th scope="row"><span data-cfg="seuil">60 €</span> et plus</th><td>Offerte</td><td><span data-cfg="delai_court">7 à 12 j ouvrés</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Nous livrons en <strong>France métropolitaine</strong> uniquement pour l'instant.</p>
+
+      <h2 id="colis">Le colis</h2>
+      <p data-if="colis_discret">Emballage neutre, sans le nom de la boutique ni la mention « lingerie » à l'extérieur. C'est prévu ; nous le confirmerons par écrit avec le fournisseur et sur une commande test <span class="ac">à confirmer</span></p>
+      <p>Dans le colis : une checklist d'essayage. Cinq points à vérifier devant le miroir, avant de retirer les étiquettes.</p>
+
+      <div data-if="echange_taille">
+      <h2 id="echange">Échange de taille</h2>
+      <p>Pas la bonne taille ? <strong>Dites-nous ce qui cloche : bande, bonnets, bretelles.</strong> On vous propose la bonne lettre. C'est un service commercial qui s'ajoute au droit de rétractation légal, il ne le remplace pas ; ses modalités sont à confirmer avec le fournisseur <span class="ac">à confirmer</span></p>
+      <ol class="steps">
+        <li>Essayez le soutien-gorge comme en cabine : sur une culotte, sans retirer les étiquettes, quelques minutes.</li>
+        <li>Écrivez-nous via le <a href="contact.html">formulaire de contact</a> (sujet « Taille ») avec votre numéro de commande et ce que vous constatez. Exemple : « la bande remonte dans le dos », « le bonnet baille en haut ».</li>
+        <li>Nous vous répondons sous 48 h ouvrées avec la taille conseillée, souvent la lettre voisine.</li>
+        <li>Vous renvoyez le premier article, et nous expédions la nouvelle taille.</li>
+      </ol>
+      <p>Un échange, c'est un retour suivi d'une nouvelle commande : le délai de livraison de la nouvelle taille est le même (<span data-cfg="delai">7 à 12 jours ouvrés</span>).</p>
+      </div>
+
+      <h2 id="retour">Retour et rétractation</h2>
+      <p>Vous disposez de <strong>14 jours à compter de la réception</strong> pour vous rétracter, sans avoir à vous justifier. Vous avez ensuite 14 jours pour nous renvoyer l'article.</p>
+      <p>Trois façons de nous le dire :</p>
+      <ul>
+        <li>la fonction en ligne, la plus simple : bouton ci-dessous ;</li>
+        <li>un message via le <a href="contact.html">formulaire de contact</a> ;</li>
+        <li>le <a href="cgv.html#formulaire">formulaire type de rétractation</a>, dans les CGV.</li>
+      </ul>
+      <div class="btns"><a class="btn btn--primary" href="retractation.html">Se rétracter en ligne</a><a class="btn btn--outline" href="cgv.html#formulaire">Formulaire type</a></div>
+      <h3>Qui paie le retour</h3>
+      <p data-if="!retour_offert">Les frais de renvoi sont <strong>à votre charge</strong>.</p><p data-if="retour_offert">Le retour est <strong>offert</strong> : nous vous envoyons l'étiquette.</p>
+      <h3>Où renvoyer</h3>
+      <p>L'adresse de retour, située dans l'Union européenne, figure dans l'accusé de réception de votre demande. Gardez la preuve de dépôt du colis.</p>
+
+      <h2 id="hygiene">Hygiène : ce qui est exclu, et seulement cela</h2>
+      <div class="box box--sable">
+        <p><strong>Le soutien-gorge est repris</strong> : non porté, avec ses étiquettes, dans son emballage d'origine si possible.</p>
+        <p><strong>La culotte assortie, livrée sous protection d'hygiène scellée</strong>, ne peut être ni reprise ni échangée <strong>une fois cette protection retirée</strong>. Tant que le scellé est intact, elle est reprise comme le reste.</p>
+      </div>
+      <p>C'est l'exception prévue par l'article L221-28, 5° du Code de la consommation : elle vise les biens descellés après la livraison qui ne peuvent être renvoyés pour des raisons d'hygiène. Elle ne s'applique pas au soutien-gorge.</p>
+      <p>Essayez une culotte par-dessus un sous-vêtement, sans ouvrir la protection, si vous hésitez sur la taille.</p>
+
+      <h2 id="remboursement">Remboursement</h2>
+      <p>Nous vous remboursons <strong>dans les 14 jours</strong> suivant le moment où vous nous avez informés de votre rétractation. Le montant comprend le prix des articles et les frais de livraison initiaux, au tarif standard.</p>
+      <p>Nous pouvons attendre d'avoir reçu l'article, ou la preuve de son expédition, pour rembourser. Le remboursement se fait avec le moyen de paiement utilisé lors de la commande.</p>
+      <p>Un article porté, lavé ou abîmé au-delà d'un essayage peut faire l'objet d'une retenue correspondant à sa dépréciation (article L221-23). L'essayer comme en cabine ne pose aucun problème.</p>
+
+      <h2 id="probleme">Colis abîmé, malfaçon ou erreur</h2>
+      <p>Carton écrasé ou ouvert : si vous êtes en présence du livreur, notez des réserves. Dans tous les cas, prenez une photo et écrivez-nous sous 48 h via le <a href="contact.html">formulaire de contact</a>.</p>
+      <p>Mauvais article, mauvaise taille ou mauvais coloris envoyé, ou malfaçon (maille, bord, bretelle) : nous prenons en charge le retour et le renvoi. Vous bénéficiez aussi de la garantie légale de conformité pendant 2 ans à compter de la livraison, et de la garantie des vices cachés pendant 2 ans à compter de leur découverte, détaillées dans les <a href="cgv.html#garanties">CGV</a>.</p>
+      <p>Un litige qui ne se règle pas avec nous ? Vous pouvez saisir gratuitement le <a href="cgv.html#mediation">médiateur de la consommation</a>.</p>
+    </div>
+  </div>
+
+</main>
+
+<div id="site-footer"></div>
+<div class="grain" aria-hidden="true"></div>
+<script src="assets/js/logo.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/sizing.js"></script>
+<script src="assets/js/app.js"></script>
+<script>APPUI.init();</script>
+
+</body>
+</html>

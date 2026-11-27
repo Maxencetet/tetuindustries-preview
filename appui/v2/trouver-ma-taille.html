@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Trouver ma taille — 2 minutes, 5 questions — Appui</title>
+<meta name="description" content="Le quiz Appui : deux mesures, cinq questions, votre taille du Seconde-peau (S à XXL), son équivalence tour de dos × bonnet et votre taille sœur.">
+<meta name="theme-color" content="#140E0C">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="quiz" data-cursor>
+<div id="site-header"></div>
+
+<main id="main">
+<div class="quiz">
+    <div class="quiz-ruler" id="q-ruler" role="progressbar" aria-label="Progression du quiz" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" style="--p:0%">
+      <div class="ruban"></div><div class="fill"></div><span class="cursor"></span>
+      <div class="marks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+    </div>
+    <div class="quiz-meta"><span id="q-count">Trouver ma taille</span><span id="q-time">≈ 2 min</span></div>
+    <form id="quiz" novalidate>
+      <div id="q-stage" aria-live="polite"></div>
+      <p class="quiz-err" id="q-err" role="alert"></p>
+      <div class="quiz-nav" id="q-nav" hidden>
+        <button class="btn btn--outline" type="button" id="q-back">Retour</button>
+        <button class="btn btn--primary magnetic" type="submit" id="q-next">Continuer</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<div class="grain" aria-hidden="true"></div>
+<script src="assets/js/logo.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/sizing.js"></script>
+<script src="assets/js/app.js"></script>
+<script>APPUI.init();</script>
+<script src="assets/js/pages/quiz.js"></script>
+</body>
+</html>
