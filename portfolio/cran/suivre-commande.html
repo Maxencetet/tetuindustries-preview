@@ -31,7 +31,29 @@ if (location.protocol !== 'file:') ['archivo-var', 'plexmono-400'].forEach(funct
     <button type="button" class="hcell hcell--cart d-2" data-open-cart data-cart-label aria-haspopup="dialog" aria-controls="cart" data-shuffle><span data-shuffle-txt>PANIER</span> <span class="cart-count tnum" data-cart-count>(0)</span></button>
   </nav>
 </header>
-
+<main id="main">
+<section class="doc-page">
+  <header class="doc-hero">
+    <p class="meta">AIDE — SUIVI</p>
+    <h1 class="wide">PAS DE COLIS.</h1>
+    <p class="lead up">CRAN/ est une maquette. Aucune commande n’est enregistrée, donc aucun suivi n’est possible. Le champ ci-dessous le rappelle, il n’interroge aucun transporteur.</p>
+  </header>
+  <div class="doc-body">
+    
+    <div class="g no-top">
+      <div class="cell span-4 d-6">
+        <form class="contact-form" data-demo-form novalidate>
+          <label for="s-id">Numéro de commande (démo)</label>
+          <input class="input" id="s-id" name="order" type="text" placeholder="CRAN-04-0000" required>
+          <button class="btn btn--signal" type="submit">CHERCHER (DÉMO) →</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="doc-note">Simulation : aucune commande n’existe. Maquette — projet conceptuel, Tetu Industries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 <footer class="site-footer">
   <div class="g">
     <div class="cell span-4 d-2" style="display:flex;flex-direction:column;gap:20px;justify-content:space-between">

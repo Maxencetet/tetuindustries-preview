@@ -31,7 +31,38 @@ if (location.protocol !== 'file:') ['archivo-var', 'plexmono-400'].forEach(funct
     <button type="button" class="hcell hcell--cart d-2" data-open-cart data-cart-label aria-haspopup="dialog" aria-controls="cart" data-shuffle><span data-shuffle-txt>PANIER</span> <span class="cart-count tnum" data-cart-count>(0)</span></button>
   </nav>
 </header>
-
+<main id="main">
+<section class="doc-page">
+  <header class="doc-hero">
+    <p class="meta">AIDE — CONTACT</p>
+    <h1 class="wide">NOUS ÉCRIRE</h1>
+    <p class="lead up">Une question de taille, un souci de drop, une idée ? Le formulaire est une simulation : rien n’est transmis, aucun message n’arrive quelque part.</p>
+  </header>
+  <div class="doc-body">
+    
+    <div class="g no-top">
+      <div class="cell span-4 d-5">
+        <form class="contact-form" data-demo-form novalidate>
+          <label for="c-name">Nom</label>
+          <input class="input" id="c-name" name="name" type="text" autocomplete="name" required>
+          <label for="c-email">E-mail</label>
+          <input class="input" id="c-email" name="email" type="email" autocomplete="email" required>
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" required maxlength="1000" placeholder="Écris ici. Rien ne partira."></textarea>
+          <button class="btn btn--signal" type="submit">ENVOYER (DÉMO) →</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="doc-note">Inscription et message simulés — aucune donnée n’est envoyée. Maquette — projet conceptuel, Tetu Industries.</p>
+      </div>
+      <div class="cell span-4 d-3">
+        <h2 class="wide">PARIS</h2>
+        <p>La marque est fictive. Il n’y a pas de boutique physique à visiter. L’heure affichée dans l’en-tête est celle de Paris, en direct.</p>
+        <p>Pour le projet réel (Tetu Industries), le rendez-vous se prend sur le site de l’agence, pas ici.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 <footer class="site-footer">
   <div class="g">
     <div class="cell span-4 d-2" style="display:flex;flex-direction:column;gap:20px;justify-content:space-between">
