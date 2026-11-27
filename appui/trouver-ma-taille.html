@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trouver ma taille — 2 minutes, 6 questions — Appui</title>
+<meta name="description" content="Le quiz Appui : deux mesures, six questions, une taille de soutien-gorge, une taille sœur et le modèle qui vous convient.">
+<meta name="theme-color" content="#F4EFE8">
+<!-- Partage : en production, og:image et og:url doivent être des URL absolues du domaine -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Appui">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Trouver ma taille — 2 minutes, 6 questions — Appui">
+<meta property="og:description" content="Le quiz Appui : deux mesures, six questions, une taille de soutien-gorge, une taille sœur et le modèle qui vous convient.">
+<meta property="og:image" content="assets/img/og-appui.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="quiz">
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="quiz">
+    <div class="quiz-ruler" id="q-ruler" role="progressbar" aria-label="Progression du quiz" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" style="--p:0%">
+      <div class="ruban"></div><div class="fill"></div><span class="cursor"></span>
+      <div class="marks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+    </div>
+    <div class="quiz-meta"><span id="q-count">Trouver ma taille</span><span id="q-time">≈ 2 min</span></div>
+    <form id="quiz" novalidate>
+      <div id="q-stage" aria-live="polite"></div>
+      <p class="quiz-err" id="q-err" role="alert"></p>
+      <div class="quiz-nav" id="q-nav" hidden>
+        <button class="btn btn--outline" type="button" id="q-back">Retour</button>
+        <button class="btn btn--dark" type="submit" id="q-next">Continuer <svg class="arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/sizing.js"></script>
+<script src="assets/js/app.js"></script>
+<script>APPUI.init();</script>
+<script src="assets/js/pages/quiz.js"></script>
+</body>
+</html>

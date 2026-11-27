@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensembles — soutien-gorge et culotte assortie — Appui</title>
+<meta name="description" content="Les ensembles Appui : le soutien-gorge et sa culotte assortie, avec un avantage ensemble sur la culotte.">
+<meta name="theme-color" content="#F4EFE8">
+<!-- Partage : en production, og:image et og:url doivent être des URL absolues du domaine -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Appui">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Ensembles — soutien-gorge et culotte assortie — Appui">
+<meta property="og:description" content="Les ensembles Appui : le soutien-gorge et sa culotte assortie, avec un avantage ensemble sur la culotte.">
+<meta property="og:image" content="assets/img/og-appui.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="ensembles">
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Ensembles</span></nav>
+      <span class="label">Ensembles · le soutien-gorge d'abord</span>
+      <h1 class="h1">Le soutien-gorge, <em>et sa culotte.</em></h1>
+      <p class="lead">On choisit d'abord le soutien-gorge, à la bonne taille. La culotte suit, en S à XL. <span data-if="ensemble">Achetée avec son soutien-gorge, elle bénéficie de l'avantage ensemble : <span data-cfg="ensemble">−10 %</span> sur la culotte, appliqué au panier.</span></p>
+    </div>
+  </header>
+  <section class="section"><div class="wrap" id="sets"></div></section>
+  <section class="section section--sable" id="culottes" aria-labelledby="cu-t"><div class="wrap">
+    <div class="section-head"><div><span class="label">Culottes assorties</span><h2 class="h2" id="cu-t" style="margin-top:14px">Seules, ou avec leur soutien-gorge.</h2></div><p class="lead">Livrées sous protection d'hygiène scellée. Reprises tant que le scellé est intact.</p></div>
+    <div class="grid-products" id="culottes-grid"></div>
+  </div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/sizing.js"></script>
+<script src="assets/js/app.js"></script>
+<script>APPUI.init();</script>
+<script>
+(function(){var A=APPUI,P=APPUI_PRODUCTS;
+var sets=P.filter(function(p){return p.culotte_assortie;});
+document.getElementById("sets").innerHTML=sets.map(function(b,i){var c=A.product(b.culotte_assortie);var img=b.galerie[0];
+return '<article class="split'+(i%2?' split--rev':'')+'" style="margin-bottom:96px"><figure class="split-media">'+(b.couleurs.some(function(x){return x.image==="ensemble-garance";})&&c.galerie[0]?'<img src="assets/img/ensemble-garance.webp" alt="'+A.esc(b.nom)+' et '+A.esc(c.nom)+' — visuel d\'exemple" width="864" height="1152" loading="lazy">':'<img src="'+A.img(img)+'" alt="'+A.esc(b.nom)+' — visuel d\'exemple" width="864" height="1152" loading="lazy">')+'<span class="badge badge--exemple">Visuel d\'exemple</span></figure>'+
+'<div class="split-text"><span class="label">Ensemble 0'+(i+1)+'</span><h2 class="h2">'+A.esc(b.nom)+' <em>&amp;</em> '+A.esc(c.nom)+'</h2><p class="lead">'+A.esc(b.metafields.description)+'</p><ul class="set-lines"><li><span>'+A.esc(b.nom)+' <span class="muted">· '+A.rangeTailles(b)+'</span></span><span class="price">'+A.fmt(b.prix)+'</span></li><li><span>'+A.esc(c.nom)+' <span class="muted">· S à XL</span></span><span class="price">'+A.fmt(c.prix)+'</span></li><li><span>Avantage ensemble sur la culotte</span><span class="price garance">−'+A.fmt(c.prix*APPUI_CONFIG.remises.ensemble_pct/100)+'</span></li></ul><div class="btns"><a class="btn btn--dark" href="produit.html?id='+b.id+'">Choisir le soutien-gorge</a><a class="btn btn--outline" href="produit.html?id='+c.id+'">Voir la culotte</a></div></div></article>';}).join("");
+document.getElementById("culottes-grid").innerHTML=P.filter(function(p){return p.type==="culotte";}).map(function(p){return A.card(p);}).join("");
+})();
+</script>
+</body>
+</html>

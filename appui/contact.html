@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Appui</title>
+<meta name="description" content="Une question de taille, de commande ou de retour ? Écrivez à Appui : réponse sous 48 h ouvrées.">
+<meta name="theme-color" content="#F4EFE8">
+<!-- Partage : en production, og:image et og:url doivent être des URL absolues du domaine -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Appui">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Contact — Appui">
+<meta property="og:description" content="Une question de taille, de commande ou de retour ? Écrivez à Appui : réponse sous 48 h ouvrées.">
+<meta property="og:image" content="assets/img/og-appui.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .ct-grid { display: grid; gap: 48px; padding: 48px 0 96px; }
+  @media (min-width: 900px) { .ct-grid { grid-template-columns: 7fr 4fr; gap: 80px; padding: 72px 0 128px; } }
+  .ct-side { display: grid; gap: 24px; align-content: start; }
+  .ct-short { border-top: 1px solid var(--encre); }
+  .ct-short a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .ct-short a:hover { color: var(--garance); }
+  .ct-short small { display: block; color: var(--gris); font-size: 13px; }
+  .ct-ok { padding: 24px; border: 1px solid var(--encre); background: var(--sable); }
+  .field .opt { text-transform: none; letter-spacing: 0; color: var(--gris); font-family: var(--sans); font-weight: 400; }
+  .input[aria-invalid="true"], .textarea[aria-invalid="true"], .select[aria-invalid="true"] { border-color: var(--garance); }
+</style>
+</head>
+<body data-page="contact">
+<div id="site-header"></div>
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+      <span class="label">Aide · Contact</span>
+      <h1 class="h1">Écrivez-nous, <em>on vous répond</em></h1>
+      <p class="lead">Une question de taille ? Donnez-nous vos deux mesures et ce qui cloche. Réponse sous 48 h ouvrées.</p>
+    </div>
+  </div>
+
+  <div class="wrap ct-grid">
+    <div>
+      <form id="contact-form" novalidate aria-describedby="ct-proto">
+        <div class="form-grid form-grid--2">
+          <div class="field"><label for="ct-nom">Nom</label><input class="input" id="ct-nom" name="nom" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="ct-email">E-mail</label><input class="input" id="ct-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="ct-cmd">N° de commande <span class="opt">(facultatif)</span></label><input class="input" id="ct-cmd" name="commande" type="text" inputmode="numeric" placeholder="#1001"></div>
+          <div class="field"><label for="ct-sujet">Sujet</label>
+            <select class="select" id="ct-sujet" name="sujet" required>
+              <option value="">Choisir un sujet</option>
+              <option value="taille">Taille</option>
+              <option value="commande">Commande</option>
+              <option value="retour">Retour ou échange</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          <div class="field full"><label for="ct-msg">Message</label><textarea class="textarea" id="ct-msg" name="message" required aria-describedby="ct-msg-hint"></textarea><p class="form-note" id="ct-msg-hint">Pour une question de taille : votre tour sous la poitrine, votre tour de poitrine, la taille que vous portez et ce qui ne va pas (bande, bonnet, bretelles).</p></div>
+          <div class="full">
+            <p class="form-error" id="ct-err" role="alert" hidden></p>
+            <button class="btn btn--primary" type="submit">Envoyer</button>
+            <p class="form-note" id="ct-proto" style="margin-top:12px">Prototype : rien n'est envoyé. Vos données servent uniquement à vous répondre, voir la <a class="link" href="confidentialite.html">politique de confidentialité</a>.</p>
+          </div>
+        </div>
+      </form>
+      <div class="ct-ok" id="ct-ok" hidden tabindex="-1">
+        <p class="h3">Message bien reçu.</p>
+        <p style="margin-top:8px">Nous vous répondons sous 48 h ouvrées. <strong>Prototype : rien n'est envoyé.</strong></p>
+        <p style="margin-top:16px"><button class="link" type="button" id="ct-again" style="min-height:44px">Écrire un autre message</button></p>
+      </div>
+    </div>
+
+    <aside class="ct-side" aria-label="Autres moyens de contact">
+      <div class="box" data-if="email">
+        <span class="label">Par e-mail</span>
+        <p style="margin-top:8px"><span data-cfg="email"></span></p>
+        <p class="small muted" style="margin-top:8px">Réponse sous 48 h ouvrées, du lundi au vendredi.</p>
+      </div>
+      <div>
+        <span class="label">Souvent, la réponse est ici</span>
+        <nav class="ct-short" aria-label="Raccourcis" style="margin-top:12px">
+          <a href="trouver-ma-taille.html"><span>Trouver ma taille<small>Le quiz, environ 2 minutes</small></span><span aria-hidden="true">→</span></a>
+          <a href="guide-des-tailles.html"><span>Guide des tailles<small>Se mesurer, tailles sœurs</small></span><span aria-hidden="true">→</span></a>
+          <a href="livraison-retours.html"><span>Livraison et retours<small>Délais, échange, rétractation</small></span><span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <p class="small muted">Adresse postale de l'éditeur : voir les <a class="link" href="mentions-legales.html">mentions légales</a>.</p>
+    </aside>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/sizing.js"></script>
+<script src="assets/js/app.js"></script>
+<script>APPUI.init();</script>
+<script>
+(function () {
+  var f = document.getElementById("contact-form"), err = document.getElementById("ct-err"), ok = document.getElementById("ct-ok");
+  var reEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var bad = [];
+    [["ct-nom", "votre nom"], ["ct-email", "un e-mail valide"], ["ct-sujet", "un sujet"], ["ct-msg", "votre message"]].forEach(function (x) {
+      var el = document.getElementById(x[0]), v = el.value.trim();
+      var invalid = !v || (x[0] === "ct-email" && !reEmail.test(v));
+      el.setAttribute("aria-invalid", invalid ? "true" : "false");
+      if (invalid) bad.push(x);
+    });
+    if (bad.length) {
+      err.textContent = "Il manque " + bad.map(function (x) { return x[1]; }).join(", ") + ".";
+      err.hidden = false;
+      document.getElementById(bad[0][0]).focus();
+      return;
+    }
+    err.hidden = true;
+    f.hidden = true; ok.hidden = false; ok.focus();
+  });
+  document.getElementById("ct-again").addEventListener("click", function () { f.reset(); ok.hidden = true; f.hidden = false; document.getElementById("ct-nom").focus(); });
+})();
+</script>
+</body>
+</html>
