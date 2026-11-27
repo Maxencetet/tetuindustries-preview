@@ -791,3 +791,11 @@ p.site-link small{color:var(--ink-3);font-size:.8rem}
 .s1 p,.s1 .step-out>span:first-child{color:var(--ink)}
 .step-out>span:first-child{color:#8E2409}
 .s4 .step-out>span:first-child{color:var(--verm-light)}
+/* À propos (27/11 18h) */
+.about{border-top:1.5px solid var(--ink)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.about-copy{display:grid;gap:1.2rem;font-size:1.05rem}
+.about-facts{display:flex;flex-wrap:wrap;gap:.6rem}
+.about-facts li{padding:.7rem 1rem;border:1.5px solid var(--ink);border-radius:var(--r-m);background:var(--paper-2);font-size:.9rem}
+.about-facts b{font-family:var(--f-display);font-weight:600;margin-right:.3em}
+@media (max-width:899px){.about-grid{grid-template-columns:1fr}}

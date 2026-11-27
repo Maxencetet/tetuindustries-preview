@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tableau de bord — Espace client (démo) — Tetu Industries</title>
+<meta name="description" content="Démo du tableau de bord client : projets en cours, actions attendues. Données fictives.">
+<link rel="icon" href="../assets/logos/favicon.png">
+<link rel="stylesheet" href="ec.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="demo-bar" role="note"><b>Démo</b><span>Données fictives · aucun vrai client, nom ni montant · rien n’est envoyé</span><a href="../ma-boutique.html">Comment ça marche en vrai</a></div>
+<div class="app">
+<aside class="side" aria-label="Espace client">
+  <div class="side-top">
+    <a class="brand" href="tableau-de-bord.html"><img src="../assets/logos/logo-ti-noir-68.png" width="28" height="30" alt="">Ma boutique</a>
+    <div class="side-proj"><small>Projet suivi · fictif</small><b>Maison Exemple</b></div>
+  </div>
+  <nav aria-label="Rubriques"><ul><li><a href="tableau-de-bord.html" aria-current="page"><span class="n">01</span>Tableau de bord</a></li><li><a href="projet.html"><span class="n">02</span>Projet et planning</a></li><li><a href="livrables.html"><span class="n">03</span>Livrables<span class="badge" aria-label="1 nouveau">1</span></a></li><li><a href="factures.html"><span class="n">04</span>Devis et factures</a></li><li><a href="messages.html"><span class="n">05</span>Messages et demandes<span class="badge" aria-label="1 nouveau">1</span></a></li></ul></nav>
+  <div class="side-foot">
+    <p class="small muted">Connecté·e : client@exemple.test <span class="fict">fictif</span></p>
+    <a href="index.html">Se déconnecter</a>
+    <a href="../index.html">← Le site v7b</a>
+  </div>
+</aside>
+<main class="main" id="contenu">
+<header class="top"><div><p class="crumb">Tableau de bord</p><h1>Bonjour. Voici <em>ce qui vous attend.</em></h1></div><p class="upd">Mis à jour le 24/11 à 18 h 10 (date fictive)</p></header>
+<section aria-labelledby="t-todo">
+  <h2 id="t-todo" class="sr-only">À faire de votre côté</h2>
+  <div class="card ink">
+    <div class="card-h"><p class="mono" style="color:var(--accent-on-ink)">À faire de votre côté · 2</p><span class="mono">Phase : design</span></div>
+    <ol class="todo-list" style="color:var(--ink)">
+      <li class="todo-item"><span class="todo-ic">1</span><div><h3>Valider la maquette de la page produit</h3><p class="small muted">Version 1, envoyée le 23/11. J’attends votre retour pour lancer l’intégration.</p></div><a class="btn pri sm" href="livrables.html#l-produit">Voir la maquette</a></li>
+      <li class="todo-item"><span class="todo-ic">2</span><div><h3>Envoyer les textes de la page « À propos »</h3><p class="small muted">Un document ou un e-mail suffit. Je m’occupe de la mise en forme.</p></div><a class="btn sm" href="messages.html">Répondre</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-proj">
+  <h2 id="t-proj">Vos projets</h2>
+  <div class="grid g3">
+    <a class="card proj" href="projet.html">
+      <div class="card-h" style="margin:0"><span class="st now">En cours</span><span class="mono muted">Étape 3 / 6</span></div>
+      <h3 style="font-size:1.2rem">Création de la boutique Maison Exemple</h3>
+      <dl class="kv"><dt>Formule</dt><dd>Formule exemple</dd><dt>Étape</dt><dd>Design</dd><dt>Prochaine étape</dt><dd>Intégration Shopify</dd><dt>Mise en ligne</dt><dd>semaine du 14/12 (fictif)</dd></dl>
+      <div><div class="prog"><i style="--p:42%"></i></div><div class="steps6" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="c"></span><span class=""></span><span class=""></span><span class=""></span></div></div>
+      <span class="small">Ouvrir le planning →</span>
+    </a>
+    <div class="card proj">
+      <div class="card-h" style="margin:0"><span class="st todo">À venir</span><span class="mono muted">Après mise en ligne</span></div>
+      <h3 style="font-size:1.2rem">Forfait évolution</h3>
+      <dl class="kv"><dt>Contenu</dt><dd>3 h de modifications par mois</dd><dt>Début</dt><dd>à la mise en ligne</dd></dl>
+      <p class="small muted">Optionnel. Rien ne démarre sans votre accord écrit.</p>
+    </div>
+    <div class="card proj">
+      <div class="card-h" style="margin:0"><span class="st done">Terminé</span><span class="mono muted">Octobre (fictif)</span></div>
+      <h3 style="font-size:1.2rem">Audit de la boutique actuelle</h3>
+      <p class="small">Rapport livré, 14 points relevés, 9 repris dans la nouvelle boutique.</p>
+      <a class="small" href="livrables.html#l-audit">Voir le rapport →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec grid g2">
+  <div class="card">
+    <div class="card-h"><h2>Nouveau depuis votre visite</h2></div>
+    <ul class="news">
+      <li><span class="mono muted">23/11</span><span>Maquette de la page produit déposée dans <a href="livrables.html">Livrables</a>.</span></li>
+      <li><span class="mono muted">21/11</span><span>Réponse à votre question sur les frais de livraison, dans <a href="messages.html">Messages</a>.</span></li>
+      <li><span class="mono muted">18/11</span><span>Maquette de l’accueil validée par vous. Merci.</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2>Accès à la boutique</h2><span class="st wait">Chez Max</span></div>
+    <p class="small">La boutique est en construction sur mon compte partenaire. Elle vous sera transférée à la mise en ligne&nbsp;: vous en deviendrez propriétaire.</p>
+    <p class="btn-row" style="margin-top:1rem"><a class="btn sm" href="projet.html#acces">Voir les accès</a><a class="btn sm" href="factures.html">Devis et factures</a></p>
+  </div>
+</section>
+
+</main>
+</div>
+<nav class="tabs" aria-label="Rubriques (mobile)"><a href="tableau-de-bord.html" aria-current="page"><span class="n">01</span>Accueil</a><a href="projet.html"><span class="n">02</span>Projet</a><a href="livrables.html"><span class="n">03</span>Livrables</a><a href="factures.html"><span class="n">04</span>Factures</a><a href="messages.html"><span class="n">05</span>Messages</a></nav>
+<script src="ec.js" defer></script>
+</body>
+</html>
