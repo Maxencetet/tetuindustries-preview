@@ -331,8 +331,9 @@
       else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
     }
   });
-  var onDesk = function () { if (mqDesktop.matches) closeMenu(false); };
-  if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', onDesk);
+  var mqMenu = w.matchMedia('(min-width: 1101px)');
+  var onDesk = function () { if (mqMenu.matches) closeMenu(false); };
+  if (mqMenu.addEventListener) mqMenu.addEventListener('change', onDesk);
 
   /* ---------------------------------------------------------
      Curseur custom (pointer: fine, hors reduced-motion)
