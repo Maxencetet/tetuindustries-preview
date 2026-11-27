@@ -174,6 +174,30 @@
     };
   }
 
+  /* ---------- Taille lettre S–XXL (mode par défaut, PIVOT) ----------
+     Correspondance À CONFIRMER : products.js → APPUI_LETTRES. Les plages en cm sont
+     DÉDUITES de la grille de référence ci-dessus (TABLE), pas mesurées sur le produit. */
+  function LET() { return window.APPUI_LETTRES || {}; }
+  function lettreDe(taille) {
+    var L = LET(), k; for (k in L) if (L[k].indexOf(taille) > -1) return k;
+    var t = parse(taille); if (!t) return null;
+    /* hors grille : lettre dont le volume moyen est le plus proche */
+    var best = null, d = 1e9, v = volume(t.dos, t.i);
+    for (k in L) L[k].forEach(function (x) { var q = parse(x), e = Math.abs(volume(q.dos, q.i) - v) + Math.abs(q.dos - t.dos) / 50; if (e < d) { d = e; best = k; } });
+    return best;
+  }
+  function lettreInfo(l) {
+    var tl = LET()[l]; if (!tl) return null;
+    var smin = 1e9, smax = 0, pmin = 1e9, pmax = 0;
+    tl.forEach(function (x) {
+      var q = parse(x), row = TABLE[q.dos]; if (!row) return;
+      var a = row.sous.split("–"), b = (row[bonnetLettre(q.i)] || "").split("–");
+      smin = Math.min(smin, +a[0]); smax = Math.max(smax, +a[1]);
+      if (b.length === 2) { pmin = Math.min(pmin, +b[0]); pmax = Math.max(pmax, +b[1]); }
+    });
+    return { lettre: l, tailles: tl, sous: smin + "–" + smax, poitrine: pmin + "–" + pmax };
+  }
+
   /* ---------- Taille mémorisée (localStorage ; cookie/metafield en production) ---------- */
   var KEY = "appui_taille";
   function lireTaille() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
@@ -183,6 +207,6 @@
   window.APPUI_SIZING = {
     PAS_BONNET: PAS_BONNET, BONNETS: BONNETS, DOS_DISPO: DOS_DISPO, TABLE: TABLE, INTL: INTL,
     calculer: calculer, soeurs: soeurs, recommander: recommander, parse: parse, bonnetLettre: bonnetLettre,
-    dispoDans: dispoDans, estIndispo: estIndispo, lireTaille: lireTaille, sauverTaille: sauverTaille, effacerTaille: effacerTaille
+    dispoDans: dispoDans, estIndispo: estIndispo, lettreDe: lettreDe, lettreInfo: lettreInfo, lireTaille: lireTaille, sauverTaille: sauverTaille, effacerTaille: effacerTaille
   };
 })();

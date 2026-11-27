@@ -60,7 +60,7 @@
 <script>APPUI.init();</script>
 <script>
 (function(){var A=APPUI,items=A.cart.items(),t=A.cart.totals(),el=document.getElementById("co-sum");
-if(!items.length){el.innerHTML='<p class="muted">Votre panier est vide.</p><p style="margin-top:12px"><a class="link" href="collection.html">Voir les soutiens-gorge</a></p>';return;}
+if(!items.length){el.innerHTML='<p class="muted">Votre panier est vide.</p><p style="margin-top:12px"><a class="link" href="produit.html?id=seconde-peau">Voir Le Seconde-peau</a></p>';return;}
 el.innerHTML='<ul class="cart-lines">'+items.map(function(x){var p=A.product(x.id);if(!p)return"";return '<li class="cart-line" style="grid-template-columns:1fr auto"><div><h3>'+A.esc(p.nom)+' × '+x.qty+'</h3><p class="meta"><strong>'+A.esc(x.taille)+'</strong> · '+A.esc(x.couleur)+'</p></div><p class="price">'+A.fmt(p.prix*x.qty)+'</p></li>';}).join("")+'</ul><div class="totals" style="margin-top:16px"><div><span>Sous-total</span><span class="mono">'+A.fmt(t.sous)+'</span></div>'+(t.remise?'<div class="garance"><span>Avantage ensemble</span><span class="mono">−'+A.fmt(t.remise)+'</span></div>':'')+'<div><span>Livraison</span><span class="mono">'+(t.port?A.fmt(t.port):"Offerte")+'</span></div><div class="total"><span>Total TTC</span><span class="mono">'+A.fmt(t.total)+'</span></div></div><p class="tiny muted">Livraison estimée '+A.livraison().texte+'.</p><button class="btn btn--primary btn--block" type="button" disabled aria-disabled="true" style="margin-top:16px">Payer via Shopify Checkout (inactif)</button>';
 })();
 </script>

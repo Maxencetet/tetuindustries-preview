@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'ensemble — Le Seconde-peau et sa culotte assortie — Appui</title>
+<meta name="description" content="Le Seconde-peau, soutien-gorge sans armature, et sa culotte assortie en option, avec un avantage ensemble sur la culotte.">
+<meta name="theme-color" content="#F4EFE8">
+<!-- Partage : en production, og:image et og:url doivent être des URL absolues du domaine -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Appui">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="L&#x27;ensemble — Le Seconde-peau et sa culotte assortie — Appui">
+<meta property="og:description" content="Le Seconde-peau, soutien-gorge sans armature, et sa culotte assortie en option, avec un avantage ensemble sur la culotte.">
+<meta property="og:image" content="assets/img/og-appui.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="ensembles">
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">L'ensemble</span></nav>
+      <span class="label">L'ensemble · le soutien-gorge d'abord</span>
+      <h1 class="h1">Le Seconde-peau, <em>et sa culotte.</em></h1>
+      <p class="lead">On choisit d'abord le soutien-gorge, à la bonne taille. La culotte assortie est une option, dans la même maille, de S à XXL. <span data-if="ensemble">Achetée avec Le Seconde-peau, elle bénéficie de l'avantage ensemble : <span data-cfg="ensemble">−10 %</span> sur la culotte, appliqué au panier.</span></p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <article class="split" id="set">
+        <figure class="split-media"><img src="assets/img/seconde-peau-grege.webp" alt="Le Seconde-peau, soutien-gorge seconde peau grège posé à plat — visuel d'exemple" width="750" height="1000" loading="lazy"><span class="badge badge--exemple">Visuel d'exemple</span></figure>
+        <div class="split-text">
+          <span class="label">L'ensemble</span>
+          <h2 class="h2">Le Seconde-peau <em>&amp;</em> sa culotte</h2>
+          <p class="lead" id="set-desc">Pas d'armature, pas de couture qui marque : une maille qui épouse, des bonnets moulés, une bande souple.</p>
+          <ul class="set-lines" id="set-lines"></ul>
+          <div class="btns"><a class="btn btn--dark" href="produit.html?id=seconde-peau">Choisir le soutien-gorge</a><a class="btn btn--outline" href="produit.html?id=culotte-seconde-peau" id="set-cu">Voir la culotte</a></div>
+          <p class="tiny muted" style="margin-top:16px">Prix, coloris, tailles et composition sont à confirmer avec le fournisseur. La culotte n'a pas encore de visuel : nous ne montrerons que de vraies photos.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section section--sable" aria-labelledby="cu-t"><div class="wrap">
+    <div class="section-head"><div><span class="label">La culotte assortie</span><h2 class="h2" id="cu-t" style="margin-top:14px">Seule, ou avec son soutien-gorge.</h2></div><p class="lead">Livrée sous protection d'hygiène scellée. Reprise tant que le scellé est intact. Tailles au tour de hanches : voir le <a class="link" href="guide-des-tailles.html#culottes">guide des tailles</a>.</p></div>
+  </div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/sizing.js"></script>
+<script src="assets/js/app.js"></script>
+<script>APPUI.init();</script>
+<script>
+(function () {
+  var A = APPUI, C = APPUI_CONFIG, b = A.product("seconde-peau"), c = b && b.culotte_assortie ? A.product(b.culotte_assortie) : null;
+  if (!b) return;
+  var AC = C.produit && C.produit.a_confirmer === false ? "" : ' <span class="badge badge--ac">À confirmer</span>';
+  document.getElementById("set-desc").textContent = b.metafields.description;
+  document.getElementById("set-lines").innerHTML =
+    "<li><span>" + A.esc(b.nom) + ' <span class="muted">· ' + A.rangeTailles(b) + '</span></span><span class="price">' + A.fmt(b.prix) + AC + "</span></li>" +
+    (c ? "<li><span>" + A.esc(c.nom) + ' <span class="muted">· ' + A.rangeTailles(c) + ' · option</span></span><span class="price">' + A.fmt(c.prix) + AC + "</span></li>" +
+      (C.remises.ensemble_pct > 0 ? '<li><span>Avantage ensemble sur la culotte</span><span class="price garance">−' + A.fmt(c.prix * C.remises.ensemble_pct / 100) + "</span></li>" : "") : "");
+  if (!c) document.getElementById("set-cu").hidden = true;
+})();
+</script>
+</body>
+</html>

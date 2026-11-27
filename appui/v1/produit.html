@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soutien-gorge — Appui</title>
+<meta name="description" content="Fiche produit Appui : maintien affiché, tour de dos et bonnet séparés, tableau en cm, délai de livraison daté.">
+<meta name="theme-color" content="#F4EFE8">
+<!-- Partage : en production, og:image et og:url doivent être des URL absolues du domaine -->
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Appui">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Soutien-gorge — Appui">
+<meta property="og:description" content="Fiche produit Appui : maintien affiché, tour de dos et bonnet séparés, tableau en cm, délai de livraison daté.">
+<meta property="og:image" content="assets/img/og-appui.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="produit">
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="wrap">
+    <div class="pdp" id="pdp"></div>
+  </div>
+
+  <section class="cons" id="cons" aria-labelledby="cons-t" hidden></section>
+
+  <section class="section" aria-labelledby="porte-t" id="porte-section">
+    <div class="wrap porte" id="porte"></div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="avis-t">
+    <div class="wrap">
+      <div class="avis-empty">
+        <div>
+          <span class="label muted">Avis vérifiés</span>
+          <h2 class="h3" id="avis-t" style="margin-top:14px">Pas encore d'avis sur ce modèle.</h2>
+          <p class="small muted" style="margin-top:14px">Les premiers avis vérifiés arriveront après les premières livraisons. Ils seront filtrables par taille et par bonnet. <a href="faq.html#avis">Nos règles de publication</a>.</p>
+        </div>
+        <dl class="avis-cols" aria-label="Ce que chaque avis indiquera">
+          <div><dt>Taille commandée</dt><dd>—</dd></div>
+          <div><dt>Taille habituelle</dt><dd>—</dd></div>
+          <div><dt>Ajustement bande</dt><dd>—</dd></div>
+          <div><dt>Ajustement bonnet</dt><dd>—</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sable" aria-labelledby="xs-t">
+    <div class="wrap">
+      <div class="section-head"><div><span class="label" id="xs-label">Les autres formes</span><h2 class="h2" id="xs-t" style="margin-top:14px">Vous aimerez aussi</h2></div><a class="link" href="collection.html">Tous les soutiens-gorge</a></div>
+      <div class="grid-products" id="cross-sell"></div>
+    </div>
+  </section>
+
+  <div class="sticky-atc" id="sticky-atc" aria-hidden="true">
+    <div><p class="n" id="sticky-n"></p><p class="s" id="sticky-s"></p></div>
+    <button class="btn btn--primary" type="button" id="sticky-btn" tabindex="-1">Ajouter</button>
+  </div>
+
+  <!-- Tiroir guide des tailles -->
+  <aside class="drawer drawer--wide" id="size-drawer" role="dialog" aria-modal="true" aria-labelledby="sd-t" aria-hidden="true">
+    <div class="drawer-head"><h2 id="sd-t">Guide des tailles</h2><button class="icon-btn" type="button" aria-label="Fermer le guide des tailles" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" width="22" height="22"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="drawer-body" id="sd-body"></div>
+  </aside>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/sizing.js"></script>
+<script src="assets/js/app.js"></script>
+<script>APPUI.init();</script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/pages/size-tools.js"></script>
+<script src="assets/js/pages/produit.js"></script>
+</body>
+</html>

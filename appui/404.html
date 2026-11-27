@@ -3,43 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Page introuvable — Appui</title>
-<meta name="description" content="Cette page n'existe pas.">
-<meta name="theme-color" content="#F4EFE8">
-<meta name="robots" content="noindex">
-<!-- Partage : en production, og:image et og:url doivent être des URL absolues du domaine -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Appui">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Page introuvable — Appui">
-<meta property="og:description" content="Cette page n&#x27;existe pas.">
-<meta property="og:image" content="assets/img/og-appui.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Cette page n'existe pas ou plus.">
+<meta name="theme-color" content="#140E0C">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body data-page="404">
+<body data-page="404" data-cursor>
 <div id="site-header"></div>
+
 <main id="main">
-  <section class="section"><div class="wrap" style="max-width:860px">
-    <p style="font:500 96px/1 var(--mono);letter-spacing:-.04em;color:var(--garance)">404</p>
-    <div class="ruban" aria-hidden="true" style="margin:24px 0 32px"></div>
-    <h1 class="h1">Cette page n'a pas trouvé <em>sa taille.</em></h1>
-    <p class="lead" style="margin:18px 0 32px">Le lien est peut-être ancien, ou mal recopié. Vous, en revanche, êtes au bon endroit.</p>
-    <div class="btns"><a class="btn btn--primary" href="trouver-ma-taille.html">Trouver ma taille</a><a class="btn btn--outline" href="collection.html">Voir les soutiens-gorge</a><a class="link" href="index.html">Accueil</a></div>
-  </div></section>
+<div class="nf"><div><div class="nf-mono" id="nf-mono" aria-hidden="true"></div><h1 class="h1">Cette page n'a pas trouvé <em>sa taille.</em></h1><p>Le lien est peut-être ancien ou mal recopié. Le Seconde-peau, lui, est toujours là.</p><div class="btns"><a class="btn btn--primary magnetic" href="index.html">Retour à l'accueil</a><a class="btn btn--outline" href="trouver-ma-taille.html">Trouver ma taille</a></div></div></div>
 </main>
+
 <div id="site-footer"></div>
+<div class="grain" aria-hidden="true"></div>
+<script src="assets/js/logo.js"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/products.js"></script>
 <script src="assets/js/sizing.js"></script>
 <script src="assets/js/app.js"></script>
 <script>APPUI.init();</script>
-
+<script>document.getElementById("nf-mono").innerHTML=APPUI.mono;</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
    APPUI — Réglages boutique (prototype)
 
    ⚠ TOUTES LES VALEURS CI-DESSOUS SONT DES VALEURS PAR DÉFAUT, À CONFIRMER PAR MAX
-     (fournisseur, commande test, Shopify Payments, comptable). Liste : ../../A-COMPLETER.md
+     (fournisseur, commande test, Shopify Payments, comptable). Liste : ../../../A-COMPLETER.md (copie v2 du config.js du prototype v1)
 
    Ce fichier est la SEULE source des engagements commerciaux affichés sur le site :
    bandeau d'annonce, panier, fiches, réassurance, accueil, FAQ, livraison & retours,
@@ -17,6 +17,19 @@
    ========================================================================== */
 window.APPUI_CONFIG = {
   devise: "€",
+
+  /* Produit héros (PIVOT-PRODUIT.md) — TOUT EST À CONFIRMER avec le fournisseur.
+     Référence marché observée : ~35 € TTC. Le badge « à confirmer » reste affiché
+     tant que a_confirmer vaut true. */
+  produit: {
+    prix: 35,                   // € TTC (à confirmer)
+    prix_culotte: 15,           // € TTC (option, à confirmer)
+    a_confirmer: true           // true = badges « à confirmer » visibles (prix, tailles, couleurs, composition, délais)
+  },
+
+  /* Tailles : "lettres" (S–XXL, avec équivalence tour de dos × bonnet) ou "dos_bonnet" (80A…).
+     La correspondance lettre → tailles FR est dans products.js (APPUI_LETTRES) : à confirmer. */
+  tailles: { mode: "lettres" },
 
   /* Livraison — À CONFIRMER après commande test chez le fournisseur.
      Règle : on affiche le PIRE CAS RÉALISTE (recherche.md §3.4). */

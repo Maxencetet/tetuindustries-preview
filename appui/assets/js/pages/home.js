@@ -1,30 +1,27 @@
-/* APPUI — Home */
+/* APPUI v2 — Accueil : scènes + sélecteur couleurs/tailles + calculateur inline */
 (function () {
-  var A = window.APPUI, P = window.APPUI_PRODUCTS;
-  var bras = P.filter(function (p) { return p.type === "soutien-gorge"; });
+  var A = window.APPUI, $ = A.$, $$ = A.$$, S = window.APPUI_SIZING;
+  A.sceneHero(); A.sceneEclate(); A.sceneMatiere(); A.sceneJournee();
 
-  var M = [
-    { n: 1, t: "Léger", d: "Pour la maison, le week-end. Souvent sans armature, du A au C." },
-    { n: 2, t: "Modéré", d: "Pour la journée. Il porte par en dessous, sans comprimer." },
-    { n: 3, t: "Ferme", d: "Toute la journée, bonnets D et plus. Bande large, côtés doublés." }
-  ];
-  document.getElementById("maintien-grid").innerHTML = M.map(function (m) {
-    var nb = bras.filter(function (p) { return p.maintien === m.n; }).length;
-    return '<a class="maintien-card" href="collection.html?maintien=' + m.n + '">' +
-      '<div class="top"><span class="num">' + m.n + '<span class="sr-only"> sur 3</span></span>' + A.maintienHTML(m.n, { size: "lg", court: true }) + "</div>" +
-      "<h3>Maintien " + m.n + " — " + m.t + "</h3><p>" + m.d + '</p><span class="link--mono">' + nb + " modèle" + (nb > 1 ? "s" : "") + " →</span></a>";
-  }).join("");
+  /* Icônes de la section confiance */
+  $$("[data-ic]").forEach(function (el) { el.innerHTML = A.icons[el.getAttribute("data-ic")] || ""; });
+  var am = $(".avis-mono"); if (am) am.innerHTML = A.mono;
 
-  var best = bras.filter(function (p) { return p.best_seller; }).sort(function (a, b) { return a.best_seller - b.best_seller; }).slice(0, 4);
-  document.getElementById("best-sellers").innerHTML = best.map(function (p) { return A.card(p); }).join("");
-
-  var f = document.getElementById("nl-form");
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var m = document.getElementById("nl-mail"), msg = document.getElementById("nl-msg");
-    if (!/^\S+@\S+\.\S+$/.test(m.value)) { m.setAttribute("aria-invalid", "true"); msg.textContent = "Vérifiez votre adresse e-mail."; m.focus(); return; }
-    m.removeAttribute("aria-invalid");
-    msg.textContent = "Merci. Prototype : aucun e-mail n'est envoyé. En production, votre code arrive dans quelques minutes.";
-    m.value = "";
+  A.colorPicker({ stage: $("#col-stage"), sw: $("#col-sw"), name: $("#col-name"), desc: $("#col-desc") });
+  var sz = A.sizePicker($("#col-sizes"), $("#col-size-hint"));
+  $("#col-add").addEventListener("click", function (e) {
+    var t = sz.get();
+    if (!t) { sz.flag(); return; }
+    A.addHero({ couleur: A.couleurCourante, taille: t, from: e.currentTarget });
   });
+
+  var cw = $("#calc-home-wrap");
+  if (cw) {
+    cw.innerHTML = A.calcHTML("calc-home");
+    A.bindCalc("calc-home", function (fr) {
+      var l = A.lettreExacte(fr); if (!l) return;
+      S.sauverTaille({ taille: fr, lettre: l, date: Date.now() });
+      A.applyTaille(); sz.set(l); A.toast("Taille " + l + " enregistrée sur cet appareil.");
+    });
+  }
 })();

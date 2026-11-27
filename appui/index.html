@@ -1,265 +1,279 @@
 <!doctype html>
 <html lang="fr">
-<head><meta name="robots" content="noindex, nofollow">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Appui — Soutiens-gorge à votre taille, au centimètre</title>
-<meta name="description" content="Appui : des soutiens-gorge du 80A au 105F, un quiz de taille en 2 minutes, le maintien affiché sur chaque modèle et le vrai délai de livraison.">
-<meta name="theme-color" content="#F4EFE8">
-<!-- Partage : en production, og:image et og:url doivent être des URL absolues du domaine -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Appui">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Appui — Soutiens-gorge à votre taille, au centimètre">
-<meta property="og:description" content="Appui : des soutiens-gorge du 80A au 105F, un quiz de taille en 2 minutes, le maintien affiché sur chaque modèle et le vrai délai de livraison.">
-<meta property="og:image" content="assets/img/og-appui.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<title>Appui — Le Seconde-peau, soutien-gorge sans armature</title>
+<meta name="description" content="Le Seconde-peau d'Appui : un soutien-gorge sans armature, bonnets moulés, maille extensible, bande souple. On l'enfile, on l'oublie.">
+<meta name="theme-color" content="#140E0C">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-portant-desk.webp" media="(min-width: 900px)">
+<link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/sp-grege.webp" as="image">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body data-page="home">
+<body data-page="home" data-buybar data-cursor>
 <div id="site-header"></div>
 
 <main id="main">
 
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-t">
-    <div class="hero-media">
-      <picture>
-        <source media="(min-width: 900px)" srcset="assets/img/hero-portant-desk.webp" width="870" height="690">
-        <img src="assets/img/hero-portant-crop.webp" alt="Six soutiens-gorge suspendus à un portant, du lait à l'encre, sur un mur clair" width="840" height="580" fetchpriority="high">
-      </picture>
-      <span class="badge badge--exemple hero-tag">Visuel d'ambiance</span>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero" aria-labelledby="hero-t">
+    <div class="hero-bg" aria-hidden="true"><div class="hero-halo"></div><div class="hero-knit"></div></div>
+    <div class="hero-stage" aria-hidden="true">
+      <div class="hero-shadow"></div>
+      <div class="hero-float"><img class="hero-img" src="assets/img/sp-grege.webp" alt="" width="652" height="520" fetchpriority="high"></div>
+      <span class="hero-tag hero-tag--1"><i></i>Sans armature</span>
+      <span class="hero-tag hero-tag--2"><i></i>Bonnets moulés</span>
+      <span class="hero-tag hero-tag--3"><i></i>Maille extensible</span>
     </div>
-    <div class="hero-text">
-      <span class="label">Soutiens-gorge · du 80A au 105F</span>
-      <h1 class="display display--xl" id="hero-t">Le bon soutien‑gorge commence par le bon <em>chiffre.</em></h1>
-      <p class="lead">Votre taille au centimètre en 2 minutes, le maintien affiché sur chaque modèle<span data-if="echange_taille">, et un échange si la taille n'est pas la bonne</span>.</p>
-      <div class="btns">
-        <a class="btn btn--primary" href="trouver-ma-taille.html">Trouver ma taille <svg class="arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
-        <a class="btn btn--outline" href="collection.html">Voir les soutiens-gorge</a>
+    <div class="hero-copy wrap">
+      <p class="eyebrow hero-eye">Le Seconde-peau · soutien-gorge sans armature</p>
+      <h1 class="hero-t" id="hero-t" data-split><span class="ln">On l'enfile.</span><span class="ln"><em>On l'oublie.</em></span></h1>
+      <p class="hero-lead">Bonnets moulés, maille qui épouse, bande souple qui tient sans serrer. Un seul soutien-gorge, pensé pour disparaître sous vos vêtements, du matin au soir.</p>
+      <div class="hero-ctas">
+        <a class="btn btn--primary magnetic" href="trouver-ma-taille.html" data-if-no-taille>Trouver ma taille <span class="arr-w">→</span></a>
+        <a class="btn btn--primary magnetic" href="produit.html#acheter" data-if-taille hidden>Commander en <b data-ma-taille></b> <span class="arr-w">→</span></a>
+        <a class="btn btn--ghost magnetic" href="#eclate">Découvrir</a>
       </div>
-      <p class="hero-note">Appui. Tenir sans serrer.</p>
+      <ul class="hero-meta">
+        <li><span class="k">Prix</span><span data-cfg="prix">35 €</span><span class="ac" data-ac>à confirmer</span></li>
+        <li><span class="k">Tailles</span>S → XXL<span class="ac" data-ac>à confirmer</span></li>
+        <li><span class="k">Coloris</span>4<span class="ac" data-ac>à confirmer</span></li>
+      </ul>
     </div>
+    <a class="hero-scroll" href="#eclate" aria-label="Faire défiler vers la construction"><span></span></a>
+    <p class="hero-note">Visuel d'exemple, non contractuel</p>
   </section>
 
-  <!-- RUBAN 3 CHIFFRES -->
-  <section class="section--tight" aria-label="Appui en trois chiffres">
-    <div class="wrap">
-      <div class="ruban" aria-hidden="true"></div>
-      <div class="ruban-chiffres" style="border-top:0">
-        <ul>
-          <li><strong>2 min</strong><span>pour trouver votre taille, sans e-mail demandé.</span></li>
-          <li><strong>80A→105F</strong><span>tours de dos et bonnets séparés, selon les modèles.</span></li>
-          <li><strong>3 niveaux</strong><span>de maintien, affichés sur chaque fiche.</span></li>
-        </ul>
-      </div>
-    </div>
+  <!-- ============ MANIFESTE ============ -->
+  <section class="manifeste wrap" data-buybar-after>
+    <p class="manifeste-t" data-reveal>Pas d'armature, <em>rien qui pique.</em> La tenue vient d'ailleurs : de la forme des bonnets, de la maille, et d'une bande qui fait le travail. On vous montre comment, pièce par pièce.</p>
   </section>
 
-  <!-- CHOISIR PAR MAINTIEN -->
-  <section class="section" aria-labelledby="maintien-t">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="label">Choisir par maintien</span>
-          <h2 class="h2" id="maintien-t" style="margin-top:14px">Il porte, il ne comprime pas.</h2>
-        </div>
-        <p class="lead">La bande fait 80 % du travail. Les bretelles, le reste. Choisissez d'abord ce que vous attendez de lui.</p>
+  <!-- ============ VUE ÉCLATÉE ============ -->
+  <section class="seq seq--eclate" id="eclate" aria-labelledby="ecl-t">
+    <div class="seq-sticky">
+      <div class="seq-head wrap">
+        <p class="eyebrow">01 — La construction</p>
+        <h2 class="h2" id="ecl-t">Quatre pièces, <em>zéro armature.</em></h2>
       </div>
-      <div class="maintien-grid" id="maintien-grid"></div>
-    </div>
-  </section>
-
-  <!-- BEST-SELLERS -->
-  <section class="section section--sable" aria-labelledby="bs-t">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="label">Les modèles</span>
-          <h2 class="h2" id="bs-t" style="margin-top:14px">Les plus demandés</h2>
-        </div>
-        <a class="link" href="collection.html">Voir les 6 soutiens-gorge <svg class="arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
+      <div class="ecl-stage" aria-hidden="true">
+        <div class="ecl-3d" id="ecl-3d"></div>
+        <div class="ecl-count"><span id="ecl-n">01</span><span>/04</span></div>
       </div>
-      <div class="grid-products" id="best-sellers"></div>
-      <p class="tiny muted" style="margin-top:32px">Produits et visuels d'exemple : la boutique est en préparation. Les fiches définitives montreront le vrai produit, photographié et mesuré.</p>
-    </div>
-  </section>
-
-  <!-- QUIZ TEASER -->
-  <section class="section section--grege" aria-labelledby="quiz-t">
-    <div class="wrap quiz-teaser">
-      <div>
-        <span class="label">Trouver ma taille · 2 minutes, 6 questions</span>
-        <h2 class="h2" id="quiz-t">Un mètre ruban, deux mesures, six questions. On s'occupe du reste.</h2>
-        <p class="lead">Vous obtenez une taille, une taille sœur et le modèle qui règle ce qui vous gêne aujourd'hui. Pas d'e-mail demandé avant le résultat.</p>
-        <div class="btns">
-          <a class="btn btn--dark" href="trouver-ma-taille.html">Commencer le quiz <svg class="arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4"/></svg></a>
-          <a class="btn btn--outline" href="guide-des-tailles.html">Comment se mesurer</a>
-        </div>
-      </div>
-      <div class="quiz-mock" aria-hidden="true">
-        <div class="progress quiz-ruler" style="--p:100%"><div class="ruban"></div><span class="cursor"></span></div>
-        <dl>
-          <div class="row"><dt>Votre taille</dt><dd class="big">85C</dd></div>
-          <div class="row"><dt>Taille sœur</dt><dd><span class="mono">90B</span> — si la bande vous serre</dd></div>
-          <div class="row"><dt>Notre conseil</dt><dd>Le Balconnet 03 · Grège</dd></div>
-          <div class="row"><dt>Pourquoi</dt><dd>Vos bonnets baillent en haut : le balconnet est coupé plus bas.</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROBLÈMES RÉSOLUS -->
-  <section class="section" aria-labelledby="pb-t">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="label">Le problème que vous avez</span>
-          <h2 class="h2" id="pb-t" style="margin-top:14px">Ce n'est pas vous. C'est la taille, ou la coupe.</h2>
-        </div>
-      </div>
-      <ol class="pb-list">
-        <li class="pb">
-          <span class="n">01</span>
-          <div><h3>Bretelles qui glissent</h3><p class="cause">Bretelles trop écartées dans le dos, ou bande trop large qui ne les retient plus.</p></div>
-          <p class="sol"><strong>La solution :</strong> des bretelles rapprochées de 1,5 cm vers le centre du dos. Elles restent où vous les mettez.</p>
-          <a class="link link--mono go" href="produit.html?id=plongeant-02">Le Plongeant 02 →</a>
+      <ol class="steps" id="ecl-steps">
+        <li class="step" data-layer="straps">
+          <span class="step-n">01</span>
+          <h3>Les bretelles</h3>
+          <p class="step-b">Elles se règlent une fois, puis on n'y pense plus. Elles accompagnent : la tenue ne repose pas sur elles.</p>
+          <p class="step-p"><span class="pr">Preuve</span>Bretelles réglables par coulisseau. Largeur : <span class="ac">à confirmer</span></p>
         </li>
-        <li class="pb">
-          <span class="n">02</span>
-          <div><h3>Bonnet qui baille</h3><p class="cause">Bonnet trop profond en haut, souvent pour une poitrine plus pleine en bas.</p></div>
-          <p class="sol"><strong>La solution :</strong> un balconnet coupé plus bas, ou un bonnet plus petit d'une lettre dans votre tour de dos.</p>
-          <a class="link link--mono go" href="produit.html?id=balconnet-03">Le Balconnet 03 →</a>
+        <li class="step" data-layer="cups">
+          <span class="step-n">02</span>
+          <h3>Les bonnets moulés</h3>
+          <p class="step-b">Une forme ronde et lisse, d'une seule pièce : pas de couture au milieu du bonnet, rien qui se dessine sous un t-shirt.</p>
+          <p class="step-p"><span class="pr">Preuve</span>Bonnets thermoformés sans couture centrale. Coques amovibles ou non : <span class="ac">à confirmer</span></p>
         </li>
-        <li class="pb">
-          <span class="n">03</span>
-          <div><h3>Armature qui pique</h3><p class="cause">Bonnet trop petit : l'armature s'appuie sur le sein au lieu d'entourer la poitrine.</p></div>
-          <p class="sol"><strong>La solution :</strong> un bonnet de plus, ou un maintien ferme sans armature, grâce aux côtés doublés.</p>
-          <a class="link link--mono go" href="produit.html?id=sans-armatures-05">Le Sans-armatures 05 →</a>
+        <li class="step" data-layer="band">
+          <span class="step-n">03</span>
+          <h3>La bande souple</h3>
+          <p class="step-b">C'est elle qui porte. Large et extensible, elle suit la respiration au lieu de la contraindre.</p>
+          <p class="step-p"><span class="pr">Preuve</span>Bande en maille extensible, sans armature ni baleine. Hauteur et fermeture : <span class="ac">à confirmer</span></p>
         </li>
-        <li class="pb">
-          <span class="n">04</span>
-          <div><h3>Bande qui remonte</h3><p class="cause">Tour de dos trop grand. La bande ne porte plus, ce sont les épaules qui travaillent.</p></div>
-          <p class="sol"><strong>La solution :</strong> un tour de dos en dessous, et un bonnet au-dessus pour garder le même volume. C'est une taille sœur.</p>
-          <a class="link link--mono go" href="guide-des-tailles.html#soeurs">Les tailles sœurs →</a>
+        <li class="step" data-layer="edges">
+          <span class="step-n">04</span>
+          <h3>Les bords et coutures</h3>
+          <p class="step-b">Des bords nets, à plat sur la peau : pas de bourrelet de couture, pas de marque en fin de journée.</p>
+          <p class="step-p"><span class="pr">Preuve</span>Bords coupés francs, finition plate. Coutures plates ou thermocollées : <span class="ac">à confirmer</span></p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- MÉTHODE -->
-  <section class="section section--sable" aria-labelledby="methode-t">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="label">La méthode Appui</span>
-          <h2 class="h2" id="methode-t" style="margin-top:14px">Votre point d'appui : le centimètre.</h2>
-        </div>
-        <a class="link" href="a-propos.html">Notre méthode en détail</a>
+  <!-- ============ MATIÈRES ============ -->
+  <section class="seq seq--mat" id="matiere" aria-labelledby="mat-t">
+    <div class="seq-sticky">
+      <div class="seq-head wrap">
+        <p class="eyebrow">02 — La matière</p>
+        <h2 class="h2" id="mat-t">Trois couches, <em>une sensation.</em></h2>
       </div>
-      <ol class="methode">
-        <li><span class="step">Étape 1 · Mesure</span><h3>On mesure.</h3><p>Vous : deux mesures au mètre ruban. Nous : chaque modèle, sur échantillon, avant de le mettre en ligne. Le tableau de chaque fiche vient de là.</p></li>
-        <li><span class="step">Étape 2 · Essai</span><h3>Vous essayez.</h3><p>Chez vous, sur l'agrafe la plus lâche, avec notre checklist d'essayage : bande horizontale, pont à plat, bonnet sans pli.</p></li>
-        <li><span class="step">Étape 3 · Échange</span><h3>On ajuste.</h3><p>Pas la bonne taille ? Dites-nous ce qui cloche (bande, bonnet, bretelles) et on vous propose la bonne, sous <span data-cfg="echange">14 jours</span>.</p></li>
+      <div class="mat-stage" aria-hidden="true">
+        <div class="mat-iso" id="mat-iso">
+          <div class="mat-layer mat-layer--out" data-k="0"><span class="mat-lab">Maille extérieure</span></div>
+          <div class="mat-layer mat-layer--str" data-k="1"><span class="mat-lab">Couche stretch</span><span class="mat-arrows"><i></i><i></i></span></div>
+          <div class="mat-layer mat-layer--in" data-k="2"><span class="mat-lab">Doublure douce</span></div>
+        </div>
+        <div class="mat-zoom" id="mat-zoom"><div class="mat-zoom-img"><img src="assets/img/matiere-stretch.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></div><span class="mat-zoom-tag">Macro · bord net <span class="ac">visuel d'exemple</span></span></div>
+      </div>
+      <ol class="steps" id="mat-steps">
+        <li class="step">
+          <span class="step-n">01</span>
+          <h3>Dehors : une maille lisse</h3>
+          <p class="step-b">Une surface sans relief, mate et douce : le haut glisse dessus, rien n'accroche, rien ne se devine.</p>
+          <p class="step-p"><span class="pr">Preuve</span>Maille polyamide (type « micro »). Composition exacte : <span class="ac">à confirmer</span></p>
+        </li>
+        <li class="step">
+          <span class="step-n">02</span>
+          <h3>Au milieu : le ressort</h3>
+          <p class="step-b">L'élasthanne étire la maille quand vous bougez, puis la ramène en place. C'est ce qui remplace l'armature.</p>
+          <p class="step-p"><span class="pr">Preuve</span>Maille extensible polyamide / élasthanne. Pourcentages : <span class="ac">à confirmer</span></p>
+        </li>
+        <li class="step">
+          <span class="step-n">03</span>
+          <h3>Contre la peau : la douceur</h3>
+          <p class="step-b">Une doublure qui reste douce au toucher toute la journée, sans étiquette qui gratte au milieu du dos.</p>
+          <p class="step-p"><span class="pr">Preuve</span>Doublure côté peau. Composition et étiquette imprimée : <span class="ac">à confirmer</span></p>
+        </li>
+        <li class="step">
+          <span class="step-n">04</span>
+          <h3>De près : un bord qui ne marque pas</h3>
+          <p class="step-b">Le bord est fin et plat : il épouse sans faire de ligne. De près, on voit la maille, pas la couture.</p>
+          <p class="step-p"><span class="pr">Preuve</span>Bord net coupé franc (macro d'exemple). Finition définitive : <span class="ac">à confirmer</span></p>
+        </li>
       </ol>
     </div>
   </section>
 
-  <!-- ENSEMBLE -->
-  <section class="section" aria-labelledby="set-t">
-    <div class="wrap split">
-      <figure class="split-media">
-        <img src="assets/img/ensemble-garance.webp" alt="Balconnet et culotte assortie en tulle Garance posés à plat" width="864" height="1152" loading="lazy" decoding="async">
-        <span class="badge badge--exemple">Visuel d'exemple</span>
-      </figure>
-      <div class="split-text">
-        <span class="label">L'ensemble · Saison</span>
-        <h2 class="h2" id="set-t">Le Balconnet 03 et sa culotte, en Garance.</h2>
-        <p class="lead">Même tulle, même broderie. Quand vous prenez la culotte avec son soutien-gorge, elle bénéficie de l'avantage ensemble : <span data-cfg="ensemble">−10 %</span> sur la culotte.</p>
-        <ul class="set-lines">
-          <li><span>Le Balconnet 03 <span class="muted">· 80B à 105F</span></span><span class="price">52 €</span></li>
-          <li><span>La Culotte 03 <span class="muted">· S à XL</span></span><span class="price">18 €</span></li>
-          <li data-if="ensemble"><span>Avantage ensemble sur la culotte</span><span class="price garance" data-cfg="remise:18">−1,80 €</span></li>
-        </ul>
-        <div class="btns"><a class="btn btn--dark" href="produit.html?id=balconnet-03&amp;couleur=Garance">Voir l'ensemble</a><a class="btn btn--outline" href="ensembles.html">Tous les ensembles</a></div>
+  <!-- ============ JOURNÉE ============ -->
+  <section class="seq seq--day" id="journee" aria-labelledby="day-t">
+    <div class="seq-sticky">
+      <div class="day-sky" aria-hidden="true"><i class="sky sky--m"></i><i class="sky sky--d"></i><i class="sky sky--e"></i><i class="sky sky--n"></i></div>
+      <div class="seq-head wrap">
+        <p class="eyebrow">03 — Du matin au soir</p>
+        <h2 class="h2" id="day-t">Une journée entière, <em>sans y penser.</em></h2>
+      </div>
+      <div class="day-clock" aria-hidden="true"><span id="day-h">08</span><span class="day-sep">:</span><span id="day-m">00</span></div>
+      <div class="day-arc" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0 118 Q500 -40 1000 118" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6"/></svg><span class="day-sun" id="day-sun"></span></div>
+      <div class="day-track-wrap">
+        <ol class="day-track" id="day-track">
+          <li class="moment"><time>08:00</time><h3>On s'habille</h3><p>Sous une chemise fine ou un t-shirt blanc : des bonnets lisses, pas de dentelle en relief, pas de couture qui se dessine.</p></li>
+          <li class="moment"><time>10:30</time><h3>Assise, au bureau</h3><p>La bande souple suit la respiration. Rien ne remonte quand on se penche sur l'écran.</p></li>
+          <li class="moment"><time>13:00</time><h3>On marche, on court après le bus</h3><p>Pas d'armature : rien qui glisse sous le sein, rien qui pique quand on bouge.</p></li>
+          <li class="moment"><time>17:30</time><h3>Les bras en l'air</h3><p>On attrape un carton en haut de l'étagère : la maille s'étire avec vous, puis reprend sa place.</p></li>
+          <li class="moment"><time>20:00</time><h3>Dîner, puis un verre</h3><p>Toujours là, toujours discret. On a oublié qu'on le portait — c'est exactement le but.</p></li>
+          <li class="moment"><time>23:00</time><h3>On le retire</h3><p>Aucune armature n'a appuyé de la journée. La sensation varie selon chacune : c'est pour ça que l'échange de taille existe.</p></li>
+        </ol>
+      </div>
+      <p class="day-note wrap">Aucun chiffre de tenue annoncé : nous ne publierons que ce qui aura été vérifié sur échantillons.</p>
+    </div>
+  </section>
+
+  <!-- ============ COULEURS + ACHAT ============ -->
+  <section class="couleurs" id="couleurs" aria-labelledby="col-t">
+    <div class="wrap couleurs-in">
+      <div class="col-stage" id="col-stage" aria-hidden="true">
+        <div class="col-halo"></div>
+        <img class="col-img is-on" data-c="Grège" src="assets/img/sp-grege.webp" alt="" width="652" height="520" loading="lazy" decoding="async">
+        <img class="col-img" data-c="Lait" src="assets/img/sp-lait.webp" alt="" width="652" height="520" loading="lazy" decoding="async">
+        <img class="col-img" data-c="Miel" src="assets/img/sp-miel.webp" alt="" width="652" height="520" loading="lazy" decoding="async">
+        <img class="col-img" data-c="Encre" src="assets/img/sp-encre.webp" alt="" width="652" height="520" loading="lazy" decoding="async">
+        <div class="col-knit"></div>
+      </div>
+      <div class="col-panel" id="acheter-home">
+        <p class="eyebrow">04 — Votre couleur</p>
+        <h2 class="h2" id="col-t">Quatre tons, <em id="col-name">Grège</em>.</h2>
+        <p class="col-desc" id="col-desc">Le neutre qui disparaît sous les tons clairs comme sous le noir.</p>
+        <div class="swatches" role="radiogroup" aria-label="Coloris" id="col-sw"></div>
+        <p class="tiny muted">Coloris d'exemple <span class="ac" data-ac>à confirmer</span> · rendu teinté numériquement à partir d'un packshot d'exemple.</p>
+        <div class="sizes-row">
+          <p class="lbl">Taille <span class="ac" data-ac>grille à confirmer</span></p>
+          <div class="sizes" role="radiogroup" aria-label="Taille" id="col-sizes"></div>
+          <p class="size-hint" id="col-size-hint"><a href="trouver-ma-taille.html">Je ne connais pas ma taille →</a></p>
+        </div>
+        <div class="buy-row">
+          <p class="buy-price"><span data-cfg="prix">35 €</span> <span class="ac" data-ac>prix à confirmer</span></p>
+          <button class="btn btn--primary btn--lg magnetic" type="button" id="col-add">Ajouter au panier</button>
+        </div>
+        <p class="buy-reas"><span>Livrée en <span data-cfg="delai">7 à 12 jours ouvrés</span> <span class="ac" data-ac>à confirmer</span></span><span data-if="echange_taille">Échange de taille <span data-cfg="echange">14 jours</span></span></p>
       </div>
     </div>
   </section>
 
-  <!-- AVIS : VIDE ET HONNÊTE -->
-  <section class="section section--tight" aria-labelledby="avis-t">
+  <!-- ============ TAILLE ============ -->
+  <section class="taille wrap" id="taille" aria-labelledby="tai-t">
+    <div class="taille-l" data-reveal>
+      <p class="eyebrow">05 — Votre taille</p>
+      <h2 class="h2" id="tai-t">Deux mesures. <em>Une lettre.</em></h2>
+      <p class="lead-s">Un mètre ruban, trente secondes : on vous donne votre taille S à XXL, son équivalence tour de dos × bonnet, et votre taille sœur. Pour aller plus loin, le quiz affine avec votre ressenti.</p>
+      <div class="taille-known" data-if-taille hidden><span class="tk-l">Votre taille enregistrée</span><span class="tk-v" data-ma-taille></span><a class="link" href="trouver-ma-taille.html">Refaire le quiz</a></div>
+      <a class="btn btn--ghost magnetic" href="trouver-ma-taille.html">Le quiz complet · 2 min <span class="arr-w">→</span></a>
+    </div>
+    <div class="taille-r" data-reveal id="calc-home-wrap"></div>
+  </section>
+
+  <!-- ============ CONFIANCE ============ -->
+  <section class="confiance" id="confiance" aria-labelledby="conf-t">
     <div class="wrap">
-      <div class="avis-empty">
-        <div>
-          <span class="label muted">Avis vérifiés</span>
-          <h2 class="h3" id="avis-t" style="margin-top:14px">Les premiers avis vérifiés arriveront après les premières livraisons.</h2>
-          <p class="small muted" style="margin-top:14px">Nous n'affichons ni note ni avis tant qu'ils n'existent pas. Ils seront collectés uniquement auprès des clientes, par e-mail après réception, et publiés avec la taille portée. <a href="faq.html#avis">Nos règles de publication</a>.</p>
-        </div>
-        <dl class="avis-cols" aria-label="Ce que chaque avis indiquera">
-          <div><dt>Taille commandée</dt><dd>—</dd></div>
-          <div><dt>Taille habituelle</dt><dd>—</dd></div>
-          <div><dt>Ajustement bande</dt><dd>—</dd></div>
-          <div><dt>Ajustement bonnet</dt><dd>—</dd></div>
-        </dl>
-      </div>
+      <p class="eyebrow">06 — Acheter tranquille</p>
+      <h2 class="h2" id="conf-t">Ce qu'on vous garantit, <em>noir sur blanc.</em></h2>
+      <ul class="conf-grid">
+        <li data-reveal><span class="conf-ic" data-ic="lock"></span><h3>Paiement sécurisé</h3><p>Carte, Apple Pay, Google Pay, PayPal, via le paiement chiffré de Shopify. Nous ne voyons jamais votre numéro de carte.</p></li>
+        <li data-reveal data-if="echange_taille"><span class="conf-ic" data-ic="swap"></span><h3>Échange de taille</h3><p>Pas la bonne taille ? Échange sous <b><span data-count="14">14</span> jours</b>, soutien-gorge non porté avec étiquettes. <span class="ac" data-ac>conditions à confirmer</span></p></li>
+        <li data-reveal><span class="conf-ic" data-ic="back"></span><h3>Rétractation 14 jours</h3><p>Le droit légal, sans justification, avec un <a href="retractation.html">formulaire en ligne</a> en trois étapes.</p></li>
+        <li data-reveal><span class="conf-ic" data-ic="truck"></span><h3>Livraison suivie</h3><p>Livrée en <span data-cfg="delai">7 à 12 jours ouvrés</span>, offerte dès <span data-cfg="seuil">60 €</span>. Le vrai délai, pas le plus flatteur. <span class="ac" data-ac>à confirmer</span></p></li>
+        <li data-reveal data-if="colis_discret"><span class="conf-ic" data-ic="box"></span><h3>Colis discret</h3><p>Emballage neutre, sans mention de lingerie à l'extérieur. <span class="ac" data-ac>à confirmer avec le fournisseur</span></p></li>
+        <li data-reveal><span class="conf-ic" data-ic="shield"></span><h3>Garanties légales</h3><p>Garantie légale de conformité (2 ans) et garantie des vices cachés : elles s'appliquent, toujours. <a href="cgv.html#garanties">Lire les CGV</a></p></li>
+      </ul>
     </div>
   </section>
 
-  <!-- RÉASSURANCE -->
-  <section class="section" aria-labelledby="re-t">
-    <div class="wrap split split--rev">
-      <figure class="split-media">
-        <img src="assets/img/coffret.webp" alt="Soutien-gorge plié dans une boîte en carton clair avec papier de soie et mètre ruban" width="1152" height="864" loading="lazy" decoding="async">
-        <span class="badge badge--exemple">Visuel d'ambiance</span>
-      </figure>
-      <div class="split-text reassure-home">
-        <span class="label">Commander sereinement</span>
-        <h2 class="h2" id="re-t">Ce qui est promis est écrit, et daté.</h2>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><div><strong>Paiement sécurisé</strong><span>Carte bancaire, Apple Pay, Google Pay, PayPal<span data-if="en_3x">, et paiement en 3× dès <span data-cfg="seuil_3x">50 €</span> (sous réserve d'acceptation)</span>.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><div><strong>Livré en <span data-cfg="delai">7 à 12 jours ouvrés</span></strong><span>Le délai réel, daté sur chaque fiche.<span data-if="colis_discret"> Colis discret : emballage neutre, sans mention de lingerie à l'extérieur.</span></span></div></li>
-          <li data-if="echange_taille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg><div><strong>Échange de taille</strong><span>Sous <span data-cfg="echange">14 jours</span>, sur un soutien-gorge non porté, avec ses étiquettes. <a href="livraison-retours.html">Conditions</a>.</span></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEWSLETTER -->
-  <section class="section section--encre" id="newsletter" aria-labelledby="nl-t">
-    <div class="wrap newsletter">
+  <!-- ============ AVIS ============ -->
+  <section class="avis wrap" aria-labelledby="avis-t">
+    <div class="avis-box" data-reveal>
+      <div class="avis-mono" aria-hidden="true"></div>
       <div>
-        <span class="label" style="color:rgba(244,239,232,.7)">La lettre Appui</span>
-        <h2 class="h2" id="nl-t" style="margin-top:14px"><span data-if="bienvenue"><span data-cfg="bienvenue">−10 %</span> sur votre premier soutien-gorge, et le guide d'essayage.</span><span data-if="!bienvenue">Le guide d'essayage, et un conseil de taille par mois.</span></h2>
-        <p style="margin-top:16px">Un e-mail par mois : un conseil de taille, les nouveaux modèles, rien d'autre.</p>
+        <p class="eyebrow">Avis clientes</p>
+        <h2 class="h3" id="avis-t">Pas encore d'avis. <em>Et on n'en inventera pas.</em></h2>
+        <p>Le Seconde-peau n'a pas encore été livré. Les premiers avis apparaîtront ici après les premières commandes, collectés par une application d'avis vérifiés. Pas de note affichée tant qu'il n'y en a pas.</p>
       </div>
-      <form id="nl-form" novalidate>
-        <div class="nl-row">
-          <label class="sr-only" for="nl-mail">Adresse e-mail</label>
-          <input class="input" id="nl-mail" type="email" placeholder="Votre adresse e-mail" autocomplete="email" required>
-          <button class="btn btn--primary" type="submit">Je m'inscris</button>
-        </div>
-        <p class="form-note"><span data-if="bienvenue">Le code de <span data-cfg="bienvenue">−10 %</span> est envoyé par e-mail, valable une fois sur une première commande. </span>Vos données servent uniquement à l'envoi de la lettre ; désinscription en un clic dans chaque e-mail. <a href="confidentialite.html">Politique de confidentialité</a>.</p>
-        <p class="form-note" id="nl-msg" role="status" aria-live="polite"></p>
-      </form>
     </div>
   </section>
 
+  <!-- ============ FAQ ============ -->
+  <section class="faq-home wrap" id="faq" aria-labelledby="faq-t">
+    <div class="faq-l">
+      <p class="eyebrow">07 — Vos questions</p>
+      <h2 class="h2" id="faq-t">Les vraies <em>questions.</em></h2>
+      <a class="link" href="faq.html">Toutes les questions →</a>
+    </div>
+    <div class="faq-list">
+      <details class="qa"><summary>Sans armature, est-ce que ça tient vraiment ?<span class="qa-i"></span></summary><div class="qa-a"><p>La tenue vient de trois choses : la bande souple (c'est elle qui porte l'essentiel), la forme moulée des bonnets et l'élasticité de la maille. C'est un maintien pensé pour le quotidien, plutôt léger à modéré : niveau exact <span class="ac">à confirmer</span> à l'essai des échantillons. Pour le sport ou un effet très tenu, ce n'est probablement pas le bon modèle — nous préférons vous le dire.</p></div></details>
+      <details class="qa"><summary>Je suis entre deux tailles, je prends laquelle ?<span class="qa-i"></span></summary><div class="qa-a"><p>Faites le <a href="trouver-ma-taille.html">quiz</a> : il tient compte de votre ressenti de bande. En règle générale, avec une maille extensible, si la bande de votre soutien-gorge actuel serre, prenez la plus grande ; si elle remonte dans le dos, la plus petite. Et l'échange de taille est là si besoin.</p></div></details>
+      <details class="qa"><summary>Comment le laver ?<span class="qa-i"></span></summary><div class="qa-a"><p>Lavage à 30 °C en filet, bonnets fermés, pas de sèche-linge, séchage à plat pour garder la forme des bonnets. Consignes définitives : étiquette du fournisseur <span class="ac">à confirmer</span>.</p></div></details>
+      <details class="qa"><summary>Est-ce qu'il se voit sous un haut fin ?<span class="qa-i"></span></summary><div class="qa-a"><p>C'est l'idée : bonnets moulés sans couture centrale, maille lisse, bords plats. Sous un tissu très fin et très clair, prenez un ton proche de votre peau plutôt que le blanc.</p></div></details>
+      <details class="qa"><summary>Les coques sont-elles amovibles ?<span class="qa-i"></span></summary><div class="qa-a"><p><span class="ac">À confirmer</span> avec le fournisseur sur échantillon. Nous l'indiquerons clairement sur la fiche avant la mise en vente.</p></div></details>
+      <details class="qa"><summary>Quand vais-je le recevoir ?<span class="qa-i"></span></summary><div class="qa-a"><p>Livrée en <span data-cfg="delai">7 à 12 jours ouvrés</span> en <span data-cfg="pays">France métropolitaine</span>, soit aujourd'hui <span data-cfg="date_livraison">—</span>. C'est le pire cas réaliste <span class="ac">à confirmer</span>, pas le plus flatteur. <a href="livraison-retours.html">Livraison & retours</a></p></div></details>
+    </div>
+  </section>
+
+  <!-- ============ FINAL ============ -->
+  <section class="final" aria-labelledby="fin-t">
+    <div class="final-img" aria-hidden="true"><img src="assets/img/coffret.webp" alt="" width="1152" height="864" loading="lazy" decoding="async"></div>
+    <div class="final-copy wrap">
+      <h2 class="h1" id="fin-t" data-reveal>Le soutien-gorge <em>qu'on oublie.</em></h2>
+      <div class="hero-ctas" data-reveal>
+        <a class="btn btn--primary btn--lg magnetic" href="produit.html#acheter">Choisir le mien <span class="arr-w">→</span></a>
+        <a class="btn btn--ghost magnetic" href="trouver-ma-taille.html">Trouver ma taille</a>
+      </div>
+      <p class="tiny muted">Coffret : visuel d'ambiance. <span data-if="colis_discret">Envoi en colis neutre <span class="ac" data-ac>à confirmer</span>.</span></p>
+    </div>
+  </section>
 </main>
 
 <div id="site-footer"></div>
+<div class="grain" aria-hidden="true"></div>
+<script src="assets/js/logo.js"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/products.js"></script>
 <script src="assets/js/sizing.js"></script>
 <script src="assets/js/app.js"></script>
 <script>APPUI.init();</script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/pages/size-tools.js"></script>
+<script src="assets/js/pages/scenes.js"></script>
+<script src="assets/js/pages/shop.js"></script>
 <script src="assets/js/pages/home.js"></script>
 </body>
 </html>

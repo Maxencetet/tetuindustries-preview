@@ -50,7 +50,7 @@
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 class="h3" id="orders-t">Mes commandes</h2><span class="badge badge--exemple">Exemple de démonstration</span></div>
         <article class="box" style="margin-top:20px">
           <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><p class="label">Commande #1001</p><p class="label muted">Livrée le <span id="o-date"></span></p></div>
-          <div class="cart-line" style="border-bottom:0;padding-bottom:0"><div class="thumb"><img src="assets/img/still-trois-formes-sm.webp" alt="" width="84" height="105" loading="lazy"></div><div><h3>Le Balconnet 03</h3><p class="meta"><strong>85C</strong> · Grège</p></div><p class="price">52 €</p></div>
+          <div class="cart-line" style="border-bottom:0;padding-bottom:0"><div class="thumb"><img src="assets/img/seconde-peau-grege.webp" alt="" width="84" height="112" loading="lazy"></div><div><h3><a href="produit.html?id=seconde-peau" style="text-decoration:none">Le Seconde-peau</a></h3><p class="meta"><strong>M</strong> · Grège</p></div><p class="price" id="o-price">35 €</p></div>
           <div class="btns" style="margin-top:20px"><a class="btn btn--outline" href="retractation.html?commande=1001">Se rétracter</a><a class="btn btn--outline" href="contact.html?sujet=retour">Demander un échange de taille</a></div>
           <p class="tiny muted" style="margin-top:12px">Délai de rétractation : 14 jours à compter de la réception.</p>
         </article>
@@ -67,7 +67,9 @@
 <script>
 (function(){var A=APPUI,S=APPUI_SIZING,me=S.lireTaille();
 var d=new Date();d.setDate(d.getDate()-3);document.getElementById("o-date").textContent=d.toLocaleDateString("fr-FR");
-document.getElementById("my-size").innerHTML=me&&me.taille?'<p class="label muted">Ma taille</p><p style="font:500 48px/1 var(--mono);color:var(--garance);margin:10px 0">'+A.esc(me.taille)+'</p><p class="small">'+(me.soeur?"Taille sœur : <span class=\"mono\">"+A.esc(me.soeur.taille)+"</span> ("+A.esc(me.soeur.sens)+"). ":"")+'Présélectionnée sur toutes les fiches.</p><p style="margin-top:8px"><a class="link" href="collection.html?taille='+me.taille+'">Voir les modèles dans ma taille</a> · <a class="link" href="trouver-ma-taille.html">Refaire le quiz</a></p>':'<p class="label muted">Ma taille</p><p style="margin:10px 0">Pas encore enregistrée.</p><a class="link" href="trouver-ma-taille.html">Trouver ma taille en 2 minutes →</a>';
+var op=A.product("seconde-peau");if(op)document.getElementById("o-price").textContent=A.fmt(op.prix);
+var lt=me&&(me.lettre||(me.taille&&S.lettreDe(me.taille)));
+document.getElementById("my-size").innerHTML=me&&me.taille?'<p class="label muted">Ma taille</p><p style="font:500 48px/1 var(--mono);color:var(--garance);margin:10px 0">'+A.esc(lt||me.taille)+'</p><p class="small">'+(lt?"Équivalence <span class=\"mono\">"+A.esc(me.taille)+"</span> (grille à confirmer). ":"")+(me.soeur?"Taille sœur : <span class=\"mono\">"+A.esc(me.soeur.taille)+"</span> ("+A.esc(me.soeur.sens)+"). ":"")+'Présélectionnée sur la fiche produit.</p><p style="margin-top:8px"><a class="link" href="produit.html?id=seconde-peau">Voir Le Seconde-peau</a> · <a class="link" href="trouver-ma-taille.html">Refaire le quiz</a></p>':'<p class="label muted">Ma taille</p><p style="margin:10px 0">Pas encore enregistrée.</p><a class="link" href="trouver-ma-taille.html">Trouver ma taille en 2 minutes →</a>';
 var f=document.getElementById("login");function m(t){document.getElementById("l-msg").textContent=t;}
 f.addEventListener("submit",function(e){e.preventDefault();m("Prototype : la connexion sera gérée par les comptes clients Shopify.");});
 document.getElementById("l-code").addEventListener("click",function(){m("Prototype : aucun code n'est envoyé.");});
