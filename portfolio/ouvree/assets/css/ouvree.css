@@ -174,11 +174,12 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 /* Hero — LCP never faded or animated */
 .hero {
   display: grid; grid-template-columns: 1fr 1.05fr;
-  gap: clamp(24px, 5vw, 72px);
+  grid-template-rows: 1fr auto auto 1fr;
+  gap: 16px clamp(24px, 5vw, 72px);
   align-items: center;
   padding: clamp(20px, 4vw, 48px) var(--pad) clamp(24px, 4vw, 40px);
 }
-.hero__media { margin: 0; }
+.hero__media { margin: 0; grid-column: 2; grid-row: 1 / span 4; }
 .hero__media img {
   width: 100%; height: auto;
   aspect-ratio: 4 / 5;
@@ -187,7 +188,12 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   object-position: 50% 88%;
   /* no animation, no fade, no clip-path */
 }
-.hero__copy { padding-bottom: 0; }
+.hero__copy { padding-bottom: 0; grid-column: 1; grid-row: 2; }
+.hero__actions { grid-column: 1; grid-row: 3; }
+.demo-line {
+  font-size: 17px; line-height: 1.55; font-weight: 400;
+  max-width: 42ch; margin: 12px 0 0; color: var(--encre-2);
+}
 .reassurance {
   display: grid; grid-template-columns: repeat(4, 1fr);
   gap: 1px; background: var(--filet);
@@ -452,10 +458,12 @@ body:has(.overlay.is-open) .toast-wrap, body:has(.modal.is-open) .toast-wrap { d
   .burger { display: inline-flex; }
   .site-header__in { grid-template-columns: auto 1fr auto; }
   .logo { justify-self: center; }
-  .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 16px; gap: 20px; }
-  .hero__media { transform: none; order: -1; }
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; padding-top: 16px; gap: 16px; }
+  .hero__copy, .hero__media, .hero__actions { grid-column: auto; grid-row: auto; }
+  .hero__media { transform: none; }
   .hero__media img { aspect-ratio: 4 / 5; max-height: 36svh; object-fit: cover; object-position: 50% 88%; }
   .hero__copy { padding-bottom: 0; }
+  .demo-line { margin-bottom: 4px; }
   .reassurance { grid-template-columns: 1fr 1fr; }
   .reassurance li { padding: 12px 16px; }
   .mag, .mag--rev, .atelier, .pdp, .cart-page, .footer__grid, .feature-grid, .rooms, .set-list, .coll-grid {
