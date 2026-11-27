@@ -333,7 +333,7 @@
           s.sc(1 - a * 0.1);
           s.pz(desk ? 50 + (1 - a) * 70 : 30);
           s.px(dd * (desk ? -60 : -20));
-          s.mo(clamp(1.25 - a * 1.6, 0.25, 1));
+          s.mo(clamp(1.25 - a * 1.6, 0.45, 1));
           s.my(a * 24);
           if (Math.abs(dd) < bestD) { bestD = Math.abs(dd); best = i; }
         });

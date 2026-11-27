@@ -1,0 +1,98 @@
+/* v7b — mouvement. Tout est conditionné par .has-motion (posé par le script d'en-tête
+   si prefers-reduced-motion n'est pas « reduce »). Transforms et opacity uniquement. */
+
+@keyframes up{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+@keyframes cov{from{transform:translate3d(46px,38px,0) rotate(3.2deg)}to{transform:none}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes turnout{from{transform:none}to{transform:translate3d(-100%,0,0)}}
+
+/* hero : le h1 n'est PAS animé (élément LCP). On anime folio, filets, sous-titre, vignette. */
+.has-motion .hero .folio-bar>span{animation:up .9s .05s var(--ease) both}
+.has-motion .hero .folio-bar>span:nth-child(2){animation-delay:.15s}
+.has-motion .hero .folio-bar>span:nth-child(3){animation-delay:.25s}
+.has-motion .cover-sheet{animation:cov 1.3s .15s var(--ease) both;will-change:transform}
+.has-motion .hero-sub{animation:up .9s .35s var(--ease) both}
+.has-motion .hero-offer{animation:up .9s .5s var(--ease) both}
+.has-motion .hero .btn-row{animation:up .9s .65s var(--ease) both}
+.has-motion .margin-note{animation:up .9s .9s var(--ease) both}
+.has-motion .cover-no{animation:up .9s .8s var(--ease) both}
+.has-motion .facts li{animation:up .9s .8s var(--ease) both}
+.has-motion .facts li:nth-child(2){animation-delay:.9s}
+.has-motion .facts li:nth-child(3){animation-delay:1s}
+.has-motion .facts li:nth-child(4){animation-delay:1.1s}
+
+/* révélations au scroll (éléments secondaires seulement) */
+.has-motion [data-rv]{opacity:0;transform:translate3d(0,30px,0);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:var(--dl,0s)}
+.has-motion [data-rv].in{opacity:1;transform:none}
+.has-motion [data-rule]{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s var(--ease)}
+.has-motion [data-rule].in{transform:none}
+.has-motion .bar i{transform:scaleX(0);transition:transform 1.4s .2s var(--ease)}
+.has-motion .in .bar i,.has-motion .bar.in i{transform:none}
+.has-motion .review-q{will-change:transform}
+
+/* rail de projection : défilement horizontal piloté par le scroll vertical (sticky, sans pin) */
+@media (min-width:900px){
+  .has-motion .rail{height:var(--rail-h,560vh)}
+  .has-motion .rail-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+  .has-motion .rail-viewport{overflow:visible;scroll-snap-type:none;padding:var(--hdr) 0 3.6rem}
+  .has-motion .rail-track{gap:6vw;padding-inline:8vw 6vw;will-change:transform;align-items:center}
+  .has-motion .rail-intro{width:min(34vw,32rem)}
+  .has-motion .dock{--sw:min(50vw,calc((100svh - 230px)*1.55));width:auto;grid-template-columns:var(--sw) clamp(230px,21vw,330px);gap:3.4vw;align-items:center}
+  .has-motion .dock-scene{transform-style:preserve-3d;transform:perspective(1700px) rotateY(calc(var(--d,0)*-20deg)) rotateX(calc(var(--a,0)*5deg)) scale(calc(1 - var(--a,0)*.12));will-change:transform}
+  .has-motion .dev-phone{transform:translate3d(calc(var(--d,0)*-40px),0,70px)}
+  .has-motion .dock-meta{transform:translate3d(calc(var(--d,0)*-60px),0,0)}
+  .has-motion .rail-outro{width:min(32vw,30rem)}
+  .has-motion .rail-hud{display:flex;position:absolute;left:8vw;right:6vw;bottom:1.4rem;align-items:center;gap:1.4rem;font:400 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cream-2)}
+  .has-motion .rail-hud b{color:var(--cream);font-weight:500}
+  .has-motion .rail-hud .prog{flex:1;height:1px;background:rgba(246,240,226,.3);position:relative}
+  .has-motion .rail-hud .prog i{position:absolute;inset:-1px 0 auto 0;height:3px;background:var(--blue-lt);transform-origin:0 50%;transform:scaleX(var(--rp,0))}
+  .has-motion .swipe{display:none}
+}
+
+/* plaques qui pivotent */
+@media (min-width:900px){
+  .has-motion .plates{height:380vh}
+  .has-motion .plates-sticky{position:sticky;top:var(--hdr);height:calc(100svh - var(--hdr));display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);grid-template-areas:"head stage" "caps stage";align-content:center;column-gap:4vw;row-gap:1.4rem;overflow:hidden;padding-inline:var(--pad);max-width:var(--max);margin:0 auto}
+  .has-motion .plates-sticky .sec-head{grid-area:head;margin:0;align-self:end}
+  .has-motion .plates-sticky h2{font-size:clamp(2.4rem,1rem + 3.6vw,5rem)}
+  .has-motion .plates-sticky .sec-head>p:last-child{display:none}
+  .has-motion .plates-stage{grid-area:stage;display:block;position:relative;aspect-ratio:16/10.4;perspective:1800px;align-self:center;margin-right:2vw}
+  .has-motion .plates-captions{grid-area:caps;grid-template-columns:1fr;margin:0;align-self:start}
+  .has-motion .cap{padding:.55rem 0;border-bottom:1px solid var(--rule)}
+  .has-motion .cap:not(.is-on) .mono,.has-motion .cap:not(.is-on) h3{color:var(--ink-2)}
+  .has-motion .plates-sticky .sec-head{position:relative;z-index:20}
+  .has-motion .cap+.cap{border-left:0;padding-left:0}
+  .has-motion .cap.is-on{opacity:1}
+  .has-motion .cap p{display:none}
+  .has-motion .cap.is-on p{display:block}
+  .has-motion .cap h3{font-size:1.7rem;margin:.1rem 0}
+}
+@media (max-width:899px){
+  .has-motion .plates{height:300vh}
+  .has-motion .plates-sticky{position:sticky;top:var(--hdr);height:calc(100svh - var(--hdr));display:flex;flex-direction:column;justify-content:center;gap:1.2rem;overflow:hidden;padding:0 var(--pad)}
+  .has-motion .plates-sticky .sec-head{margin:0;gap:.6rem}
+  .has-motion .plates-sticky h2{font-size:clamp(2rem,1.2rem + 4vw,3rem)}
+  .has-motion .plates-sticky .sec-head>p:last-child{display:none}
+  .has-motion .plates-stage{display:block;position:relative;aspect-ratio:16/10.6;perspective:1400px;margin:0 4% 0 0}
+  .has-motion .plates-captions{display:grid;grid-template-columns:1fr;margin:0}
+  .has-motion .cap{grid-area:1/1;opacity:0;padding:.4rem 0 0!important;border:0!important;transition:opacity .35s}
+  .has-motion .cap.is-on{opacity:1}
+}
+.has-motion .plate{position:absolute;inset:0;transform-origin:0 100%;will-change:transform,opacity;backface-visibility:hidden}
+.has-motion .plate img{height:100%}
+.plate-sh{display:block;position:absolute;inset:0;background:var(--ink);transform:translate(calc(8px + var(--r,0)*18px),calc(10px + var(--r,0)*12px));z-index:-1}
+
+/* méthode : cartes qui s'empilent */
+.has-motion .step{transform:scale(var(--sc,1));transform-origin:50% 0}
+
+/* bouton magnétique */
+.has-motion .magnetic{will-change:transform}
+
+/* tournure de page */
+html.is-arriving .turn{visibility:visible;transform:none;animation:turnout .75s .05s var(--ease) forwards}
+.turn.go{visibility:visible;transform:none;transition:transform .5s var(--ease)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .ticker-in{transform:none}
+}

@@ -785,3 +785,9 @@ em{font-style:italic}
 p.site-link{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.4rem 0}
 p.site-link small{color:var(--ink-3);font-size:.8rem}
 .dock-meta .site-link{margin-top:.8rem;align-self:flex-start}
+/* contraste (Lighthouse 27/11 17h28) */
+.layers.is-scrubbed .layers-list li{opacity:1}
+.layers.is-scrubbed .layers-list li:not(.is-on) b{color:var(--ink-2)}
+.s1 p,.s1 .step-out>span:first-child{color:var(--ink)}
+.step-out>span:first-child{color:#8E2409}
+.s4 .step-out>span:first-child{color:var(--verm-light)}
