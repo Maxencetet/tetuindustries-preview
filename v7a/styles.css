@@ -847,3 +847,19 @@ p.site-link small{color:var(--ink-3);font-size:.8rem}
   .nav a:hover,.nav a[aria-current="page"]{background:none;color:var(--verm-ink)}
   .hd-cta{margin-left:auto;margin-right:12px}
 }
+/* Rail portfolio : boutons, clavier, snap mobile (27/11 18h45) */
+.work-side{flex-wrap:wrap}
+.work-nav{display:flex;gap:.5rem}
+.work-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-size:1.15rem;cursor:pointer;display:grid;place-items:center;transition:transform .25s var(--ease-out),background .25s,color .25s}
+.work-btn:hover:not(:disabled){background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.work-btn:disabled{opacity:.35;cursor:default}
+.work-viewport:focus-visible{outline:3px solid var(--verm-ink);outline-offset:-3px;border-radius:var(--r-m)}
+.work:not(.is-scrubbed) .work-viewport{scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.work:not(.is-scrubbed) .work-viewport::-webkit-scrollbar{display:none}
+.work:not(.is-scrubbed) .dock{scroll-snap-align:center;scroll-snap-stop:always}
+@media (max-width:899px){
+  .work-pin{min-height:0;padding-bottom:20px}
+  .work-side{width:100%;justify-content:space-between;align-items:center}
+  .work-side p:first-child{flex-basis:100%}
+  .work-btn{width:44px;height:44px}
+}

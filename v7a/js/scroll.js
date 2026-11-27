@@ -234,8 +234,51 @@
     var dot = $('[data-method-dot]', sec);
     var stepEls = $$('.step', track);
 
-    mm.add(MQ, function (ctx) {
-      var desk = ctx.conditions.desk;
+    /* Navigation clavier / boutons (27/11 18h30) : marche en mode scrubbé (desktop) et natif (mobile, snap) */
+    var go = null;
+    function setActive(best) {
+      if (counter) counter.textContent = (best < 9 ? '0' : '') + (best + 1);
+      glows.forEach(function (g, k) { g.classList.toggle('is-on', k === best); });
+      sec.setAttribute('data-active', best);
+      var pv = $('[data-work-prev]', sec), nx = $('[data-work-next]', sec);
+      if (pv) pv.disabled = best <= 0;
+      if (nx) nx.disabled = best >= docks.length - 1;
+    }
+    function current() { return +(sec.getAttribute('data-active') || 0); }
+    function goNative(i, smooth) {
+      var dk = docks[i]; if (!dk) return;
+      vp.scrollTo({ left: dk.offsetLeft - (vp.clientWidth - dk.offsetWidth) / 2, behavior: smooth && !TI.reduce ? 'smooth' : 'auto' });
+    }
+    function goTo(i) { i = clamp(i, 0, docks.length - 1); if (go) go(i); else goNative(i, true); }
+    var pv = $('[data-work-prev]', sec), nx = $('[data-work-next]', sec);
+    pv && pv.addEventListener('click', function () { goTo(current() - 1); });
+    nx && nx.addEventListener('click', function () { goTo(current() + 1); });
+    sec.addEventListener('keydown', function (e) {
+      if (e.target !== vp && !e.target.closest('.work-nav')) return;
+      var k = e.key, i = current();
+      if (k === 'ArrowRight') { e.preventDefault(); goTo(i + 1); }
+      else if (k === 'ArrowLeft') { e.preventDefault(); goTo(i - 1); }
+      else if (k === 'Home') { e.preventDefault(); goTo(0); }
+      else if (k === 'End') { e.preventDefault(); goTo(docks.length - 1); }
+    });
+    docks.forEach(function (dk, i) {
+      dk.addEventListener('focusin', function () { if (i !== current()) { if (go) go(i, true); else goNative(i, false); } });
+    });
+    // mode natif : compteur au défilement
+    var tk = 0;
+    vp.addEventListener('scroll', function () {
+      if (sec.classList.contains('is-scrubbed') || tk) return;
+      tk = requestAnimationFrame(function () {
+        tk = 0; var c = vp.scrollLeft + vp.clientWidth / 2, best = 0, bd = 1e9;
+        docks.forEach(function (dk, i) { var dd = Math.abs(dk.offsetLeft + dk.offsetWidth / 2 - c); if (dd < bd) { bd = dd; best = i; } });
+        if (best !== current()) setActive(best);
+      });
+    }, { passive: true });
+    setActive(0);
+
+    // Scrub horizontal : desktop seulement. Mobile : défilement natif avec scroll-snap.
+    mm.add({ desk: MQ.desk }, function (ctx) {
+      var desk = true;
       sec.classList.add('is-scrubbed');
       vp.scrollLeft = 0;
       var lefts = [];
@@ -296,8 +339,51 @@
     var glows = $$('i', glow);
     glows[0] && glows[0].classList.add('is-on');
 
-    mm.add(MQ, function (ctx) {
-      var desk = ctx.conditions.desk;
+    /* Navigation clavier / boutons (27/11 18h30) : marche en mode scrubbé (desktop) et natif (mobile, snap) */
+    var go = null;
+    function setActive(best) {
+      if (counter) counter.textContent = (best < 9 ? '0' : '') + (best + 1);
+      glows.forEach(function (g, k) { g.classList.toggle('is-on', k === best); });
+      sec.setAttribute('data-active', best);
+      var pv = $('[data-work-prev]', sec), nx = $('[data-work-next]', sec);
+      if (pv) pv.disabled = best <= 0;
+      if (nx) nx.disabled = best >= docks.length - 1;
+    }
+    function current() { return +(sec.getAttribute('data-active') || 0); }
+    function goNative(i, smooth) {
+      var dk = docks[i]; if (!dk) return;
+      vp.scrollTo({ left: dk.offsetLeft - (vp.clientWidth - dk.offsetWidth) / 2, behavior: smooth && !TI.reduce ? 'smooth' : 'auto' });
+    }
+    function goTo(i) { i = clamp(i, 0, docks.length - 1); if (go) go(i); else goNative(i, true); }
+    var pv = $('[data-work-prev]', sec), nx = $('[data-work-next]', sec);
+    pv && pv.addEventListener('click', function () { goTo(current() - 1); });
+    nx && nx.addEventListener('click', function () { goTo(current() + 1); });
+    sec.addEventListener('keydown', function (e) {
+      if (e.target !== vp && !e.target.closest('.work-nav')) return;
+      var k = e.key, i = current();
+      if (k === 'ArrowRight') { e.preventDefault(); goTo(i + 1); }
+      else if (k === 'ArrowLeft') { e.preventDefault(); goTo(i - 1); }
+      else if (k === 'Home') { e.preventDefault(); goTo(0); }
+      else if (k === 'End') { e.preventDefault(); goTo(docks.length - 1); }
+    });
+    docks.forEach(function (dk, i) {
+      dk.addEventListener('focusin', function () { if (i !== current()) { if (go) go(i, true); else goNative(i, false); } });
+    });
+    // mode natif : compteur au défilement
+    var tk = 0;
+    vp.addEventListener('scroll', function () {
+      if (sec.classList.contains('is-scrubbed') || tk) return;
+      tk = requestAnimationFrame(function () {
+        tk = 0; var c = vp.scrollLeft + vp.clientWidth / 2, best = 0, bd = 1e9;
+        docks.forEach(function (dk, i) { var dd = Math.abs(dk.offsetLeft + dk.offsetWidth / 2 - c); if (dd < bd) { bd = dd; best = i; } });
+        if (best !== current()) setActive(best);
+      });
+    }, { passive: true });
+    setActive(0);
+
+    // Scrub horizontal : desktop seulement. Mobile : défilement natif avec scroll-snap.
+    mm.add({ desk: MQ.desk }, function (ctx) {
+      var desk = true;
       sec.classList.add('is-scrubbed');
       vp.scrollLeft = 0;
       var offs = [], wds = [];
@@ -337,14 +423,10 @@
           s.my(a * 24);
           if (Math.abs(dd) < bestD) { bestD = Math.abs(dd); best = i; }
         });
-        if (best !== active) {
-          active = best;
-          if (counter) counter.textContent = (best < 9 ? '0' : '') + (best + 1);
-          glows.forEach(function (g, k) { g.classList.toggle('is-on', k === best); });
-        }
+        if (best !== active) { active = best; setActive(best); }
       }
 
-      gsap.fromTo(track, { x: 0 }, {
+      var tw = gsap.fromTo(track, { x: 0 }, {
         x: function () { return -dist(); }, ease: 'none',
         scrollTrigger: {
           trigger: TI.stick(pinEl, desk ? 3.0 : 2.1), pin: false, start: 'top top', end: desk ? '+=300%' : '+=210%',
@@ -354,11 +436,21 @@
         onUpdate: fx
       });
       fx();
+      go = function (i, instant) {
+        var st = tw.scrollTrigger; if (!st) return;
+        var p = clamp((offs[i] + wds[i] * 0.42 - vp.clientWidth / 2) / (dist() || 1), 0, 1);
+        var y = st.start + p * (st.end - st.start);
+        if (TI.lenis && !instant) TI.lenis.scrollTo(y, { duration: 0.9 });
+        else if (TI.lenis) TI.lenis.scrollTo(y, { immediate: true });
+        else w.scrollTo({ top: y, behavior: instant ? 'auto' : 'smooth' });
+      };
 
       return function () {
+        go = null;
         sec.classList.remove('is-scrubbed');
-        if (counter) counter.textContent = '01';
-        glows.forEach(function (g, k) { g.classList.toggle('is-on', k === 0); });
+        TI.unstick(pinEl);
+        gsap.set(track, { clearProps: 'transform' });
+        setActive(0);
       };
     });
   });
