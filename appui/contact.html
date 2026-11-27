@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contact · Appui</title>
+<meta name="description" content="Contacter Appui.">
+<meta name="theme-color" content="#F4EFE8">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/appui.css">
+<script src="assets/data/produit.js"></script>
+<script src="assets/data/images.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/quiz.js" defer></script>
+</head>
+<body>
+<a class="sr skip" href="#main">Aller au contenu</a>
+<div class="band" data-band></div>
+<header class="hd"><div class="wrap hd-in">
+<a class="logo" href="index.html"><img src="assets/img/logo-appui.svg" width="396" height="126" alt="Appui, accueil"></a>
+<nav class="nav" aria-label="Navigation principale"><a class="ul" href="produit.html">Le Seconde-peau</a><a class="ul" href="index.html#coloris">Coloris</a><a class="ul" href="guide-des-tailles.html" data-guide-open>Guide des tailles</a><a class="ul" href="a-propos.html">Notre histoire</a></nav>
+<div class="hd-r"><button type="button" class="ey ul hd-quiz" data-quiz-open>Trouvez votre taille</button><button type="button" class="ey ul" data-cart-open>Panier&nbsp;<span data-cart-count>(0)</span></button><button type="button" class="ey ul menu-btn" data-menu-open aria-expanded="false">Menu</button></div>
+</div></header>
+<main id="main">
+<div class="wrap ph-h"><p class="ey">Aide</p><h1 class="d1">Nous <em>écrire</em></h1><p class="lead">Une question sur votre taille, une commande, un retour : nous vous répondons par e-mail. Adresse : à confirmer.</p></div>
+<div class="wrap" style="padding-bottom:144px">
+<form class="form" data-contact novalidate>
+<label><span class="ey">Nom</span><input class="field" name="nom" autocomplete="name"></label>
+<label><span class="ey">E-mail</span><input class="field" type="email" name="email" autocomplete="email"></label>
+<label><span class="ey">Votre message</span><textarea class="field" name="message"></textarea></label>
+<button type="submit" class="btn btn-ink">Envoyer</button>
+<p class="ok" role="status" data-contact-msg></p>
+</form>
+<script>document.querySelector('[data-contact]').addEventListener('submit',function(e){e.preventDefault();document.querySelector('[data-contact-msg]').textContent='Formulaire non actif sur cette preview : rien n\'a été envoyé.';});</script>
+</div>
+</main>
+<footer class="ft"><div class="wrap">
+<p class="ft-sig" aria-hidden="true">Tenir sans <em>serrer</em></p>
+<div class="ft-cols">
+<p class="ft-intro">Appui. Un soutien-gorge seconde peau, sans armature, pensé pour les bonnets A et B.</p>
+<div><p class="ey">Boutique</p><ul><li><a class="ul" href="produit.html">Le Seconde-peau</a></li><li><a class="ul" href="collection.html">Les soutiens-gorge</a></li><li><a class="ul" href="index.html#coloris">Coloris</a></li><li><a class="ul" href="a-propos.html">Notre histoire</a></li><li><button type="button" class="ul" data-quiz-open>Trouvez votre taille</button></li></ul></div>
+<div><p class="ey">Aide</p><ul><li><a class="ul" href="legal/livraison.html">Livraison</a></li><li><a class="ul" href="legal/retours.html">Retours</a></li><li><a class="ul" href="guide-des-tailles.html">Guide des tailles</a></li><li><a class="ul" href="faq.html">FAQ</a></li><li><a class="ul" href="contact.html">Contact</a></li></ul></div>
+<div><p class="ey">Légal</p><ul><li><a class="ul" href="legal/mentions-legales.html">Mentions légales</a></li><li><a class="ul" href="legal/cgv.html">CGV</a></li><li><a class="ul" href="legal/confidentialite.html">Confidentialité</a></li><li><a class="ul" href="legal/cookies.html">Cookies</a></li></ul></div>
+</div>
+<div class="ft-b small"><span>© 2026 Appui</span><span>Pensé pour les bonnets A et B.</span></div>
+</div></footer>
+</body>
+</html>
