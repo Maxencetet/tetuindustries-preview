@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Commande (démonstration) | APPUI</title>
+<meta name="description" content="Démonstration de la commande : paiement non actif sur la preview.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F4EFE8">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/appui.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('js-motion')})(document.documentElement)</script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/commande.js" defer></script>
+</head>
+<body class="page">
+<a class="sr skip" href="#contenu">Aller au contenu</a>
+<div class="annonce" role="region" aria-label="Informations de livraison">
+  <ul>
+    <li>Livraison offerte dès <span data-cfg="seuil">45 €</span> <span class="ac on-dark">à confirmer</span></li>
+    <li>Échange de taille sous <span data-cfg="echange">14 jours</span> <span class="ac on-dark">à confirmer</span></li>
+    <li>Retour 14 jours</li>
+  </ul>
+</div>
+<header class="header">
+  <div class="wrap">
+    <button class="icon-btn burger" type="button" data-menu aria-haspopup="dialog" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    <a class="logo" href="index.html" aria-label="APPUI, accueil"><img src="assets/img/logo-appui.svg" alt="APPUI" width="104" height="33"></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="produit.html">Le Seconde-peau</a>
+      <a href="guide-des-tailles.html" data-open-quiz>Trouver ma taille</a>
+      <a href="faq.html">Aide</a>
+    </nav>
+    <div class="h-actions">
+      <a class="ma-taille" href="produit.html" data-ma-taille>Ma taille</a>
+      <button class="icon-btn" type="button" data-cart-open aria-label="Panier, 0 article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" data-n="0">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="wrap page-txt">
+
+<p class="kicker">Commande</p>
+<h1 class="h1">Paiement non actif <span class="it">sur la preview.</span></h1>
+<p class="lead">Cette page remplace le paiement sécurisé de la future boutique. Aucune commande n'est passée, aucune donnée n'est envoyée.</p>
+<div class="taille-box" style="margin-top:24px"><h2 class="h3" style="margin:0">Récapitulatif</h2><div data-recap><p class="vide">Votre panier est vide.</p></div></div>
+<p style="margin-top:24px"><a class="btn btn-p" href="produit.html">Retour au Seconde-peau</a> <button class="btn btn-s" type="button" data-cart-open>Modifier le panier</button></p>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="logo-f"><img src="assets/img/logo-appui.svg" alt="APPUI" width="120" height="38" class="logo-inv" loading="lazy"><p class="sig">Tenir sans serrer.</p></div>
+      <div><h3>Boutique</h3><ul><li><a href="produit.html">Le Seconde-peau</a></li><li><a href="guide-des-tailles.html">Guide des tailles</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h3>Aide</h3><ul><li><a href="livraison-retours.html#livraison">Livraison</a></li><li><a href="livraison-retours.html#retours">Politique de retour</a></li><li><a href="faq.html#contact">Contact</a></li></ul></div>
+      <div><h3>Légal</h3><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><span class="avenir">CGV — à venir</span></li></ul></div>
+    </div>
+    <p class="fine">© 2026 APPUI · Preview de démonstration : aucun paiement actif · Visuels d'illustration, non contractuels — photos du produit réel à venir.</p>
+  </div>
+</footer>
+</body>
+</html>
