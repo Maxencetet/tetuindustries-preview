@@ -481,10 +481,16 @@
     return s;
   }
 
+  /* LCP / premier écran (G1 03/12) : ce qui est déjà visible au chargement n'a pas d'entrée animée. */
+  function inFirstScreen(el) {
+    return el.getBoundingClientRect().top < (w.innerHeight || d.documentElement.clientHeight);
+  }
+
   function setupReveals(mm) {
     mm.add('(prefers-reduced-motion: no-preference)', function () {
       var splits = [];
       d.querySelectorAll('[data-split]:not([data-split="hero"])').forEach(function (el) {
+        if (inFirstScreen(el)) return;
         var s = splitLines(el);
         if (!s) return;
         splits.push(s);
@@ -496,6 +502,7 @@
       });
 
       d.querySelectorAll('[data-reveal]').forEach(function (el) {
+        if (inFirstScreen(el)) return;
         gsap.fromTo(el, { y: 40, opacity: 0 }, {
           y: 0, opacity: 1, duration: 1.1, ease: 'expo.out',
           scrollTrigger: { trigger: el, start: 'top 90%', once: true }

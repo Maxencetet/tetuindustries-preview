@@ -564,7 +564,8 @@
   TI.scenes.push(function (mm) {
     var week = $('[data-week]');
     if (!week) return;
-    mm.add(MQ, function () {
+    // desktop seulement : sur mobile, la carte est dans le premier écran (pas d'entrée masquée)
+    mm.add(MQ.desk, function () {
       gsap.fromTo($$('.week-d', week), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.06, ease: 'expo.out', delay: 0.5 });
       gsap.fromTo($$('.rdv-item'), { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 1, stagger: 0.08, ease: 'expo.out', delay: 0.4 });
     });

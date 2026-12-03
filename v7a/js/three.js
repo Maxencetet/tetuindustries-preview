@@ -22,7 +22,9 @@
     if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
   } catch (e) { return; }
 
-  var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+  // Copie locale (G1 03/12, plus de CDN) : chemin résolu depuis l'URL de ce script (js/three.js), pas depuis la page.
+  var selfSrc = (d.currentScript && d.currentScript.src) || (d.querySelector('script[src*="three.js"]') || {}).src;
+  var THREE_URL = selfSrc ? new URL('../assets/vendor/three.module.min.js', selfSrc).href : new URL('assets/vendor/three.module.min.js', location.href).href;
 
   var FRAG = [
     'uniform float uTime;',

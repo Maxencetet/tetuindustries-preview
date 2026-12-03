@@ -17,7 +17,7 @@
 .pt i:nth-child(2){background:var(--verm)}
 .pt i:nth-child(3){background:var(--paper);background-image:var(--fibers)}
 .pt-logo{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-20deg)}
-.pt-logo img{width:44px;height:44px}
+.pt-logo img{width:44px;height:auto}
 .is-leaving .pt{visibility:visible;pointer-events:all}
 .is-leaving .pt i{transform:translateY(0);transition:transform .4s var(--ease-io)}
 .is-leaving .pt i:nth-child(2){transition-delay:.05s}

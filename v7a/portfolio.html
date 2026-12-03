@@ -2,16 +2,37 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zLOgMsaO5Q+cZtW61+MhhPVH/8tApPcwLb0rdXpQywk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio : un cas réel, Perché, et cinq maquettes — Tetu Industries</title>
 <meta name="description" content="Perché, boutique Shopify réelle et en ligne, lue décision par décision. Puis CRAN/, Gazouille, Ysaure, Ouvrée et Ondée : cinq maquettes, projets conceptuels, jamais des clients.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://maxencetet.github.io/tetuindustries-preview/v7a/portfolio.html">
 <meta name="theme-color" content="#F5EDDF">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="icon" href="assets/logos/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
+<style id="critical-css">:root{--paper:#F5EDDF;--ink:#1B1410;--ink-2:#4B3B30;--verm-ink:#B12E0D;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.6}
+h1,h2,p{margin:0}h1,h2{font-weight:inherit}
+.wrap{width:min(100% - 2*var(--gut),var(--maxw));margin-inline:auto}
+.hd{position:fixed;inset:0 0 auto 0;z-index:80;padding:14px var(--gut) 0}
+.hd-in{display:flex;align-items:center;gap:1.4rem;max-width:var(--maxw);margin:0 auto;padding:10px 0}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:600;font-size:.98rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto;color:inherit}
+.h1{font-family:var(--f-display);font-weight:600;font-size:clamp(2.1rem,1rem + 3.6vw,4.6rem);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.h1 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--verm-ink);font-size:1.12em;line-height:.9}
+.lead{font-size:clamp(1.06rem,1rem + .35vw,1.25rem);line-height:1.55;color:var(--ink-2);max-width:36em}
+.hero{position:relative;min-height:100svh;padding:calc(var(--hd-h) + clamp(28px,6vh,72px)) 0 clamp(120px,24vh,260px);overflow:hidden;background:var(--paper)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.hero .h1{max-width:11.5em}
+.hero .lead{margin-top:clamp(18px,3vh,28px)}
+.page-hero{position:relative;padding:calc(var(--hd-h) + clamp(40px,9vh,110px)) 0 clamp(40px,7vh,80px);overflow:hidden}
+.page-hero .h1{font-size:clamp(2rem,1.1rem + 3.8vw,4.6rem);max-width:20em}
+.page-hero .lead{margin-top:1.4rem}
+@media (max-width:899px){:root{--hd-h:68px}.hd{padding:10px 12px 0}.hd-in{padding-inline:8px}.hero{padding-bottom:clamp(90px,14vh,140px)}.hero-grid{grid-template-columns:1fr;gap:56px}}</style>
 <link rel="stylesheet" href="styles.css">
 <style id="motion-css">/* =========================================================
    v7a — motion : transitions de page, curseur, split, reduced-motion
@@ -32,7 +53,7 @@
 .pt i:nth-child(2){background:var(--verm)}
 .pt i:nth-child(3){background:var(--paper);background-image:var(--fibers)}
 .pt-logo{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-20deg)}
-.pt-logo img{width:44px;height:44px}
+.pt-logo img{width:44px;height:auto}
 .is-leaving .pt{visibility:visible;pointer-events:all}
 .is-leaving .pt i{transform:translateY(0);transition:transform .4s var(--ease-io)}
 .is-leaving .pt i:nth-child(2){transition-delay:.05s}
@@ -79,19 +100,19 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-stopped{overflow:hidden}</style>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/scroll.js" defer></script>
 </head>
 <body class="page-portfolio">
 <a class="skip" href="#main">Aller au contenu</a>
-<div class="pt" aria-hidden="true"><i></i><i></i><i></i><span class="pt-logo"><img src="assets/logos/logo-ti-noir-68.png" width="44" height="49" alt=""></span></div>
+<div class="pt" aria-hidden="true"><i></i><i></i><i></i><span class="pt-logo"><img src="assets/logo/logo-ti-noir.svg" width="44" height="47" alt=""></span></div>
 
 <header class="hd" data-hd>
   <div class="hd-in">
-    <a class="brand" href="index.html" aria-label="Tetu Industries, accueil"><img src="assets/logos/logo-ti-noir-68.png" width="34" height="38" alt=""><span>Tetu Industries</span></a>
+    <a class="brand" href="index.html" aria-label="Tetu Industries, accueil"><img src="assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><span>Tetu Industries</span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <ul>
         <li><a href="index.html#offre">Offre</a></li>
@@ -112,18 +133,23 @@ html.lenis,html.lenis body{height:auto}
 <main id="main">
 
 <section class="page-hero" aria-labelledby="pf-title">
-  <div class="wrap">
-    <p class="crumb" data-hero-in><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Portfolio</span></p>
-    <h1 class="h1" id="pf-title">Un cas réel, <em>cinq maquettes.</em></h1>
-    <p class="lead" data-hero-in>Je n'affiche que ce que je peux montrer&nbsp;: Perché, en ligne, que je gère avec un associé, et cinq maquettes, des projets conceptuels pour explorer des directions différentes. Ces cinq-là ne sont pas des clients.</p>
-    <ul class="demo-traits" data-hero-in aria-label="Aller à un projet">
-      <li><a class="link-arrow" href="#perche">Perché</a></li>
-      <li><a class="link-arrow" href="#cran">CRAN/</a></li>
-      <li><a class="link-arrow" href="#gazouille">Gazouille</a></li>
-      <li><a class="link-arrow" href="#ysaure">Ysaure</a></li>
-      <li><a class="link-arrow" href="#ouvree">Ouvrée</a></li>
-      <li><a class="link-arrow" href="#ondee">Ondée</a></li>
-      </ul>
+  <div class="wrap pf-hero">
+    <div class="pf-hero-copy">
+      <p class="crumb" data-hero-in><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Portfolio</span></p>
+      <h1 class="h1" id="pf-title">Un cas réel, <em>cinq maquettes.</em></h1>
+      <p class="lead" data-hero-in>Je n'affiche que ce que je peux montrer&nbsp;: Perché, en ligne, que je gère avec un associé, et cinq maquettes, des projets conceptuels pour explorer des directions différentes. Ces cinq-là ne sont pas des clients.</p>
+    </div>
+    <nav class="pf-index" data-hero-in aria-label="Index des projets">
+      <p class="pf-index-h">Index, 6 projets</p>
+      <ol>
+        <li><a href="#perche"><span class="pf-n">01</span><span class="pf-name">Perché</span><span class="pf-go" aria-hidden="true">→</span><span class="pf-niche">Mobilier pour chats et chiens. Cas réel, en ligne.</span></a></li>
+        <li><a href="#cran"><span class="pf-n">02</span><span class="pf-name">CRAN/</span><span class="pf-go" aria-hidden="true">→</span><span class="pf-niche">Streetwear, drops numérotés. Maquette.</span></a></li>
+        <li><a href="#gazouille"><span class="pf-n">03</span><span class="pf-name">Gazouille</span><span class="pf-go" aria-hidden="true">→</span><span class="pf-niche">Boissons pétillantes, box à composer. Maquette.</span></a></li>
+        <li><a href="#ysaure"><span class="pf-n">04</span><span class="pf-name">Ysaure</span><span class="pf-go" aria-hidden="true">→</span><span class="pf-niche">Joaillerie fine, ton éditorial. Maquette.</span></a></li>
+        <li><a href="#ouvree"><span class="pf-n">05</span><span class="pf-name">Ouvrée</span><span class="pf-go" aria-hidden="true">→</span><span class="pf-niche">Céramique et lin, ton magazine. Maquette.</span></a></li>
+        <li><a href="#ondee"><span class="pf-n">06</span><span class="pf-name">Ondée</span><span class="pf-go" aria-hidden="true">→</span><span class="pf-niche">Soins corps et visage, quiz de rituel. Maquette.</span></a></li>
+      </ol>
+    </nav>
   </div>
 </section>
 
@@ -138,7 +164,7 @@ html.lenis,html.lenis body{height:auto}
       <div class="case-stage" data-case-stage>
         <div class="dev-desk">
           <div class="dev-screen">
-            <img src="assets/perche/accueil-desktop.webp" width="1440" height="900" alt="Accueil de Perché sur ordinateur : deux grandes entrées, Côté chat et Côté chien.">
+            <img src="assets/perche/accueil-desktop.webp" width="1440" height="900" alt="Accueil de Perché sur ordinateur : deux grandes entrées, Côté chat et Côté chien." loading="lazy" decoding="async">
             <a class="annot-pin" style="left:61.5%;top:30%" href="#note-1" aria-label="Note 1 : deux entrées dès l'accueil">1</a>
             <a class="annot-pin" style="left:90%;top:62%" href="#note-2" aria-label="Note 2 : un ton chaud par univers">2</a>
             <a class="annot-pin" style="left:93%;top:5%" href="#note-4" aria-label="Note 4 : les engagements visibles">4</a>
@@ -173,9 +199,9 @@ html.lenis,html.lenis body{height:auto}
       <div class="demo-copy">
         <p class="demo-tag">02 · Projet de démonstration</p>
         <h2 id="cran-title">CRAN/</h2>
-        <p>Vêtements lourds vendus en drops numérotés. Fond noir, grandes capitales larges, bordures de 2 px, mouvements instantanés. Ce qui a été dessiné : drop, fiche produit, archive, manifeste.</p>
+        <p>Vêtements lourds vendus en drops numérotés. Fond noir, grandes capitales larges, bordures de 2 px, mouvements instantanés. Ce qui a été dessiné&nbsp;:drop, fiche produit, archive, manifeste.</p>
         <ul class="demo-traits" aria-label="Ce que la maquette explore"><li>Archivo Expanded 900</li><li>Bordures de 2 px</li><li>Drops numérotés</li></ul>
-        <p class="legend">Maquette — projet conceptuel. Marque, produits et textes inventés&nbsp;: ce n'est pas un client, il n'y a ni résultat ni avis à afficher.</p>
+        <p class="legend">Maquette, projet conceptuel. Marque, produits et textes inventés&nbsp;: ce n'est pas un client, il n'y a ni résultat ni avis à afficher.</p>
         <p class="site-link"><a class="btn btn-ink" href="https://maxencetet.github.io/tetuindustries-preview/portfolio/cran/" target="_blank" rel="noopener noreferrer" data-magnetic><span class="btn-txt"><span>Voir le site<span class="sr-only"> CRAN/ (nouvel onglet)</span></span></span></a> <small>Projet de démonstration, maquette conceptuelle</small></p>
         <p><a class="link-arrow" href="rendez-vous.html" data-cursor="Appel">Parler d'une direction comme celle-ci</a></p>
       </div>
@@ -186,7 +212,7 @@ html.lenis,html.lenis body{height:auto}
       </div>
     </div>
     <figure class="planche" data-planche><picture><source type="image/avif" srcset="assets/portfolio/cran-planche-800.avif 800w, assets/portfolio/cran-planche-1600.avif 1600w" sizes="(min-width:1320px) 1264px, 92vw"><source type="image/webp" srcset="assets/portfolio/cran-planche-800.webp 800w, assets/portfolio/cran-planche-1600.webp 1600w" sizes="(min-width:1320px) 1264px, 92vw"><img src="assets/portfolio/cran-planche-1600.webp" srcset="assets/portfolio/cran-planche-800.webp 800w, assets/portfolio/cran-planche-1600.webp 1600w" sizes="(min-width:1320px) 1264px, 92vw" width="1600" height="1121" alt="Planche de la maquette CRAN/, projet conceptuel." loading="lazy" decoding="async"></picture></figure>
-    <p class="planche-cap">Planche CRAN/ — maquette, projet conceptuel.</p>
+    <p class="planche-cap">Planche CRAN/. Maquette, projet conceptuel.</p>
   </div>
 </section>
 
@@ -197,9 +223,9 @@ html.lenis,html.lenis body{height:auto}
       <div class="demo-copy">
         <p class="demo-tag">03 · Projet de démonstration</p>
         <h2 id="gazouille-title">Gazouille</h2>
-        <p>Boissons pétillantes peu sucrées, packs à composer. Une couleur saturée par parfum, ombres portées dures, boutons généreux. Ce qui a été dessiné : accueil, goûts, box à composer, version mobile.</p>
+        <p>Boissons pétillantes peu sucrées, packs à composer. Une couleur saturée par parfum, ombres portées dures, boutons généreux. Ce qui a été dessiné&nbsp;:accueil, goûts, box à composer, version mobile.</p>
         <ul class="demo-traits" aria-label="Ce que la maquette explore"><li>Bricolage Grotesque 800</li><li>Une couleur par parfum</li><li>Box à composer</li></ul>
-        <p class="legend">Maquette — projet conceptuel. Marque, produits et textes inventés&nbsp;: ce n'est pas un client, il n'y a ni résultat ni avis à afficher.</p>
+        <p class="legend">Maquette, projet conceptuel. Marque, produits et textes inventés&nbsp;: ce n'est pas un client, il n'y a ni résultat ni avis à afficher.</p>
         <p class="site-link"><a class="btn btn-ink" href="https://maxencetet.github.io/tetuindustries-preview/portfolio/gazouille/" target="_blank" rel="noopener noreferrer" data-magnetic><span class="btn-txt"><span>Voir le site<span class="sr-only"> Gazouille (nouvel onglet)</span></span></span></a> <small>Projet de démonstration, maquette conceptuelle</small></p>
         <p><a class="link-arrow" href="rendez-vous.html" data-cursor="Appel">Parler d'une direction comme celle-ci</a></p>
       </div>
@@ -210,7 +236,7 @@ html.lenis,html.lenis body{height:auto}
       </div>
     </div>
     <figure class="planche" data-planche><picture><source type="image/avif" srcset="assets/portfolio/gazouille-planche-800.avif 800w, assets/portfolio/gazouille-planche-1600.avif 1600w" sizes="(min-width:1320px) 1264px, 92vw"><source type="image/webp" srcset="assets/portfolio/gazouille-planche-800.webp 800w, assets/portfolio/gazouille-planche-1600.webp 1600w" sizes="(min-width:1320px) 1264px, 92vw"><img src="assets/portfolio/gazouille-planche-1600.webp" srcset="assets/portfolio/gazouille-planche-800.webp 800w, assets/portfolio/gazouille-planche-1600.webp 1600w" sizes="(min-width:1320px) 1264px, 92vw" width="1600" height="1100" alt="Planche de la maquette Gazouille, projet conceptuel." loading="lazy" decoding="async"></picture></figure>
-    <p class="planche-cap">Section « Compose ta box » de Gazouille — maquette, projet conceptuel.</p>
+    <p class="planche-cap">Section «&nbsp;Compose ta box&nbsp;» de Gazouille. Maquette, projet conceptuel.</p>
   </div>
 </section>
 
@@ -221,9 +247,9 @@ html.lenis,html.lenis body{height:auto}
       <div class="demo-copy">
         <p class="demo-tag">04 · Projet de démonstration</p>
         <h2 id="ysaure-title">Ysaure</h2>
-        <p>Joaillerie fine en or 18 k recyclé, ton éditorial. Fond ivoire, sérif à fort contraste, filets de 1 px, beaucoup d'air autour des pièces. Ce qui a été dessiné : accueil, fiche produit, collection, version mobile.</p>
+        <p>Joaillerie fine en or 18 k recyclé, ton éditorial. Fond ivoire, sérif à fort contraste, filets de 1 px, beaucoup d'air autour des pièces. Ce qui a été dessiné&nbsp;:accueil, fiche produit, collection, version mobile.</p>
         <ul class="demo-traits" aria-label="Ce que la maquette explore"><li>Bodoni Moda, capitales espacées</li><li>Fond ivoire, rayon 0</li><li>Filets de 1 px</li></ul>
-        <p class="legend">Maquette — projet conceptuel. Marque, produits et textes inventés&nbsp;: ce n'est pas un client, il n'y a ni résultat ni avis à afficher.</p>
+        <p class="legend">Maquette, projet conceptuel. Marque, produits et textes inventés&nbsp;: ce n'est pas un client, il n'y a ni résultat ni avis à afficher.</p>
         <p class="site-link"><a class="btn btn-ink" href="https://maxencetet.github.io/tetuindustries-preview/portfolio/ysaure/" target="_blank" rel="noopener noreferrer" data-magnetic><span class="btn-txt"><span>Voir le site<span class="sr-only"> Ysaure (nouvel onglet)</span></span></span></a> <small>Projet de démonstration, maquette conceptuelle</small></p>
         <p><a class="link-arrow" href="rendez-vous.html" data-cursor="Appel">Parler d'une direction comme celle-ci</a></p>
       </div>
@@ -234,7 +260,7 @@ html.lenis,html.lenis body{height:auto}
       </div>
     </div>
     <figure class="planche" data-planche><picture><source type="image/avif" srcset="assets/portfolio/ysaure-planche-800.avif 800w, assets/portfolio/ysaure-planche-1600.avif 1600w" sizes="(min-width:1320px) 1264px, 92vw"><source type="image/webp" srcset="assets/portfolio/ysaure-planche-800.webp 800w, assets/portfolio/ysaure-planche-1600.webp 1600w" sizes="(min-width:1320px) 1264px, 92vw"><img src="assets/portfolio/ysaure-planche-1600.webp" srcset="assets/portfolio/ysaure-planche-800.webp 800w, assets/portfolio/ysaure-planche-1600.webp 1600w" sizes="(min-width:1320px) 1264px, 92vw" width="1600" height="1105" alt="Planche de la maquette Ysaure, projet conceptuel." loading="lazy" decoding="async"></picture></figure>
-    <p class="planche-cap">Planche Ysaure — maquette, projet conceptuel.</p>
+    <p class="planche-cap">Planche Ysaure. Maquette, projet conceptuel.</p>
   </div>
 </section>
 
@@ -245,9 +271,9 @@ html.lenis,html.lenis body{height:auto}
       <div class="demo-copy">
         <p class="demo-tag">05 · Projet de démonstration</p>
         <h2 id="ouvree-title">Ouvrée</h2>
-        <p>Céramique et lin, direction magazine et nature morte. Chaux, terre cuite, beaucoup d'air autour des pièces. Ce qui a été dessiné : douze pages, un méga-menu par pièce de la maison, une recherche, une fiche avec cotes dessinées et « assortir le service », un tiroir et une vraie page panier, une vidéo d'atelier sous la ligne de flottaison. Photos libres de droits.</p>
+        <p>Céramique et lin, direction magazine et nature morte. Chaux, terre cuite, beaucoup d'air autour des pièces. Ce qui a été dessiné&nbsp;:douze pages, un méga-menu par pièce de la maison, une recherche, une fiche avec cotes dessinées et «&nbsp;assortir le service&nbsp;», un tiroir et une vraie page panier, une vidéo d'atelier sous la ligne de flottaison. Photos libres de droits.</p>
         <ul class="demo-traits" aria-label="Ce que la maquette explore"><li>Méga-menu par pièce</li><li>Cotes produit dessinées</li><li>Service à assortir</li><li>Page panier</li></ul>
-        <p class="legend">Maquette — projet conceptuel. Marque, produits et textes inventés&nbsp;: ce n'est pas un client, il n'y a ni résultat ni avis à afficher.</p>
+        <p class="legend">Maquette, projet conceptuel. Marque, produits et textes inventés&nbsp;: ce n'est pas un client, il n'y a ni résultat ni avis à afficher.</p>
         <p class="site-link"><a class="btn btn-ink" href="https://maxencetet.github.io/tetuindustries-preview/portfolio/ouvree/" target="_blank" rel="noopener noreferrer" data-magnetic><span class="btn-txt"><span>Voir le site<span class="sr-only"> Ouvrée (nouvel onglet)</span></span></span></a> <small>Projet de démonstration, maquette conceptuelle</small></p>
         <p><a class="link-arrow" href="rendez-vous.html" data-cursor="Appel">Parler d'une direction comme celle-ci</a></p>
       </div>
@@ -258,7 +284,7 @@ html.lenis,html.lenis body{height:auto}
       </div>
     </div>
     <figure class="planche" data-planche><picture><source type="image/avif" srcset="assets/portfolio/ouvree-planche-800.avif 800w, assets/portfolio/ouvree-planche-1600.avif 1600w" sizes="(min-width:1320px) 1264px, 92vw"><source type="image/webp" srcset="assets/portfolio/ouvree-planche-800.webp 800w, assets/portfolio/ouvree-planche-1600.webp 1600w" sizes="(min-width:1320px) 1264px, 92vw"><img src="assets/portfolio/ouvree-planche-1600.webp" srcset="assets/portfolio/ouvree-planche-800.webp 800w, assets/portfolio/ouvree-planche-1600.webp 1600w" sizes="(min-width:1320px) 1264px, 92vw" width="1600" height="1100" alt="Planche de la maquette Ouvrée, projet conceptuel." loading="lazy" decoding="async"></picture></figure>
-    <p class="planche-cap">Planche Ouvrée — maquette, projet conceptuel.</p>
+    <p class="planche-cap">Planche Ouvrée. Maquette, projet conceptuel.</p>
   </div>
 </section>
 
@@ -269,9 +295,9 @@ html.lenis,html.lenis body{height:auto}
       <div class="demo-copy">
         <p class="demo-tag">06 · Projet de démonstration</p>
         <h2 id="ondee-title">Ondée</h2>
-        <p>Soins corps et visage, rituels à l'eau. Lait d'avoine, sérif ronde, formes en pilule, mouvements lents. Ce qui a été dessiné : un quiz pour trouver son rituel, l'achat unique ou l'abonnement sur la fiche produit, des coffrets et un panier avec jauge de livraison.</p>
-        <ul class="demo-traits" aria-label="Ce que la maquette explore"><li>Quiz « trouver mon rituel »</li><li>Achat unique ou abonnement</li><li>Coffrets et panier</li></ul>
-        <p class="legend">Maquette — projet conceptuel. Marque, produits et textes inventés&nbsp;: ce n'est pas un client, il n'y a ni résultat ni avis à afficher.</p>
+        <p>Soins corps et visage, rituels à l'eau. Lait d'avoine, sérif ronde, formes en pilule, mouvements lents. Ce qui a été dessiné&nbsp;:un quiz pour trouver son rituel, l'achat unique ou l'abonnement sur la fiche produit, des coffrets et un panier avec jauge de livraison.</p>
+        <ul class="demo-traits" aria-label="Ce que la maquette explore"><li>Quiz «&nbsp;trouver mon rituel&nbsp;»</li><li>Achat unique ou abonnement</li><li>Coffrets et panier</li></ul>
+        <p class="legend">Maquette, projet conceptuel. Marque, produits et textes inventés&nbsp;: ce n'est pas un client, il n'y a ni résultat ni avis à afficher.</p>
         <p class="site-link"><a class="btn btn-ink" href="https://maxencetet.github.io/tetuindustries-preview/portfolio/ondee/" target="_blank" rel="noopener noreferrer" data-magnetic><span class="btn-txt"><span>Voir le site<span class="sr-only"> Ondée (nouvel onglet)</span></span></span></a> <small>Projet de démonstration, maquette conceptuelle</small></p>
         <p><a class="link-arrow" href="rendez-vous.html" data-cursor="Appel">Parler d'une direction comme celle-ci</a></p>
       </div>
@@ -282,7 +308,7 @@ html.lenis,html.lenis body{height:auto}
       </div>
     </div>
     <figure class="planche" data-planche><picture><source type="image/avif" srcset="assets/portfolio/ondee-planche-800.avif 800w, assets/portfolio/ondee-planche-1600.avif 1600w" sizes="(min-width:1320px) 1264px, 92vw"><source type="image/webp" srcset="assets/portfolio/ondee-planche-800.webp 800w, assets/portfolio/ondee-planche-1600.webp 1600w" sizes="(min-width:1320px) 1264px, 92vw"><img src="assets/portfolio/ondee-planche-1600.webp" srcset="assets/portfolio/ondee-planche-800.webp 800w, assets/portfolio/ondee-planche-1600.webp 1600w" sizes="(min-width:1320px) 1264px, 92vw" width="1600" height="1165" alt="Planche de la maquette Ondée, projet conceptuel." loading="lazy" decoding="async"></picture></figure>
-    <p class="planche-cap">Planche Ondée — maquette, projet conceptuel.</p>
+    <p class="planche-cap">Planche Ondée. Maquette, projet conceptuel.</p>
   </div>
 </section>
 
@@ -295,7 +321,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="proof-grid">
       <figure class="quote">
         <p class="quote-meta"><span class="malt-stars" aria-hidden="true">★★★★★</span> <b>5/5</b> sur 1&nbsp;avis · Malt</p>
-        <blockquote><p data-words>« Un travail professionnel exceptionnellement soigneux visuels super sympa, MAXENCE su dépassé mes attentes. MERCI »</p></blockquote>
+        <blockquote><p data-words>«&nbsp;Un travail professionnel exceptionnellement soigneux visuels super sympa, MAXENCE su dépassé mes attentes. MERCI&nbsp;»</p></blockquote>
         <figcaption>Doriane, 22&nbsp;juillet&nbsp;2026, bijoux fantaisie</figcaption>
         <a class="link-arrow" href="https://www.malt.fr/profile/maxencetetu" target="_blank" rel="noopener noreferrer">Voir le profil Malt<span class="sr-only"> (nouvel onglet)</span></a>
       </figure>
@@ -323,7 +349,7 @@ html.lenis,html.lenis body{height:auto}
 <footer class="ft">
   <div class="wrap ft-grid">
     <div class="ft-id">
-      <p class="ft-brand"><img src="assets/logos/logo-ti-ivoire-68.png" width="34" height="36" alt="" loading="lazy" decoding="async">Tetu Industries</p>
+      <p class="ft-brand"><img src="assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt="" loading="lazy" decoding="async">Tetu Industries</p>
       <p>Maxence Tetu, micro-entreprise.<br>SIRET <span class="slot">[à compléter par Max]</span><br><span class="slot">[adresse à compléter par Max]</span></p>
       <p>E-mail&nbsp;: <span class="slot">[à confirmer]</span><br><a href="rendez-vous.html">Prendre rendez-vous</a></p>
     </div>

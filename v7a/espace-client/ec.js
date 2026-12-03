@@ -31,3 +31,5 @@
     li.querySelector('h3').textContent=o;li.querySelector('p').textContent=ty+' · ajoutée dans votre navigateur seulement, rien n’a été envoyé.';
     list.prepend(li);fq.reset();say('Démo : la demande s’affiche ici, mais rien n’est envoyé.')})}
 })();
+/* Pot de miel (G1 03/12) : champ caché rempli = envoi ignoré (écouteur en capture, avant ceux du formulaire). */
+document.addEventListener('submit',function(e){var h=e.target.querySelector('.hp input');if(h&&h.value){e.preventDefault();e.stopImmediatePropagation()}},true);

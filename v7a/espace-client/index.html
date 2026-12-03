@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Connexion — Espace client (démo) — Tetu Industries</title>
@@ -14,7 +16,7 @@
 <div class="demo-bar" role="note"><b>Démo</b><span>Données fictives · aucun vrai client, nom ni montant · rien n’est envoyé</span><a href="../ma-boutique.html">Comment ça marche en vrai</a></div>
 <main class="login" id="contenu">
   <section class="login-l">
-    <a class="brand" href="../index.html"><img src="../assets/logos/logo-ti-noir-68.png" width="28" height="30" alt="">Tetu Industries</a>
+    <a class="brand" href="../index.html"><img src="../assets/logo/logo-ti-noir.svg" width="34" height="36" alt="">Tetu Industries</a>
     <p class="mono muted">Espace client · Ma boutique</p>
     <h1>Votre projet, <em>au même endroit.</em></h1>
     <ul>
@@ -29,7 +31,7 @@
     <form class="login-card card" id="step-mail" novalidate>
       <h2>Se connecter</h2>
       <div class="field"><label for="l-mail">Adresse e-mail du projet</label><input id="l-mail" type="email" autocomplete="off" placeholder="vous@exemple.test"><p class="hint">Démo : tapez n’importe quoi ou rien du tout.</p></div>
-      <button class="btn pri" type="submit">Recevoir un code</button>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="hp-mail">Ne pas remplir ce champ</label><input id="hp-mail" name="site-web" type="text" tabindex="-1" autocomplete="off"></div><button class="btn pri" type="submit">Recevoir un code</button>
       <a class="small" href="tableau-de-bord.html">Entrer directement dans la démo →</a>
     </form>
     <form class="login-card card" id="step-code" hidden novalidate>
