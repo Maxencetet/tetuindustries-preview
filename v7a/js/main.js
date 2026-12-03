@@ -524,7 +524,7 @@
       d.querySelectorAll('[data-words]').forEach(function (el) {
         var s = splitWords(el);
         splits.push(s);
-        gsap.fromTo(s.words, { opacity: 0.18 }, {
+        gsap.fromTo(s.words, { opacity: 0.78 }, {
           opacity: 1, ease: 'none', stagger: 0.1,
           scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 50%', scrub: true }
         });
@@ -602,6 +602,4 @@ function upd(){b.classList.toggle('is-on',past&&!atEnd)}
 window.addEventListener('scroll',function(){var p=window.scrollY>window.innerHeight*0.8;if(p!==past){past=p;upd()}},{passive:true});
 if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){atEnd=e[0].isIntersecting;upd()},{threshold:0.2}).observe(fin)}})();
 
-/* « Voir le site » : affiché seulement si la maquette répond (évite tout lien mort) */
-(function(){document.querySelectorAll('[data-site-check]').forEach(function(el){var u=el.getAttribute('data-site-check');
-try{fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)el.hidden=false}).catch(function(){})}catch(e){}})})();
+/* « Voir le site » : les liens vers les boutiques de démonstration sont désormais en dur (URL publiées, passe 4 du 02/12). */

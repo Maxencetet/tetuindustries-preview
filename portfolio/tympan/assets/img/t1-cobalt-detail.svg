@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F4F5"/><stop offset="1" stop-color="#CDD0D4"/></linearGradient><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.2" fill="#15171A" fill-opacity=".55"/></pattern></defs><rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="480" r="330" fill="#132466"/>
+  <circle cx="400" cy="480" r="290" fill="#446bff"/>
+  <circle cx="400" cy="480" r="290" fill="url(#dots)"/>
+  <circle cx="400" cy="480" r="290" fill="none" stroke="#97adff" stroke-width="4"/>
+  <circle cx="400" cy="480" r="86" fill="#132466"/>
+  <circle cx="400" cy="480" r="86" fill="none" stroke="#2F5BFF" stroke-width="6"/>
+  <circle cx="400" cy="480" r="14" fill="#E6E7E9"/><text x="400" y="972" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" letter-spacing="1.5" fill="#4A4F57">PLACEHOLDER · VISUEL À PRODUIRE</text></svg>

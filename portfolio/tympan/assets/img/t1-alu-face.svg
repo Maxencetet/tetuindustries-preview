@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F4F5"/><stop offset="1" stop-color="#CDD0D4"/></linearGradient><linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8dade"/><stop offset=".55" stop-color="#C9CCD1"/><stop offset="1" stop-color="#838588"/></linearGradient></defs><rect width="800" height="1000" fill="url(#bg)"/><g transform="translate(0 0) scale(1)">
+  <ellipse cx="400" cy="900" rx="270" ry="22" fill="#000" fill-opacity=".13"/>
+  <path d="M195 570 C195 215 605 215 605 570" fill="none" stroke="url(#body)" stroke-width="44" stroke-linecap="round"/>
+  <path d="M195 570 C195 245 605 245 605 570" fill="none" stroke="#5a5c5e" stroke-opacity=".55" stroke-width="12" stroke-linecap="round"/>
+  <rect x="105" y="520" width="180" height="340" rx="84" fill="url(#body)"/>
+  <rect x="515" y="520" width="180" height="340" rx="84" fill="url(#body)"/>
+  <rect x="86" y="548" width="64" height="284" rx="32" fill="#5a5c5e"/>
+  <rect x="650" y="548" width="64" height="284" rx="32" fill="#5a5c5e"/>
+  <circle cx="195" cy="690" r="46" fill="none" stroke="#dfe0e3" stroke-opacity=".7" stroke-width="3"/>
+  <circle cx="605" cy="690" r="46" fill="none" stroke="#dfe0e3" stroke-opacity=".7" stroke-width="3"/></g><text x="400" y="972" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" letter-spacing="1.5" fill="#4A4F57">PLACEHOLDER · VISUEL À PRODUIRE</text></svg>

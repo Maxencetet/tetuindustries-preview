@@ -8,12 +8,80 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://maxencetet.github.io/tetuindustries-preview/v7a/rendez-vous.html">
 <meta name="theme-color" content="#F5EDDF">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="icon" href="assets/logos/favicon.png" type="image/png">
-<link rel="preload" href="assets/fonts/Unbounded-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/DMSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="motion.css">
+<style id="motion-css">/* =========================================================
+   v7a — motion : transitions de page, curseur, split, reduced-motion
+   ========================================================= */
+
+/* ---- Split de lignes maison ---- */
+.ln{display:block;overflow:hidden;padding:.06em .04em .14em;margin:-.06em -.04em -.14em}
+.ln-i{display:block;will-change:auto}
+.sw{display:inline-block}
+[data-words] .w-word{opacity:1}
+
+/* ---- Attente du reveal hero (uniquement si JS + mouvement autorisé) ---- */
+.js-anim [data-hero-in]{opacity:0}
+
+/* ---- Transition de page : trois volets ---- */
+.pt{position:fixed;inset:0;z-index:150;pointer-events:none;visibility:hidden}
+.pt i{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(101%)}
+.pt i:nth-child(1){background:var(--ink)}
+.pt i:nth-child(2){background:var(--verm)}
+.pt i:nth-child(3){background:var(--paper);background-image:var(--fibers)}
+.pt-logo{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-20deg)}
+.pt-logo img{width:44px;height:44px}
+.is-leaving .pt{visibility:visible;pointer-events:all}
+.is-leaving .pt i{transform:translateY(0);transition:transform .4s var(--ease-io)}
+.is-leaving .pt i:nth-child(2){transition-delay:.05s}
+.is-leaving .pt i:nth-child(3){transition-delay:.1s}
+.is-leaving .pt-logo{opacity:1;transform:none;transition:opacity .25s .2s,transform .35s .15s var(--ease-out)}
+.is-arriving .pt{visibility:visible}
+.is-arriving .pt i{transform:translateY(0);animation:ptOut .5s var(--ease-io) .05s forwards}
+.is-arriving .pt i:nth-child(2){animation-delay:.1s}
+.is-arriving .pt i:nth-child(3){animation-delay:0s}
+.is-arriving .pt-logo{opacity:1;transform:none;animation:ptLogo .3s ease forwards}
+@keyframes ptOut{to{transform:translateY(-101%)}}
+@keyframes ptLogo{to{opacity:0;transform:scale(.8)}}
+
+/* ---- Curseur (pointer: fine uniquement, activé par JS) ---- */
+.cursor{display:none}
+.has-cursor .cursor{display:block;position:fixed;left:0;top:0;z-index:160;pointer-events:none}
+.has-cursor,.has-cursor a,.has-cursor button,.has-cursor summary,.has-cursor [data-cursor]{cursor:none}
+.has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
+.c-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);transition:opacity .25s}
+.c-ring{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid var(--verm);display:grid;place-items:center;transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),background .3s,border-color .3s,opacity .3s}
+.c-label{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
+.cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(229,72,31,.18);border-color:var(--ink)}
+.cursor.is-link .c-dot{opacity:0}
+.cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--verm);border-color:var(--ink)}
+.cursor.is-label .c-label{opacity:1;transform:none}
+.cursor.is-label .c-dot{opacity:0}
+.cursor.is-down .c-ring{width:28px;height:28px;margin:-14px 0 0 -14px}
+.cursor.is-hidden{opacity:0}
+
+/* ---- Hover tilt (cartes) ---- */
+[data-tilt]{transform-style:preserve-3d}
+
+/* ---- Reduced motion : tout coupe, état final ---- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .seal svg,.btn-round::after,.final-marq,.dot,.annot-pin::after,.hero-scroll i{animation:none!important}
+  .pt{display:none!important}
+  .final-marq{transform:none}
+  .hero-scroll{display:none}
+}
+
+/* ---- Lenis ---- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}</style>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
@@ -22,11 +90,11 @@
 </head>
 <body class="page-rdv">
 <a class="skip" href="#main">Aller au contenu</a>
-<div class="pt" aria-hidden="true"><i></i><i></i><i></i><span class="pt-logo"><img src="assets/logos/logo-ti-noir-68.png" width="44" height="44" alt=""></span></div>
+<div class="pt" aria-hidden="true"><i></i><i></i><i></i><span class="pt-logo"><img src="assets/logos/logo-ti-noir-68.png" width="44" height="49" alt=""></span></div>
 
 <header class="hd" data-hd>
   <div class="hd-in">
-    <a class="brand" href="index.html" aria-label="Tetu Industries, accueil"><img src="assets/logos/logo-ti-noir-68.png" width="34" height="34" alt=""><span>Tetu Industries</span></a>
+    <a class="brand" href="index.html" aria-label="Tetu Industries, accueil"><img src="assets/logos/logo-ti-noir-68.png" width="34" height="38" alt=""><span>Tetu Industries</span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <ul>
         <li><a href="index.html#offre">Offre</a></li>
@@ -98,7 +166,7 @@
       <li data-reveal><b>02</b>Deux ou trois sites que vous aimez, et un que vous n'aimez pas.</li>
       <li data-reveal><b>03</b>Une idée du nombre de produits et de la date à laquelle vous voulez ouvrir.</li>
     </ul>
-    <p class="fine" data-reveal>Vous préférez écrire&nbsp;? contact@tetuindustries.com <span class="slot">[adresse à confirmer]</span>.</p>
+    <p class="fine" data-reveal>Vous préférez écrire&nbsp;? E-mail&nbsp;: <span class="slot">[à confirmer]</span>.</p>
   </div>
 </section>
 
@@ -107,9 +175,9 @@
 <footer class="ft">
   <div class="wrap ft-grid">
     <div class="ft-id">
-      <p class="ft-brand"><img src="assets/logos/logo-ti-ivoire.png" width="34" height="37" alt="">Tetu Industries</p>
-      <p>Maxence Tetu, micro-entreprise.<br>SIRET 993&nbsp;357&nbsp;805&nbsp;00015<br>61 rue de Lyon, 75012 Paris</p>
-      <p>contact@tetuindustries.com <span class="slot">[à confirmer]</span><br>Téléphone <span class="slot">[à confirmer]</span></p>
+      <p class="ft-brand"><img src="assets/logos/logo-ti-ivoire-68.png" width="34" height="36" alt="" loading="lazy" decoding="async">Tetu Industries</p>
+      <p>Maxence Tetu, micro-entreprise.<br>SIRET <span class="slot">[à compléter par Max]</span><br><span class="slot">[adresse à compléter par Max]</span></p>
+      <p>E-mail&nbsp;: <span class="slot">[à confirmer]</span><br><a href="rendez-vous.html">Prendre rendez-vous</a></p>
     </div>
     <div>
       <p class="ft-h">Le site</p>
@@ -118,7 +186,7 @@
     <div>
       <p class="ft-h">Informations légales</p>
       <ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">CGV prestations</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
-      <p class="ft-small">TVA non applicable, art.&nbsp;L.&nbsp;223 et s. du CIBS.</p>
+      <p class="ft-small">TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
     </div>
   </div>
   <p class="ft-word" aria-hidden="true">Tetu Industries</p>

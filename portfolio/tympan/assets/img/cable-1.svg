@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F4F5"/><stop offset="1" stop-color="#CDD0D4"/></linearGradient></defs><rect width="800" height="1000" fill="url(#bg)"/>
+  <path d="M170 280 C170 560 630 360 630 700" fill="none" stroke="#2A2D33" stroke-width="16" stroke-linecap="round"/>
+  <rect x="130" y="190" width="80" height="110" rx="20" fill="#15171A"/><rect x="152" y="140" width="36" height="60" rx="6" fill="#C9CCD1"/>
+  <rect x="590" y="690" width="80" height="110" rx="20" fill="#15171A"/><rect x="612" y="800" width="36" height="60" rx="6" fill="#C9CCD1"/>
+  <rect x="150" y="230" width="40" height="10" fill="#2F5BFF"/><text x="400" y="972" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" letter-spacing="1.5" fill="#4A4F57">PLACEHOLDER · VISUEL À PRODUIRE</text></svg>
