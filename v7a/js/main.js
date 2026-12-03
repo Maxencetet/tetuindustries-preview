@@ -550,9 +550,30 @@
     setTimeout(go, 900);
   }
 
+  /* Correctif accueil (appel B, 03/12) : sur l'accueil, les scènes ScrollTrigger et les fonds de la scène 1
+     démarrent après le premier rendu (inactivité après load) ou à la première interaction, et une scène par
+     tâche pour ne pas créer une tâche longue. Les autres pages gardent l'initialisation directe. */
+  var isHome = d.body && d.body.classList.contains('page-home');
+  function afterFirstRender(cb) {
+    var done = false, evs = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'scroll'];
+    function go() {
+      if (done) return; done = true;
+      evs.forEach(function (e) { w.removeEventListener(e, go, true); });
+      cb();
+    }
+    evs.forEach(function (e) { w.addEventListener(e, go, { capture: true, passive: true }); });
+    function idle() { if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 300); }
+    if (d.readyState === 'complete') idle(); else w.addEventListener('load', idle);
+  }
+  function nextSlot(fn) { if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 200 }); else setTimeout(fn, 16); }
+
   function init() {
     setupPointerFx();
     setupFaq();
+    if (isHome) afterFirstRender(function () {
+      var b = d.querySelector('[data-build]');
+      if (b) b.classList.add('is-near');
+    });
 
     if (!hasGsap) {
       releaseHero();
@@ -567,21 +588,41 @@
     whenFontsReady(function () {
       heroIntro();
       if (!hasST) return;
-      var mm = gsap.matchMedia();
-      TI.mm = mm;
-      // scènes propres à la page (scroll.js), dans l'ordre du document
-      TI.scenes.forEach(function (fn) {
-        try { fn(mm, TI); } catch (err) { if (w.console) console.warn('[TI] scène ignorée', err); }
-      });
-      setupReveals(mm);
-      if (typeof ST.sort === 'function') ST.sort();
-      ST.refresh();
+      var hasHash = w.location.hash && w.location.hash.length > 1;
 
-      // ancre à l'arrivée (ex. index.html#offre depuis une autre page)
-      if (w.location.hash && w.location.hash.length > 1) {
-        var t = d.getElementById(decodeURIComponent(w.location.hash.slice(1)));
-        if (t) setTimeout(function () { ST.refresh(); scrollToEl(t, true); }, 60);
+      function startScenes() {
+        var mm = gsap.matchMedia();
+        TI.mm = mm;
+        var queue = TI.scenes.slice();
+        function runOne(fn) {
+          try { fn(mm, TI); } catch (err) { if (w.console) console.warn('[TI] scène ignorée', err); }
+        }
+        function finish() {
+          setupReveals(mm);
+          if (typeof ST.sort === 'function') ST.sort();
+          ST.refresh();
+          // ancre à l'arrivée (ex. index.html#offre depuis une autre page)
+          if (hasHash) {
+            var t = d.getElementById(decodeURIComponent(w.location.hash.slice(1)));
+            if (t) setTimeout(function () { ST.refresh(); scrollToEl(t, true); }, 60);
+          }
+        }
+        if (!isHome || hasHash) {
+          // scènes propres à la page (scroll.js), dans l'ordre du document
+          queue.forEach(runOne);
+          finish();
+          return;
+        }
+        (function step() {
+          var fn = queue.shift();
+          if (!fn) { finish(); return; }
+          runOne(fn);
+          nextSlot(step);
+        })();
       }
+
+      if (isHome && !hasHash) afterFirstRender(startScenes);
+      else startScenes();
     });
 
     w.addEventListener('load', function () { if (hasST) ST.refresh(); });

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Retouches — Carnet de chantier (démo) — Tetu Industries</title>
+<link rel="icon" href="../../v7a/assets/logos/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<p class="demo-bar">Démo&nbsp;: données fictives, rien n'est envoyé.</p>
+<header class="hd"><div class="page hd-in"><img src="../../v7a/assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><p class="hd-t"><b>Carnet de chantier</b><span>Maison Exemple <span class="fict">fictif</span></span></p></div></header>
+<nav class="onglets" aria-label="Rubriques"><ul class="page"><li><a href="index.html">Accueil</a></li><li><a href="suivi.html">Le carnet</a></li><li><a href="retouches.html" aria-current="page">Retouches</a></li><li><a href="factures.html">Devis et factures</a></li><li><a href="demos.html">Démos</a></li></ul></nav>
+<main class="page" id="contenu">
+  <p class="sur">Demandes de retouches</p>
+  <h1>Une retouche, <em>une demande.</em></h1>
+  <p class="chapo">Dites ce qui ne va pas, sur quelle page. Chaque demande reçoit un statut, et sa réponse est notée dans le carnet. Nombre de retouches comprises&nbsp;: <span class="fict">à confirmer par Max</span>.</p>
+
+  <h2 id="t-new">Nouvelle demande</h2>
+  <form class="form" aria-labelledby="t-new">
+    <div><label for="r-page">Page concernée</label><select id="r-page"><option>Page produit (maquette v1)</option><option>Accueil</option><option>Collection</option><option>Autre</option></select></div>
+    <div><label for="r-quoi">Ce qui ne va pas, en une phrase</label><input id="r-quoi" type="text" autocomplete="off" placeholder="Ex.&nbsp;: le prix est trop petit sur téléphone"></div>
+    <div><label for="r-detail">Détails (facultatif)</label><textarea id="r-detail" placeholder="Ce que vous préféreriez, un exemple de site que vous aimez…"></textarea><p class="hint">Une capture d'écran se joint par e-mail&nbsp;: c'est plus simple pour tout le monde.</p></div>
+    <p><button class="btn btn-ink" type="button">Envoyer la demande</button></p>
+    <p class="hint">Démo&nbsp;: ce formulaire n'envoie rien.</p>
+  </form>
+
+  <h2>Vos demandes</h2>
+  <ul class="liste">
+    <li class="ligne"><span class="statut cours">En cours</span><h3>Ajouter un onglet «&nbsp;Livraison&nbsp;» sur la page produit</h3><p class="hint">Demandée le 28/11 · prévue dans la maquette produit v2 <span class="fict">fictif</span></p></li>
+    <li class="ligne"><span class="statut fait">Faite</span><h3>Retirer le bandeau promotionnel de l'accueil</h3><p class="hint">Demandée le 13/11 · faite le 16/11, accueil v2 <span class="fict">fictif</span></p></li>
+    <li class="ligne"><span class="statut fait">Faite</span><h3>Présenter les deux univers côte à côte</h3><p class="hint">Demandée le 13/11 · faite le 16/11, accueil v2 <span class="fict">fictif</span></p></li>
+  </ul>
+</main>
+<footer class="ft"><div class="page"><img src="../../v7a/assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt=""><p>Tetu Industries · maquette d'espace client, données fictives. <a href="login.html">Se déconnecter</a></p></div></footer>
+</body>
+</html>

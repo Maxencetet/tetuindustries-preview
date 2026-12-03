@@ -32,7 +32,12 @@ h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .page-hero{position:relative;padding:calc(var(--hd-h) + clamp(40px,9vh,110px)) 0 clamp(40px,7vh,80px);overflow:hidden}
 .page-hero .h1{font-size:clamp(2rem,1.1rem + 3.8vw,4.6rem);max-width:20em}
 .page-hero .lead{margin-top:1.4rem}
-@media (max-width:899px){:root{--hd-h:68px}.hd{padding:10px 12px 0}.hd-in{padding-inline:8px}.hero{padding-bottom:clamp(90px,14vh,140px)}.hero-grid{grid-template-columns:1fr;gap:56px}}</style>
+@media (max-width:899px){:root{--hd-h:68px}.hd{padding:10px 12px 0}.hd-in{padding-inline:8px}.hero{padding-bottom:clamp(90px,14vh,140px)}.hero-grid{grid-template-columns:1fr;gap:56px}}
+.js .build .lyr-h,.js .build .lyr-c,.js .build .bc-thumb{background-image:none}
+.js .build.is-near .lyr-h{background-image:url("assets/perche/accueil-desktop.webp")}
+.js .build.is-near .lyr-c,.js .build.is-near .bc-thumb{background-image:url("assets/perche/collection-desktop.webp")}
+@media (prefers-reduced-motion:no-preference){.js .build{height:calc(100svh + 280vh)}}
+@media (prefers-reduced-motion:no-preference) and (max-width:899px){.js .build{height:calc(100svh + 190vh)}}</style>
 <link rel="stylesheet" href="styles.css">
 <style id="motion-css">/* =========================================================
    v7a — motion : transitions de page, curseur, split, reduced-motion
@@ -158,7 +163,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="hero-visual">
       <figure class="hero-browser" data-hero-browser>
         <div class="hb-chrome" aria-hidden="true"><span class="br-dots"><i></i><i></i><i></i></span><span class="hb-url">perché.fr</span></div>
-        <div class="hb-view"><img src="assets/perche/accueil-desktop-800.webp" width="800" height="500" alt="Accueil de perché.fr, cas réel : deux entrées, Côté chat et Côté chien." loading="eager" fetchpriority="high"></div>
+        <div class="hb-view"><img src="assets/perche/accueil-desktop-800.webp" width="800" height="500" alt="Accueil de perché.fr, cas réel : deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"></div>
         <figcaption class="hb-cap"><span class="hb-cote" aria-hidden="true"><i></i>Perché · cas réel, en ligne<i></i></span></figcaption>
       </figure>
       <a class="malt-mini" href="#avis" data-cursor="Lire">
@@ -275,8 +280,8 @@ html.lenis,html.lenis body{height:auto}
       <ul class="work-track" data-work-track>
         <li class="dock">
           <div class="dock-stage">
-            <div class="dev-desk"><div class="dev-screen"><img src="assets/perche/accueil-desktop.webp" width="1440" height="900" alt="Accueil de perché.fr sur ordinateur : deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"></div><div class="dev-base"></div></div>
-            <div class="dev-phone"><div class="dev-phone-screen"><img src="assets/perche/accueil-mobile.webp" width="780" height="1688" alt="Accueil de perché.fr sur mobile." loading="lazy" decoding="async"></div></div>
+            <div class="dev-desk"><div class="dev-screen"><img src="assets/perche/accueil-desktop.webp" srcset="assets/perche/accueil-desktop-800.webp 800w, assets/perche/accueil-desktop.webp 1440w" sizes="(min-width:900px) 56vw, 80vw" width="1440" height="900" alt="Accueil de perché.fr sur ordinateur : deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"></div><div class="dev-base"></div></div>
+            <div class="dev-phone"><div class="dev-phone-screen"><img src="assets/perche/accueil-mobile.webp" srcset="assets/perche/accueil-mobile-360.webp 360w, assets/perche/accueil-mobile.webp 780w" sizes="(min-width:900px) 9vw, 22vw" width="780" height="1688" alt="Accueil de perché.fr sur mobile." loading="lazy" decoding="async"></div></div>
           </div>
           <div class="dock-meta">
             <span class="dock-n" aria-hidden="true">01</span>
@@ -545,7 +550,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
     <div class="space-demo" data-reveal aria-hidden="true">
       <div class="mb-card" data-tilt>
-        <div class="mb-top"><span class="mb-logo"><img src="assets/logo/logo-ti-noir.svg" width="22" height="24" alt=""></span><b>Ma boutique</b><span class="mb-pill">Lecture seule</span></div>
+        <div class="mb-top"><span class="mb-logo"><img src="assets/logo/logo-ti-noir.svg" width="22" height="24" alt="" loading="lazy" decoding="async"></span><b>Ma boutique</b><span class="mb-pill">Lecture seule</span></div>
         <p class="mb-proj">Votre boutique · Signature</p>
         <ol class="mb-steps">
           <li class="done">Échange</li><li class="done">Devis</li><li class="cur">Design</li><li>Intégration</li><li>Recette</li><li>Mise en ligne</li>

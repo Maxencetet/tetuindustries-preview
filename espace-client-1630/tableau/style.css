@@ -1,0 +1,89 @@
+/* Espace client, direction « tableau » : barre latérale, cartes de synthèse, colonnes d'étapes. Mobile d'abord. */
+@font-face{font-family:"Unbounded";src:url("../../v7a/assets/fonts/Unbounded-Variable-latin.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("../../v7a/assets/fonts/DMSans-Variable-latin.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("../../v7a/assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--paper:#F5EDDF;--paper-2:#EEE3CF;--paper-3:#E3D3B5;--ink:#1B1410;--ink-2:#4B3B30;--ink-3:#66534A;--verm:#E5481F;--verm-ink:#B12E0D;--line:rgba(27,20,16,.18);
+--f-d:"Unbounded","DM Sans",sans-serif;--f-b:"DM Sans",system-ui,sans-serif;--f-m:"Plex Mono",ui-monospace,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--f-b)}
+h1,h2,h3,p,ul,ol,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+fieldset{border:0;padding:0}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--verm-ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px}
+.skip:focus{left:12px;z-index:9;background:var(--ink);color:var(--paper);padding:.6rem 1rem;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fict{display:inline-block;padding:0 .4em;border:1px dashed var(--ink-3);border-radius:4px;font:400 .875rem/1.5 var(--f-m);color:var(--ink-2);white-space:nowrap}
+.demo-bar{margin:0;background:var(--ink);color:var(--paper);font-size:.875rem;padding:.55rem 1rem;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.2rem;border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 1rem/1.2 var(--f-b);text-decoration:none;cursor:pointer}
+.btn-ink{background:var(--ink);color:var(--paper)}
+label,legend{display:block;font-weight:600;margin-bottom:.35rem;padding:0}
+input{width:100%;min-height:48px;padding:.65rem .8rem;border:1.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.hint{font-size:.875rem;color:var(--ink-2)}
+.k{font:400 .875rem/1.4 var(--f-m);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+
+/* --- Gabarit tableau --- */
+.app{display:grid;min-height:100vh}
+.side{background:var(--ink);color:var(--paper);padding:1rem 1.25rem}
+.side-top{display:flex;align-items:center;gap:.7rem}
+.side-top img{width:34px;height:auto}
+.side-top b{font-family:var(--f-d);font-weight:600;font-size:1rem}
+.menu{display:flex;gap:.4rem;overflow-x:auto;margin-top:.9rem;padding-bottom:.3rem}
+.menu a{flex:none;display:flex;align-items:center;min-height:44px;padding:.4rem .9rem;border:1.5px solid rgba(245,237,223,.4);border-radius:10px;text-decoration:none;font-weight:600}
+.menu a[aria-current="page"]{background:var(--verm);color:var(--ink);border-color:var(--verm)}
+.side-proj{display:none}
+.main{padding:1.4rem 1.25rem 3rem;min-width:0}
+.top{display:grid;gap:.4rem;margin-bottom:1.4rem}
+h1{font-family:var(--f-d);font-weight:600;font-size:1.75rem;line-height:1.1;letter-spacing:-.03em}
+h2{font-family:var(--f-d);font-weight:600;font-size:1.125rem;letter-spacing:-.01em}
+h3{font-size:1.0625rem;line-height:1.3}
+.cartes{display:grid;gap:.9rem}
+.carte{display:grid;gap:.5rem;align-content:start;padding:1.1rem;border:1.5px solid var(--ink);border-radius:14px;background:#fff}
+.carte.forte{background:var(--verm)}
+.carte.forte .k{color:var(--ink)}
+.carte.encre{background:var(--ink);color:var(--paper)}
+.carte.encre .k,.carte.encre .hint{color:#E6DACA}
+.carte .gros{font-family:var(--f-d);font-weight:600;font-size:1.75rem;line-height:1.1;letter-spacing:-.03em}
+.jauge{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.jauge i{height:12px;border:1.5px solid var(--ink);border-radius:4px;background:#fff}
+.jauge i.f{background:var(--ink)}
+.jauge i.c{background:var(--verm)}
+.sec{margin-top:2rem}
+.sec>h2{margin-bottom:.8rem}
+.colonnes{display:grid;gap:1rem}
+.col{border:1.5px solid var(--ink);border-radius:14px;background:var(--paper-2);padding:.9rem}
+.col>h2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.7rem}
+.col>h2 span{font:400 .875rem/1 var(--f-m)}
+.col ol{display:grid;gap:.6rem}
+.tache{display:grid;gap:.35rem;padding:.85rem;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tache.c{border:1.5px solid var(--ink);box-shadow:inset 6px 0 0 var(--verm)}
+.tache ul{display:grid;gap:.2rem;font-size:1rem}
+.tache li::before{content:"○ ";color:var(--ink-2)}
+.tache li.ok::before{content:"✓ ";color:var(--ink)}
+/* Connexion */
+.login{display:grid;min-height:100vh}
+.login-a{background:var(--ink);color:var(--paper);padding:1.4rem 1.25rem}
+.login-a img{width:34px;height:auto}
+.login-a h1{margin-top:1.2rem;font-size:1.75rem}
+.apercu{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:1.2rem}
+.apercu i{height:46px;border:1.5px solid rgba(245,237,223,.5);border-radius:8px}
+.apercu i.v{background:var(--verm);border-color:var(--verm)}
+.login-b{padding:1.6rem 1.25rem 3rem;display:grid;gap:1.1rem;align-content:start}
+.code{display:flex;gap:.4rem}
+.code input{width:3.2rem;text-align:center;font-family:var(--f-m);font-size:1.375rem}
+@media (min-width:900px){
+  .app{grid-template-columns:260px minmax(0,1fr)}
+  .side{position:sticky;top:0;height:100vh;padding:1.6rem 1.2rem;display:flex;flex-direction:column}
+  .menu{flex-direction:column;overflow:visible}
+  .menu a{border-color:transparent}
+  .side-proj{display:block;margin-top:auto;font-size:.875rem;color:#E6DACA}
+  .main{padding:2.2rem 2.6rem 4rem}
+  .top{grid-template-columns:1fr auto;align-items:end}
+  .cartes{grid-template-columns:repeat(3,1fr)}
+  .colonnes{grid-template-columns:repeat(3,1fr);align-items:start}
+  .login{grid-template-columns:1fr 1fr}
+  .login-a,.login-b{padding:3rem;align-content:center}
+  .login-a h1{font-size:2.25rem}
+}
