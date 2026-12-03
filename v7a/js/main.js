@@ -463,19 +463,13 @@
      Intro du h1 (masques de lignes)
      --------------------------------------------------------- */
   function heroIntro() {
-    var h1 = d.querySelector('[data-split="hero"]');
-    var ins = d.querySelectorAll('[data-hero-in]');
-    if (!hasGsap || TI.reduce || !h.classList.contains('js-anim')) { releaseHero(); return; }
-    var s = h1 ? splitLines(h1) : null;
+    /* LCP : le h1 et les [data-hero-in] (.lead inclus) sont visibles dès le 1er paint,
+       sans masque ni fondu. Seul l'indicateur de scroll (non LCP) apparaît en fondu. */
+    var wasAnim = h.classList.contains('js-anim');
     releaseHero();
-    var tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: h.classList.contains('is-arriving') ? 0.3 : 0.05 });
-    if (s && s.lines.length) {
-      tl.fromTo(s.lines, { yPercent: 112, rotate: 3 }, { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.09 }, 0);
-      tl.call(function () { s.revert(); }, null, '>');
-    }
-    if (ins.length) tl.fromTo(ins, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.07, clearProps: 'transform' }, s ? 0.3 : 0);
+    if (!hasGsap || TI.reduce || !wasAnim) return;
     var hint = d.querySelector('.hero-scroll');
-    if (hint) tl.to(hint, { opacity: 1, duration: 0.8 }, 1);
+    if (hint) gsap.to(hint, { opacity: 1, duration: 0.8, delay: 1, ease: 'expo.out' });
   }
 
   /* ---------------------------------------------------------

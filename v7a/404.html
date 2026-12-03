@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#F5EDDF">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="icon" href="assets/logos/favicon.png" type="image/png">
-<link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
 <link rel="stylesheet" href="styles.css">
 <style id="motion-css">/* =========================================================
@@ -23,8 +23,7 @@
 .sw{display:inline-block}
 [data-words] .w-word{opacity:1}
 
-/* ---- Attente du reveal hero (uniquement si JS + mouvement autorisé) ---- */
-.js-anim [data-hero-in]{opacity:0}
+/* ---- Hero : aucun masquage à l'entrée (h1, .lead = LCP visibles dès le 1er paint) ---- */
 
 /* ---- Transition de page : trois volets ---- */
 .pt{position:fixed;inset:0;z-index:150;pointer-events:none;visibility:hidden}

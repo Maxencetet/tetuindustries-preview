@@ -8,8 +8,7 @@
 .sw{display:inline-block}
 [data-words] .w-word{opacity:1}
 
-/* ---- Attente du reveal hero (uniquement si JS + mouvement autorisé) ---- */
-.js-anim [data-hero-in]{opacity:0}
+/* ---- Hero : aucun masquage à l'entrée (h1, .lead = LCP visibles dès le 1er paint) ---- */
 
 /* ---- Transition de page : trois volets ---- */
 .pt{position:fixed;inset:0;z-index:150;pointer-events:none;visibility:hidden}
