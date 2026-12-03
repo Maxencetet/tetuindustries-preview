@@ -55,6 +55,19 @@ h1{font-family:var(--f-d);font-weight:600;font-size:1.375rem;line-height:1.15;le
 .compo form{display:grid;gap:.6rem}
 .compo .rang{display:flex;gap:.5rem;align-items:flex-end}
 .compo .rang>div{flex:1}
+/* Mobile : zone d'écriture repliée sur une ligne, agrandie au focus, sans JS */
+@media (max-width:899px){
+  main{padding-bottom:3rem}
+  .compo{padding-block:.5rem}
+  .compo label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .compo .rang{align-items:center}
+  .compo textarea{height:48px;min-height:48px;resize:none;line-height:1.4}
+  .compo .hint{display:none}
+  .compo:focus-within textarea{height:7.5rem}
+  .compo:focus-within .rang{align-items:flex-end}
+  .compo:focus-within .hint{display:block}
+}
+.fin{margin-top:1.6rem}
 .statut{display:inline-block;padding:.05rem .55rem;border-radius:999px;border:1.5px solid var(--ink);font-size:.875rem;font-weight:600}
 .statut.cours{background:var(--verm)}
 .statut.fait{background:var(--ink);color:var(--paper)}
