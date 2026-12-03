@@ -562,7 +562,12 @@
       cb();
     }
     evs.forEach(function (e) { w.addEventListener(e, go, { capture: true, passive: true }); });
-    function idle() { if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 300); }
+    // LCP accueil (03/12) : après load, on attend deux frames peintes (le h1 est à l'écran) avant l'inactivité
+    function whenIdle() { if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 300); }
+    function idle() {
+      if (w.requestAnimationFrame) w.requestAnimationFrame(function () { w.requestAnimationFrame(whenIdle); });
+      else whenIdle();
+    }
     if (d.readyState === 'complete') idle(); else w.addEventListener('load', idle);
   }
   function nextSlot(fn) { if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 200 }); else setTimeout(fn, 16); }
@@ -625,7 +630,9 @@
       else startScenes();
     });
 
-    w.addEventListener('load', function () { if (hasST) ST.refresh(); });
+    // Accueil : pas de refresh global (mise en page de toute la page) à load tant qu'aucune scène n'existe ;
+    // startScenes() fait son propre refresh après le premier rendu.
+    w.addEventListener('load', function () { if (hasST && (!isHome || TI.mm)) ST.refresh(); });
 
     var onReduce = function () {
       TI.reduce = mqReduce.matches;
