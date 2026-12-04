@@ -16,10 +16,10 @@
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <p class="demo-bar">Démo&nbsp;: données fictives, rien n'est envoyé.</p>
-<header class="hd"><div class="page hd-in"><img src="../assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><p class="hd-t"><b>Carnet de chantier</b><span>Maison Exemple <span class="fict">exemple fictif</span></span></p></div></header>
+<header class="hd"><div class="page hd-in"><img src="../assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><p class="hd-t"><b>Carnet de chantier</b><span>Maison Exemple <span class="fict">exemple fictif</span></span></p>
+  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></header>
 <nav class="onglets" aria-label="Espace client"><div class="page">
-  <ul><li><a href="suivi.html">Avancement</a></li><li><a href="retouches.html" aria-current="page">Retouches</a></li><li><a href="factures.html">Devis et factures</a></li><li><a href="appel.html">Réserver un appel</a></li></ul>
-  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul>
+  <ul><li><a href="suivi.html">Avancement</a></li><li><a href="retouches.html" aria-current="page">Retouches</a></li><li><a href="factures.html"><span class="lg">Devis et factures</span><span class="ct">Factures</span></a></li><li><a href="appel.html"><span class="lg">Réserver un appel</span><span class="ct">Appel</span></a></li></ul>
 </div></nav>
 <main class="page" id="contenu">
   <p class="sur">Retouches · <span class="fict">exemple fictif</span></p>
@@ -34,9 +34,10 @@
     <div><label for="r-desc">Ce qui ne va pas</label>
       <textarea id="r-desc" autocomplete="off" aria-describedby="r-desc-h" placeholder="Ex.&nbsp;: sur téléphone, le prix passe sous la photo et on ne le voit pas sans faire défiler."></textarea>
       <p class="hint" id="r-desc-h">Une phrase suffit. Si vous avez une idée de ce que vous voudriez à la place, ajoutez-la.</p></div>
-    <div><label for="r-capture">Capture d'écran <span class="facult">(facultative)</span></label>
-      <input id="r-capture" type="file" accept="image/png,image/jpeg" aria-describedby="r-capture-h">
-      <p class="hint" id="r-capture-h">PNG ou JPG. Dans cette démo, le fichier reste sur votre appareil.</p></div>
+    <div><p class="champ">Capture d'écran</p>
+      <input class="fichier" id="r-capture" type="file" accept="image/png,image/jpeg" aria-describedby="r-capture-h">
+      <label class="btn" for="r-capture">Ajouter une capture d'écran</label>
+      <p class="hint" id="r-capture-h">PNG ou JPG, facultatif. Dans cette démo, le fichier reste sur votre appareil.</p></div>
     <fieldset><legend>Urgence</legend>
       <div class="choix">
         <label><input type="radio" id="u-1" name="urgence-demo" value="bloquant"> Bloquant&nbsp;: on ne peut plus commander</label>
@@ -62,6 +63,7 @@
   </ul>
   <p class="hint">Demandes, dates et statuts fictifs.</p>
 </main>
-<footer class="ft"><div class="page"><img src="../assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt=""><p>Tetu Industries · maquette d'espace client, données fictives.</p></div></footer>
+<footer class="ft"><div class="page"><img src="../assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt=""><p>Tetu Industries · maquette d'espace client, données fictives.</p>
+  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></footer>
 </body>
 </html>
