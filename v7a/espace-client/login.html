@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Connexion — Carnet de chantier (démo) — Tetu Industries</title>
+<link rel="icon" href="../assets/logos/favicon.png">
+<link rel="preload" href="../assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<p class="demo-bar">Démo&nbsp;: aucune vraie connexion, aucun e-mail n'est envoyé.</p>
+<main class="page login" id="contenu">
+  <img src="../assets/logo/logo-ti-noir.svg" width="34" height="36" alt="Tetu Industries">
+  <p class="sur">Espace client</p>
+  <h1>Le carnet de votre <em>boutique.</em></h1>
+  <p class="chapo">L'avancement du projet, vos demandes de retouche, vos devis et factures, et un lien pour réserver un appel. Pas de mot de passe&nbsp;: un code reçu par e-mail.</p>
+  <form class="form" action="#" aria-labelledby="t-co">
+    <h2 id="t-co">Se connecter</h2>
+    <div><label for="mail">Votre adresse e-mail</label><input id="mail" type="email" autocomplete="off" placeholder="vous@exemple.test" aria-describedby="mail-h"><p class="hint" id="mail-h">L'adresse donnée lors du devis.</p></div>
+    <fieldset><legend>Code à 4 chiffres reçu par e-mail</legend>
+      <div class="code"><input id="c1" type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 1"><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 2"><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 3"><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 4"></div>
+      <p class="hint">Démo&nbsp;: rien n'est vérifié, n'importe quel code convient.</p>
+    </fieldset>
+    <p><a class="btn btn-ink" href="suivi.html">Ouvrir mon carnet</a></p>
+    <p class="hint">Démo&nbsp;: ce bouton ouvre directement l'exemple fictif.</p>
+  </form>
+  <p class="retour"><a href="../index.html">Retour au site</a></p>
+</main>
+</body>
+</html>

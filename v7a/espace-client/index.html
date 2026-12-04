@@ -2,48 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
-<title>Connexion — Espace client (démo) — Tetu Industries</title>
-<meta name="description" content="Démo de l’écran de connexion à l’espace client Tetu Industries. Aucune authentification réelle.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0;url=login.html">
+<title>Espace client (démo) — Tetu Industries</title>
 <link rel="icon" href="../assets/logos/favicon.png">
-<link rel="stylesheet" href="ec.css">
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-<div class="demo-bar" role="note"><b>Démo</b><span>Données fictives · aucun vrai client, nom ni montant · rien n’est envoyé</span><a href="../ma-boutique.html">Comment ça marche en vrai</a></div>
-<main class="login" id="contenu">
-  <section class="login-l">
-    <a class="brand" href="../index.html"><img src="../assets/logo/logo-ti-noir.svg" width="34" height="36" alt="">Tetu Industries</a>
-    <p class="mono muted">Espace client · Ma boutique</p>
-    <h1>Votre projet, <em>au même endroit.</em></h1>
-    <ul>
-      <li>Où en est la boutique, et ce que j’attends de vous.</li>
-      <li>Le planning en 6 étapes, jusqu’au transfert à votre nom.</li>
-      <li>Les maquettes à valider, le devis et les factures.</li>
-      <li>Pas de mot de passe : un code à usage unique par e-mail, valable 10&nbsp;minutes.</li>
-    </ul>
-    <p class="small muted">Ceci est une maquette navigable. Aucun compte n’existe, aucune donnée n’est vérifiée ni transmise.</p>
-  </section>
-  <section class="login-r" aria-label="Connexion (démo)">
-    <form class="login-card card" id="step-mail" novalidate>
-      <h2>Se connecter</h2>
-      <div class="field"><label for="l-mail">Adresse e-mail du projet</label><input id="l-mail" type="email" autocomplete="off" placeholder="vous@exemple.test"><p class="hint">Démo : tapez n’importe quoi ou rien du tout.</p></div>
-      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="hp-mail">Ne pas remplir ce champ</label><input id="hp-mail" name="site-web" type="text" tabindex="-1" autocomplete="off"></div><button class="btn pri" type="submit">Recevoir un code</button>
-      <a class="small" href="tableau-de-bord.html">Entrer directement dans la démo →</a>
-    </form>
-    <form class="login-card card" id="step-code" hidden novalidate>
-      <h2>Code envoyé</h2>
-      <p class="small">Si cette adresse est rattachée à un projet, un code vient d’être envoyé. Il est valable 10&nbsp;minutes.</p>
-      <p class="hint">Démo : aucun e-mail n’est parti. Saisissez six chiffres au hasard.</p>
-      <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="sr-only">Code à six chiffres</legend><div class="code"><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 1"><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 2"><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 3"><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 4"><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 5"><input type="text" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre 6"></div></fieldset>
-      <button class="btn pri" type="submit">Ouvrir mon espace</button>
-      <button class="btn sm" type="button" id="back-mail">Changer d’adresse</button>
-    </form>
-  </section>
-</main>
-<script src="ec.js" defer></script>
-</body>
+<body><p><a href="login.html">Ouvrir l'espace client (démo)</a></p></body>
 </html>

@@ -14,23 +14,23 @@
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
-<style id="critical-css">:root{--paper:#F5EDDF;--ink:#1B1410;--ink-2:#4B3B30;--verm-ink:#B12E0D;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px}
+<style id="critical-css">:root{--paper:#F5EDDF;--ink:#1B1410;--ink-2:#4B3B30;--verm-ink:#B12E0D;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.6}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:var(--fs-3);line-height:1.6}
 h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .wrap{width:min(100% - 2*var(--gut),var(--maxw));margin-inline:auto}
 .hd{position:fixed;inset:0 0 auto 0;z-index:80;padding:14px var(--gut) 0}
 .hd-in{display:flex;align-items:center;gap:1.4rem;max-width:var(--maxw);margin:0 auto;padding:10px 0}
-.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:600;font-size:.98rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto;color:inherit}
-.h1{font-family:var(--f-display);font-weight:600;font-size:clamp(2.1rem,1rem + 3.6vw,4.6rem);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
-.h1 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--verm-ink);font-size:1.12em;line-height:.9}
-.lead{font-size:clamp(1.06rem,1rem + .35vw,1.25rem);line-height:1.55;color:var(--ink-2);max-width:36em}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:600;font-size:var(--fs-2);letter-spacing:-.02em;text-decoration:none;margin-right:auto;color:inherit}
+.h1{font-family:var(--f-display);font-weight:600;font-size:var(--fs-6);line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+.h1 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--verm-ink);font-size:1em;line-height:.9}
+.lead{font-size:var(--fs-4);line-height:1.55;color:var(--ink-2);max-width:36em}
 .hero{position:relative;min-height:100svh;padding:calc(var(--hd-h) + clamp(28px,6vh,72px)) 0 clamp(120px,24vh,260px);overflow:hidden;background:var(--paper)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .hero .h1{max-width:11.5em}
 .hero .lead{margin-top:clamp(18px,3vh,28px)}
 .page-hero{position:relative;padding:calc(var(--hd-h) + clamp(40px,9vh,110px)) 0 clamp(40px,7vh,80px);overflow:hidden}
-.page-hero .h1{font-size:clamp(2rem,1.1rem + 3.8vw,4.6rem);max-width:20em}
+.page-hero .h1{font-size:var(--fs-6);max-width:20em}
 .page-hero .lead{margin-top:1.4rem}
 @media (max-width:899px){:root{--hd-h:68px}.hd{padding:10px 12px 0}.hd-in{padding-inline:8px}.hero{padding-bottom:clamp(90px,14vh,140px)}.hero-grid{grid-template-columns:1fr;gap:56px}}</style>
 <link rel="stylesheet" href="styles.css">
@@ -74,7 +74,7 @@ h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
 .c-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);transition:opacity .25s}
 .c-ring{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid var(--verm);display:grid;place-items:center;transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),background .3s,border-color .3s,opacity .3s}
-.c-label{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
+.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
 .cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(229,72,31,.18);border-color:var(--ink)}
 .cursor.is-link .c-dot{opacity:0}
 .cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--verm);border-color:var(--ink)}
@@ -142,7 +142,7 @@ html.lenis,html.lenis body{height:auto}
 
 <section class="sec" style="padding-top:0" aria-labelledby="ac-3t">
   <div class="wrap">
-    <h2 class="h2" id="ac-3t" style="font-size:clamp(1.5rem,1rem + 1.6vw,2.4rem);margin-bottom:1.4rem">Trois temps.</h2>
+    <h2 class="h2" id="ac-3t" style="font-size:var(--fs-5);margin-bottom:var(--sp-3)">Trois temps.</h2>
     <ol class="ac-rail">
       <li class="ac-ph ac-1" data-reveal>
         <p class="ac-when"><span class="ac-n">1</span>À la livraison</p>
@@ -160,7 +160,7 @@ html.lenis,html.lenis body{height:auto}
         <ul>
           <li>Je corrige ce qui ne fonctionne pas comme prévu au devis.</li>
           <li>Durée de cette période&nbsp;: <span class="slot">[à confirmer par Max]</span></li>
-          <li>Vos demandes arrivent dans votre espace, rubrique Messages et demandes.</li>
+          <li>Vos demandes passent par votre espace, rubrique <a href="espace-client/retouches.html">Retouches</a>.</li>
         </ul>
         <p class="ac-price">Inclus</p>
       </li>
@@ -169,7 +169,7 @@ html.lenis,html.lenis body{height:auto}
         <h3>Forfait évolution</h3>
         <ul>
           <li>3&nbsp;h par mois pour des modifications, des conseils ou un appel.</li>
-          <li>Un compte-rendu écrit après chaque demande, avec le décompte des heures. <span class="slot">[à confirmer par Max]</span></li>
+          <li>Un compte rendu écrit après chaque demande, avec le décompte des heures. <span class="slot">[à confirmer par Max]</span></li>
           <li>Délai de réponse et report des heures non utilisées&nbsp;: <span class="slot">[à confirmer par Max]</span></li>
         </ul>
         <p class="ac-price"><b>190&nbsp;€ HT / mois</b> · engagement 3&nbsp;mois</p>
@@ -180,12 +180,12 @@ html.lenis,html.lenis body{height:auto}
 
 <section class="sec" style="padding-top:0" aria-labelledby="ac-how">
   <div class="wrap">
-    <h2 class="h2" id="ac-how" style="font-size:clamp(1.5rem,1rem + 1.6vw,2.4rem);margin-bottom:1.4rem">Comment se passe une demande.</h2>
+    <h2 class="h2" id="ac-how" style="font-size:var(--fs-5);margin-bottom:var(--sp-3)">Comment se passe une demande.</h2>
     <ol class="ac-steps">
-      <li><p class="k">01 · Vous</p><h3>Vous écrivez la demande</h3><p>Dans votre espace, rubrique <a href="espace-client/messages.html">Messages et demandes</a>, ou par e-mail. En une phrase, avec la page concernée.</p></li>
+      <li><p class="k">01 · Vous</p><h3>Vous écrivez la demande</h3><p>Dans votre espace, rubrique <a href="espace-client/retouches.html">Retouches</a>, ou par e-mail. En une phrase, avec la page concernée.</p></li>
       <li><p class="k">02 · Moi</p><h3>Je réponds et j'estime le temps</h3><p>Si ça sort du forfait, je vous le dis avant de commencer, avec un prix. Délai de réponse&nbsp;: <span class="slot">[à confirmer par Max]</span></p></li>
-      <li><p class="k">03 · Moi</p><h3>Je fais la modification</h3><p>Sur votre boutique, avec mon accès collaborateur. Si c'est visuel, vous la validez dans <a href="espace-client/livrables.html">Livrables</a>.</p></li>
-      <li><p class="k">04 · Vous</p><h3>Vous recevez le compte-rendu</h3><p>Ce qui a été fait, et le temps pris sur vos 3&nbsp;h du mois. <span class="slot">[à confirmer par Max]</span></p></li>
+      <li><p class="k">03 · Moi</p><h3>Je fais la modification</h3><p>Sur votre boutique, avec mon accès collaborateur. Si c'est visuel, vous la validez par e-mail&nbsp;; la demande passe alors en «&nbsp;Faite&nbsp;» dans <a href="espace-client/retouches.html">Retouches</a>.</p></li>
+      <li><p class="k">04 · Vous</p><h3>Vous recevez le compte rendu</h3><p>Ce qui a été fait, et le temps pris sur vos 3&nbsp;h du mois. <span class="slot">[à confirmer par Max]</span></p></li>
     </ol>
   </div>
 </section>
@@ -193,7 +193,7 @@ html.lenis,html.lenis body{height:auto}
 <section class="sec" style="padding-top:0" aria-labelledby="ac-in">
   <div class="wrap rdv-grid">
     <div class="rdv-card" style="background:var(--paper);color:var(--ink)">
-      <h2 class="h2" id="ac-in" style="font-size:clamp(1.4rem,1rem + 1.2vw,2rem)">Le forfait évolution, en clair.</h2>
+      <h2 class="h2" id="ac-in" style="font-size:var(--fs-5)">Le forfait évolution, en clair.</h2>
       <table class="ac-tbl">
         <tbody>
           <tr><th scope="row">Prix</th><td>190&nbsp;€ HT par mois. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</td></tr>
@@ -206,7 +206,7 @@ html.lenis,html.lenis body{height:auto}
       </table>
     </div>
     <div>
-      <h2 class="h2" style="font-size:clamp(1.4rem,1rem + 1.2vw,2rem);margin-bottom:1rem">Hors forfait, sur devis.</h2>
+      <h2 class="h2" style="font-size:var(--fs-5);margin-bottom:var(--sp-2)">Hors forfait, sur devis.</h2>
       <ul class="rdv-list">
         <li class="rdv-item"><span class="ic" aria-hidden="true">+</span><div><h3>Nouvelles pages ou fonctions</h3><p>Un devis à part, avec un prix fixe.</p></div></li>
         <li class="rdv-item"><span class="ic" aria-hidden="true">+</span><div><h3>Photos et rédaction</h3><p>Fiches produits, textes, visuels.</p></div></li>
@@ -220,8 +220,8 @@ html.lenis,html.lenis body{height:auto}
 <section class="sec" style="padding-top:0" aria-labelledby="ac-cta">
   <div class="wrap">
     <div class="scene-cta" style="border-radius:var(--r-l);border:1.5px solid var(--ink)"><div class="scene-cta-in" style="padding-inline:clamp(18px,3vw,32px)">
-      <p id="ac-cta"><b>Voir à quoi ça ressemble.</b> La démo de l'espace client montre les guides, les demandes et les comptes-rendus, avec des données fictives.</p>
-      <p class="btn-row"><a class="btn btn-ink" href="espace-client/index.html" data-magnetic><span class="btn-txt"><span>Ouvrir la démo</span></span></a> <a class="btn btn-line" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></p>
+      <p id="ac-cta"><b>Voir à quoi ça ressemble.</b> La démo de l'espace client montre l'avancement d'un projet, les demandes de retouche, les devis et factures, et la réservation d'un appel, avec des données fictives.</p>
+      <p class="btn-row"><a class="btn btn-ink" href="espace-client/login.html" data-magnetic><span class="btn-txt"><span>Ouvrir la démo</span></span></a> <a class="btn btn-line" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></p>
     </div></div>
   </div>
 </section>

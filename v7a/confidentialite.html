@@ -14,23 +14,23 @@
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
-<style id="critical-css">:root{--paper:#F5EDDF;--ink:#1B1410;--ink-2:#4B3B30;--verm-ink:#B12E0D;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px}
+<style id="critical-css">:root{--paper:#F5EDDF;--ink:#1B1410;--ink-2:#4B3B30;--verm-ink:#B12E0D;--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--gut:clamp(20px,4vw,56px);--maxw:1320px;--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.6}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:var(--fs-3);line-height:1.6}
 h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .wrap{width:min(100% - 2*var(--gut),var(--maxw));margin-inline:auto}
 .hd{position:fixed;inset:0 0 auto 0;z-index:80;padding:14px var(--gut) 0}
 .hd-in{display:flex;align-items:center;gap:1.4rem;max-width:var(--maxw);margin:0 auto;padding:10px 0}
-.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:600;font-size:.98rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto;color:inherit}
-.h1{font-family:var(--f-display);font-weight:600;font-size:clamp(2.1rem,1rem + 3.6vw,4.6rem);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
-.h1 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--verm-ink);font-size:1.12em;line-height:.9}
-.lead{font-size:clamp(1.06rem,1rem + .35vw,1.25rem);line-height:1.55;color:var(--ink-2);max-width:36em}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:600;font-size:var(--fs-2);letter-spacing:-.02em;text-decoration:none;margin-right:auto;color:inherit}
+.h1{font-family:var(--f-display);font-weight:600;font-size:var(--fs-6);line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+.h1 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--verm-ink);font-size:1em;line-height:.9}
+.lead{font-size:var(--fs-4);line-height:1.55;color:var(--ink-2);max-width:36em}
 .hero{position:relative;min-height:100svh;padding:calc(var(--hd-h) + clamp(28px,6vh,72px)) 0 clamp(120px,24vh,260px);overflow:hidden;background:var(--paper)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .hero .h1{max-width:11.5em}
 .hero .lead{margin-top:clamp(18px,3vh,28px)}
 .page-hero{position:relative;padding:calc(var(--hd-h) + clamp(40px,9vh,110px)) 0 clamp(40px,7vh,80px);overflow:hidden}
-.page-hero .h1{font-size:clamp(2rem,1.1rem + 3.8vw,4.6rem);max-width:20em}
+.page-hero .h1{font-size:var(--fs-6);max-width:20em}
 .page-hero .lead{margin-top:1.4rem}
 @media (max-width:899px){:root{--hd-h:68px}.hd{padding:10px 12px 0}.hd-in{padding-inline:8px}.hero{padding-bottom:clamp(90px,14vh,140px)}.hero-grid{grid-template-columns:1fr;gap:56px}}</style>
 <link rel="stylesheet" href="styles.css">
@@ -74,7 +74,7 @@ h1,h2,p{margin:0}h1,h2{font-weight:inherit}
 .has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
 .c-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);transition:opacity .25s}
 .c-ring{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid var(--verm);display:grid;place-items:center;transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),background .3s,border-color .3s,opacity .3s}
-.c-label{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
+.c-label{font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease-out)}
 .cursor.is-link .c-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(229,72,31,.18);border-color:var(--ink)}
 .cursor.is-link .c-dot{opacity:0}
 .cursor.is-label .c-ring{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--verm);border-color:var(--ink)}
@@ -161,7 +161,7 @@ html.lenis,html.lenis body{height:auto}
       <h2 id="projet">Votre projet</h2>
       <p>Si nous travaillons ensemble, j'utilise les informations nécessaires au projet (coordonnées, contenus, invitation collaborateur). Durée de conservation&nbsp;: <span class="slot">[à confirmer]</span>.</p>
       <h2 id="espace-client">Espace client «&nbsp;Ma boutique&nbsp;»</h2>
-      <p>L'espace présenté sur ce site est une démonstration&nbsp;: aucune donnée n'est envoyée ni enregistrée, et le code de connexion est simulé. Dans l'espace réel, prévu pour vos projets, pour vous connecter, vous saisissez votre adresse e-mail et recevez un code à usage unique, valable 10&nbsp;minutes. La session dure 30&nbsp;jours. L'espace affiche le planning, les livrables, les documents et un résumé de nos échanges. Il ne contient aucun mot de passe ni identifiant de boutique. Prestataire d'authentification et d'hébergement&nbsp;: <span class="slot">[à confirmer par Max]</span>.</p>
+      <p>L'espace présenté sur ce site est une démonstration&nbsp;: aucune donnée n'est envoyée ni enregistrée, et le code de connexion est simulé. Dans l'espace réel, vous vous connectez avec votre adresse e-mail et un code à usage unique reçu par e-mail, valable 10&nbsp;minutes. La session dure 30&nbsp;jours. L'espace a quatre rubriques&nbsp;: l'avancement du projet, vos demandes de retouche (avec la capture d'écran que vous choisissez d'y joindre), la liste de vos devis et factures, et un lien pour réserver un appel sur Calendly. Les devis et factures sont émis et conservés sur Shine, l'outil de facturation que j'utilise&nbsp;: l'espace ne fait qu'y renvoyer. Il ne contient aucun mot de passe ni identifiant de boutique. Prestataire d'authentification et d'hébergement&nbsp;: <span class="slot">[à confirmer par Max]</span>.</p>
       <h2 id="droits">Vos droits</h2>
       <p>Accès, rectification, suppression&nbsp;: écrivez-moi à l'adresse ci-dessus.</p>
     </div>
@@ -190,6 +190,6 @@ html.lenis,html.lenis body{height:auto}
   <p class="wrap ft-end">Version de travail, non indexée. Textes légaux&nbsp;: brouillon à relire par Max.</p>
 </footer>
 <div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span class="c-label"></span></i></div>
-<div class="mbar" data-mbar><p><b>dès 2 900 € HT</b>Appel gratuit de 30 min</p><a href="rendez-vous.html">Réserver un appel</a></div>
+<div class="mbar" data-mbar><p><b>dès 2&nbsp;900&nbsp;€&nbsp;HT</b>Appel gratuit de 30&nbsp;min</p><a href="rendez-vous.html">Réserver un appel</a></div>
 </body>
 </html>
