@@ -84,7 +84,7 @@
 
       gsap.set($$('.lyr', build), { autoAlpha: 0, y: 18 });
       gsap.set([L('photo1'), L('photo2')], { y: 0, scale: .94 });
-      gsap.set(url, { autoAlpha: .25 });
+      gsap.set(url, { autoAlpha: 1 });
       gsap.set(cart, { xPercent: 105 });
       gsap.set(page, { yPercent: 0 });
       gsap.set(bar, { scaleX: 0 });
