@@ -474,13 +474,11 @@ em{font-style:italic}
 .prose ul li{position:relative;padding-left:1.4rem}
 .prose ul li::before{content:"";position:absolute;left:0;top:.65em;width:.5rem;height:.5rem;border-radius:50%;background:var(--verm)}
 .prose strong{color:var(--ink)}
-.draft{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 1.3rem;border-radius:var(--r-m);background:var(--paper-2);border:1.5px dashed var(--verm-ink);color:var(--ink)}
-.draft::before{content:"!";flex:none;display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--verm);color:var(--ink);font-weight:800}
 .legal-wrap{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
 .toc{position:sticky;top:calc(var(--hd-h) + 30px);display:grid;gap:.2rem;font-size:var(--fs-2)}
 .toc a{display:flex;align-items:center;min-height:44px;padding:.4rem .7rem;border-radius:10px;text-decoration:none;color:var(--ink-2);border-left:2px solid var(--line);transition:background .3s,color .3s,border-color .3s}
 .toc a:hover,.toc a.is-on{background:rgba(27,20,16,.07);color:var(--ink);border-left-color:var(--verm)}
-.legal-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.legal-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:var(--sp-3)}
 
 /* Rendez-vous */
 .rdv-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
@@ -488,9 +486,9 @@ em{font-style:italic}
 .rdv-card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:var(--verm);z-index:-1;opacity:.9}
 .rdv-card .h2{font-size:var(--fs-5)}
 .rdv-card p{margin-top:.9rem;max-width:30em}
-.rdv-card .btn{margin-top:1.6rem}
+.rdv-card .btn{margin-top:var(--sp-3)}
 .rdv-note{font-size:var(--fs-3)!important;font-weight:500;color:var(--ink)}
-.week{margin-top:1.6rem;padding:1rem;border-radius:var(--r-m);background:rgba(255,255,255,.6);border:1.5px solid var(--ink)}
+.week{margin-top:var(--sp-3);padding:1rem;border-radius:var(--r-m);background:rgba(255,255,255,.6);border:1.5px solid var(--ink)}
 .week-h{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:.6rem}
 .week-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .week-d{display:grid;gap:4px;text-align:center;font-size:var(--fs-1);font-weight:600}
@@ -614,7 +612,7 @@ em{font-style:italic}
 .e404 .browser{transform:rotate(-3deg)}
 .e404-view{aspect-ratio:16/10;display:grid;place-items:center;background:repeating-linear-gradient(-45deg,#F6EEE0 0 14px,#EFE4D0 14px 28px)}
 .e404-code{font-family:var(--f-display);font-weight:800;font-size:var(--fs-6);letter-spacing:-.07em;line-height:1;color:var(--verm);-webkit-text-stroke:2px var(--ink)}
-.e404-links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.e404-links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:var(--sp-3)}
 
 /* =========================================================
    Responsive
@@ -920,5 +918,19 @@ p.site-link small{color:var(--ink-3);font-size:var(--fs-1)}
 .pf-niche{grid-column:2;color:var(--ink-2);font-size:var(--fs-2);line-height:1.4}
 .pf-go{grid-column:3;grid-row:1;font-family:var(--f-mono);font-size:var(--fs-1);color:var(--ink)}
 @media (max-width:899px){
-  .pf-hero{grid-template-columns:1fr;gap:32px;align-items:start}
+  .pf-hero{grid-template-columns:1fr;gap:var(--sp-4);align-items:start}
 }
+
+/* ===== Cadrage 05/12 : grille commune, contact, plus de placeholder visible ===== */
+/* Pied de page : l'e-mail est un lien souligné (distinct des autres liens du pied), focus lisible sur fond sombre */
+.ft a.ft-mail{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;overflow-wrap:anywhere}
+.ft a:focus-visible{outline-color:var(--verm-light)}
+/* Pages légales : la prose commence à la hauteur du sommaire ; aucun mot long ne déborde à 390 px */
+.prose>h2:first-child{margin-top:0}
+.prose{overflow-wrap:break-word}
+.prose a{overflow-wrap:anywhere}
+/* Ma boutique : libellé de démo sobre (remplace l'ancien surlignage .slot) */
+.demo-note{align-self:center;font-size:var(--fs-2);color:var(--ink-2)}
+/* Portfolio #perche : le socle du portable (marges de -6 %) et sa rotation 3D restent dans la colonne (bord droit 739 → < 737 px à 768) */
+.case-stage{padding:0 7% 9% 6%}
+.case-stage .dev-phone{right:3.5%}
