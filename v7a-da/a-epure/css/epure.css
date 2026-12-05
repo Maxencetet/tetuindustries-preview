@@ -340,16 +340,30 @@ b,strong{font-weight:650}
 .final-info span{color:var(--on-ink-2)}
 .final .btn-main{min-height:60px;padding-inline:1.8rem;font-size:var(--fs-l)}
 
-/* ---------- Pied de page ---------- */
-.ft{background:var(--ink);color:var(--on-ink);padding-block:clamp(3.5rem,2.5rem + 4vw,6rem) 2.5rem;border-top:1px solid var(--line-ink)}
-.ft-brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:var(--fs-l);margin-bottom:1rem}
-.ft-brand img{width:34px;height:36px}
+/* ---------- Pied de page (corrections 20h22 : vrai pied conçu, même gabarit sur les 3 pages) ---------- */
+.ft{background:var(--ink);color:var(--on-ink);padding-block:clamp(4rem,3rem + 4vw,7rem) 2rem;border-top:1px solid var(--line-ink)}
 .ft p{color:var(--on-ink-2)}
 .ft a{color:var(--on-ink)}
-.ft-h{font-weight:700;color:var(--on-ink)!important;margin-bottom:.6rem}
+.ft-top{row-gap:3.5rem;padding-bottom:clamp(3rem,2rem + 3vw,5rem)}
+.ft-h{font-size:var(--fs-s);font-weight:700;color:var(--on-ink)!important;margin-bottom:.75rem;padding-bottom:.6rem;border-bottom:1px solid var(--line-ink)}
+.ft-say{font-family:var(--f-display);font-weight:600;font-size:clamp(1.5rem,1.1rem + 1.6vw,2.5rem);line-height:1.12;letter-spacing:-.02em;color:var(--on-ink)!important;max-width:14em;text-wrap:balance}
+.ft-mail{margin-top:1.5rem;font-size:var(--fs-l);font-weight:650;overflow-wrap:anywhere}
+.ft-mail a{display:inline-flex;align-items:center;min-height:44px}
+.ft-call{display:grid;gap:.15rem;margin-top:1.25rem;padding:1rem 0;border-block:1px solid var(--line-ink)}
+.ft-call b{color:var(--on-ink);font-weight:650}
+.ft-top .btn-row{margin-top:1.5rem}
+.ft-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem var(--gap);align-content:start}
+@media (min-width:768px){.ft-plan{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ft ul{display:grid}
-.ft li a{display:inline-flex;align-items:center;min-height:44px}
-.ft-small{margin-top:1rem;font-size:var(--fs-s)}
+.ft li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.ft li a:hover{text-decoration:underline}
+.ft-base{display:grid;gap:1.25rem;padding-top:2rem;border-top:1px solid var(--line-ink)}
+@media (min-width:1200px){.ft-base{grid-template-columns:auto 1fr auto;align-items:center;column-gap:var(--gap)}}
+.ft-brand{display:flex;align-items:center;gap:.85rem;font-weight:650;color:var(--on-ink)!important}
+.ft-brand img{width:44px;height:47px;flex:none}
+.ft-legal{display:flex!important;flex-wrap:wrap;gap:0 1.5rem}
+@media (min-width:1200px){.ft-legal{justify-content:center}}
+.ft-small{font-size:var(--fs-s)}
 
 /* ---------- Page Offre ---------- */
 .toc{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--line)}
@@ -471,3 +485,66 @@ b,strong{font-weight:650}
 @media (min-width:1200px){.hero .h1{font-size:clamp(3rem,1rem + 3.6vw,5rem)}.hero-shot{align-self:center}}
 html{overflow-x:hidden}@supports (overflow:clip){html{overflow-x:clip}}
 .work-vp,.build{position:relative}.build{overflow-x:clip}
+.trio{display:grid;grid-template-columns:1fr;gap:var(--gap);margin:0;padding:0;list-style:none}
+.trio li{margin:0}
+.trio img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1.5px solid var(--ink);border-radius:var(--r)}
+.trio span{display:block;margin-top:.5rem;font-weight:600}
+.trio li:nth-child(n+2){display:none}
+@media (min-width:768px){.trio{grid-template-columns:repeat(3,1fr)}.trio li:nth-child(n+2){display:block}}
+@media (min-width:1200px){.hero-trio .trio{grid-template-columns:1fr 1fr}.hero-trio .trio li:first-child{grid-column:1/-1}}
+
+/* ---------- Corrections 20h22 ---------- */
+/* Cartes de l'offre : même structure en 9 lignes (pour qui, nom, prix, délai, Inclus, liste, Non inclus, liste, bouton).
+   Avec subgrid, chaque ligne est alignée d'une carte à l'autre ; sans subgrid, les cartes restent lisibles (pile flex). */
+.o-card.is-main{border-width:1.5px;outline:1.5px solid var(--signal)}  /* 3 px visuels sans décaler la grille interne */
+@supports (grid-template-rows:subgrid){
+  @media (min-width:768px){
+    .offers .o-card{display:grid;grid-row:span 9;grid-template-rows:subgrid;row-gap:1rem;align-content:start}
+    .offers .o-card .btn{align-self:end;margin-top:.5rem}
+  }
+}
+.o-price{white-space:nowrap}
+/* 4 cartes de front : ~198 px utiles à 1200 px, ~258 px à 1440 px → prix ramené à 27–32 px pour tenir sur une ligne */
+@media (min-width:1200px){.offers.four .o-card{padding:1.5rem}.offers.four .o-price{font-size:clamp(1.75rem,.5rem + 1.6vw,2.25rem)}}
+@media (max-width:360px){.o-price{white-space:normal}}
+
+/* Tableau comparatif (offre.html) : vrai tableau ≥ 1024 px, lignes empilées en dessous */
+.cmp-wrap{margin-top:clamp(2rem,1.5rem + 2vw,3rem)}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.45}
+.cmp caption{caption-side:top;text-align:left;padding-bottom:1rem;font-size:var(--fs-s);color:var(--ink-3);max-width:52em}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:1rem .9rem;border-bottom:1px solid var(--line)}
+.cmp thead td,.cmp thead th{border-bottom:2px solid var(--ink);vertical-align:bottom}
+.cmp thead th{font-weight:750;font-size:var(--fs-h3);line-height:1.15}
+.cmp thead th.is-main{color:var(--signal)}
+.cmp thead td{width:16%}
+.cmp tbody th{font-size:var(--fs-s);font-weight:700;color:var(--ink-2)}
+.cmp td:nth-child(2){background:var(--paper)}
+.cmp-price td{font-weight:700;font-size:var(--fs-l);font-variant-numeric:tabular-nums}
+@media (max-width:1023px){
+  .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .cmp,.cmp caption,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto}
+  .cmp tbody tr{padding:1.25rem 0 .25rem;border-top:2px solid var(--ink)}
+  .cmp tbody th{padding:0 0 .5rem;border:0;font-size:var(--fs-b);color:var(--ink)}
+  .cmp td{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr);column-gap:1rem;padding:.7rem 0;background:none!important}
+  .cmp td::before{content:attr(data-o);font-size:var(--fs-s);font-weight:650;color:var(--ink-2)}
+  .cmp tr td:last-child{border-bottom:0}
+}
+@media (min-width:768px) and (max-width:1023px){.cmp td{grid-template-columns:minmax(0,12rem) minmax(0,1fr)}}
+
+/* Devis et factures (offre.html) */
+.fac-st{display:grid;margin-top:1.25rem;border-top:2px solid var(--ink)}
+.fac-st li{display:grid;gap:.2rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+@media (min-width:768px){.fac-st li{grid-template-columns:minmax(0,13rem) minmax(0,1fr);column-gap:var(--gap);align-items:baseline}}
+.fac-st b{font-weight:700}
+.fac-st span{color:var(--ink-2)}
+.fac-note{margin-top:2rem;padding:clamp(1.25rem,1rem + 1vw,2rem);border:2px dashed var(--ink);border-radius:var(--r);background:var(--paper)}
+.fac-note-t{font-weight:700;margin-bottom:.5rem}
+.fac-note p{max-width:40em}
+@media (min-width:1200px){#factures .c-lg-s7{margin-top:.5rem}}
+
+/* Documents dans le carnet : statut + lien Shine (désactivé en démo) */
+.docs li{grid-template-columns:minmax(0,1fr)}
+@media (min-width:768px){.docs li{grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,2fr)}}
+.docs .st{font-size:var(--fs-s);font-weight:700}
+.docs .st.paid{color:var(--ink)}
+.docs .off{font-size:var(--fs-s);color:var(--ink-3)}

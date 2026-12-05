@@ -53,19 +53,19 @@
 
   var mm = gsap.matchMedia();
 
-  /* ================= Hero : la capture se pose au défilement ================= */
-  var shot = $('[data-hero-shot] img');
-  if (shot) {
-    mm.add('(min-width: 0px)', function () {
-      gsap.fromTo(shot, { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: shot, start: 'top bottom', end: 'bottom 40%', scrub: true } });
-    });
-  }
+  /* Hero : plus de zoom au défilement (corrections 20h22). Avec le trio d'Eiffel, l'image agrandie
+     (scale 1.08) débordait de ~4 % sur la légende « CRAN/ » placée dessous. Le hero reste immobile. */
 
-  /* ================= Construction : la boutique se monte pièce par pièce ================= */
+  /* ================= Construction : la boutique se monte pièce par pièce =================
+     Règle (corrections 20h22) : seul le visuel est animé. Les étapes et la ligne « n sur 6 » restent
+     toujours lisibles ; on n'épingle que si le bloc épinglé tient entièrement entre l'en-tête et le bas
+     de l'écran, sinon la scène reste statique (boutique complète visible, rien de masqué ni rogné). */
   var build = $('[data-build]');
   if (build) {
     mm.add({ desk: '(min-width: 1200px)', mob: '(max-width: 1199px)' }, function (ctx) {
       var desk = ctx.conditions.desk;
+      var pinEl = desk ? $('.build-pin', build) : $('.build-stage', build);
+      if (!pinEl || pinEl.offsetHeight > w.innerHeight - HD - 24) return;
       var L = function (k) { return $('[data-l="' + k + '"]', build); };
       var steps = $$('[data-step]', build);
       var now = $('[data-build-now]', build);
@@ -89,7 +89,6 @@
       gsap.set(page, { yPercent: 0 });
       gsap.set(bar, { scaleX: 0 });
 
-      var pinEl = desk ? $('.build-pin', build) : $('.build-stage', build);
       var tl = gsap.timeline({
         defaults: { ease: 'power2.out', duration: .8 },
         scrollTrigger: {
