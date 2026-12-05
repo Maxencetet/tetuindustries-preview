@@ -73,7 +73,7 @@ em{font-style:italic}
 .skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--ink);color:var(--paper);padding:.8rem 1.2rem;border-radius:999px;font-weight:600;text-decoration:none;transition:top .2s}
 .skip:focus{top:16px}
 .wrap{width:min(100% - 2*var(--gut),var(--maxw));margin-inline:auto}
-.slot{display:inline-block;padding:0 .4em;border-radius:4px;background:var(--paper-2);color:var(--verm-ink);font-family:var(--f-mono);font-size:var(--fs-1);font-style:normal;letter-spacing:0;white-space:nowrap}
+.slot{display:inline-block;padding:0 .4em;border:1px dashed var(--verm-ink);border-radius:4px;background:#FBD3C2;color:var(--ink);font-family:var(--f-mono);font-size:var(--fs-1);font-style:normal;letter-spacing:0;white-space:nowrap}
 
 /* ---------- Typo ---------- */
 .h1{font-family:var(--f-display);font-weight:600;font-size:var(--fs-6);line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
@@ -299,7 +299,7 @@ em{font-style:italic}
 .s5{background:#FFF7E8}
 .s6{background:var(--verm)}
 .s6 p,.s6 .step-out>span:first-child{color:var(--ink)}
-.s6 .slot{background:var(--paper);color:var(--ink)}
+.s6 .slot{background:#FBD3C2;color:var(--ink)}
 .step.is-on .step-n{color:currentColor;-webkit-text-stroke-color:transparent}
 
 /* ---------- Scène 4 : portfolio ---------- */
@@ -447,7 +447,7 @@ em{font-style:italic}
 .ft a:hover{background-size:100% 1.5px;color:var(--verm-light)}
 .ft ul a{position:relative}
 .ft ul a::before{content:"";position:absolute;inset:-.5rem 0}             /* cible tactile ≥ 44 px, mise en page inchangée */
-.ft .slot{background:rgba(255,255,255,.07);color:var(--verm-light)}
+.ft .slot{background:#FBD3C2;color:var(--ink)}
 .ft-small{font-size:var(--fs-1)!important;opacity:.85;margin-top:var(--sp-2)}
 .ft-word{font-family:var(--f-display);font-weight:800;font-size:var(--fs-6);line-height:.8;letter-spacing:-.06em;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(255,107,62,.7);margin:clamp(40px,7vh,80px) 0 0 max(var(--gut),(100% - var(--maxw))/2);user-select:none}
 .ft-end{margin-top:var(--sp-2);font-size:var(--fs-1)!important;opacity:.85}
@@ -772,7 +772,7 @@ em{font-style:italic}
 .o-sig .o-tag,.o-sig .o-delay,.o-sig .o-txt{color:#D9CDB8}
 .o-sig .o-delay b,.o-sig .o-price{color:var(--paper)}
 .o-sig .o-price span,.o-sig .o-price{color:var(--paper)}
-.o-sig .slot{background:rgba(255,255,255,.08);color:var(--verm-light)}
+.o-sig .slot{background:#FBD3C2;color:var(--ink)}
 .o-sig .btn-ink{background:var(--verm);color:var(--ink);border-color:var(--verm)}
 .o-plus{background:var(--verm);color:var(--ink)}
 .o-plus .o-tag{color:var(--ink)}
@@ -823,7 +823,7 @@ p.site-link small{color:var(--ink-3);font-size:var(--fs-1)}
 .ac-rail::before{content:"";position:absolute;left:0;right:0;top:2.1rem;height:1.5px;background:var(--ink);z-index:0}
 .ac-ph{position:relative;z-index:1;display:flex;flex-direction:column;gap:.9rem;padding:clamp(18px,2vw,28px);border:1.5px solid var(--ink);border-radius:var(--r-l);background:var(--paper);box-shadow:0 5px 0 var(--ink)}
 .ac-ph.ac-3{background:var(--ink);color:var(--paper)}
-.ac-ph.ac-3 .slot{background:#2a201a;color:var(--verm-light)}
+.ac-ph.ac-3 .slot{background:#FBD3C2;color:var(--ink)}
 .ac-when{display:flex;align-items:center;gap:.7rem;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.08em;text-transform:uppercase}
 .ac-n{width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--ink);background:var(--verm);color:var(--ink);font-family:var(--f-display);font-size:var(--fs-3);font-weight:600}
 .ac-ph h3{font-family:var(--f-display);font-weight:600;font-size:var(--fs-4);letter-spacing:-.02em;line-height:1.05}
@@ -849,14 +849,14 @@ p.site-link small{color:var(--ink-3);font-size:var(--fs-1)}
   .ac-steps li{border-left:0;border-top:1.5px solid var(--ink)}
   .ac-steps li:first-child{border-top:0}
 }
-/* Nav à 7 entrées : pas de retour à la ligne entre 900 et 1280 px */
+/* Nav à 8 entrées (+ Espace client, 05/12) : burger jusqu'à 1180 px, nav compacte jusqu'à 1360 px, pas de retour à la ligne */
 .nav a,.hd-cta,.logo,.brand{white-space:nowrap}
-@media (min-width:900px) and (max-width:1280px){
+@media (min-width:900px) and (max-width:1360px){
   .nav ul{gap:0}
   .nav a{padding:.45rem .5rem;font-size:var(--fs-1)}
   .hd-cta{padding-inline:.9rem}
 }
-@media (min-width:900px) and (max-width:1100px){
+@media (min-width:900px) and (max-width:1180px){
   .burger{display:block;z-index:3}
   .nav{position:fixed;inset:0;z-index:2;display:flex;align-items:center;padding:100px var(--gut) 40px;background:var(--verm);visibility:hidden;clip-path:circle(0% at calc(100% - 44px) 34px);transition:clip-path .6s var(--ease-io),visibility 0s .6s}
   .nav.is-open{visibility:visible;clip-path:circle(150% at calc(100% - 44px) 34px);transition:clip-path .7s var(--ease-io)}
@@ -865,6 +865,7 @@ p.site-link small{color:var(--ink-3);font-size:var(--fs-1)}
   .nav a:hover,.nav a[aria-current="page"]{background:none;color:var(--verm-ink)}
   .hd-cta{margin-left:auto;margin-right:12px}
 }
+@media (max-width:1180px){.nav{overflow-y:auto;align-items:flex-start}.nav ul{margin-block:auto}.nav a{line-height:1.25}}
 /* Rail portfolio : boutons, clavier, snap mobile (27/11 18h45) */
 .work-side{flex-wrap:wrap}
 .work-nav{display:flex;gap:.5rem}
@@ -893,7 +894,7 @@ p.site-link small{color:var(--ink-3);font-size:var(--fs-1)}
   .nav a:hover,.nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em} /* verm-ink sur le fond verm du menu = 1,62 */
   .hd-in{padding-inline:8px}                             /* A1 mobile : logo à 20 px = marge du contenu */
 }
-@media (min-width:900px) and (max-width:1100px){
+@media (min-width:900px) and (max-width:1180px){
   .nav a:hover,.nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}
 }
 /* A4 : la maquette inclinée ne dépasse plus la colonne de contenu */

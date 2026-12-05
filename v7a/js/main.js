@@ -331,7 +331,7 @@
       else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
     }
   });
-  var mqMenu = w.matchMedia('(min-width: 1101px)');
+  var mqMenu = w.matchMedia('(min-width: 1181px)');
   var onDesk = function () { if (mqMenu.matches) closeMenu(false); };
   if (mqMenu.addEventListener) mqMenu.addEventListener('change', onDesk);
 

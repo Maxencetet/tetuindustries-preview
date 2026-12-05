@@ -29,7 +29,7 @@ a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.2em}
 .skip{position:absolute;left:-9999px;top:8px}
 .skip:focus{left:12px;z-index:9;background:var(--ink);color:var(--paper);padding:.6rem 1rem;border-radius:8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.fict{display:inline-block;padding:0 .4em;border:1px dashed var(--ink-3);border-radius:4px;font-family:var(--f-m);font-size:var(--fs-1);line-height:1.5;color:var(--ink-2);vertical-align:.08em;white-space:nowrap}
+.fict{display:inline-block;padding:0 .4em;border:1px dashed var(--verm-ink);border-radius:4px;background:#FBD3C2;font-family:var(--f-m);font-size:var(--fs-1);line-height:1.5;color:var(--ink);vertical-align:.08em;white-space:nowrap}
 .demo-bar{background:var(--ink);color:var(--paper);font-size:var(--fs-2);padding:.55rem 1.25rem;text-align:center}
 
 /* ---------- Titres ---------- */
