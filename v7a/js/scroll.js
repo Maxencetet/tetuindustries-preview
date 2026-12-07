@@ -58,8 +58,11 @@
   });
 
   /* ---------------------------------------------------------
-     ACCUEIL — Scène 1 : la boutique s'assemble (pin ~280vh)
+     ACCUEIL — Scène 1 : la boutique s'assemble
+     0712 (retour Max, Perché moins dominant) : épinglage réduit d'environ 40 %
+     (desktop 280 → 170 vh, mobile 190 → 115 vh). Copie des hauteurs dans #critical-css (index.html).
      --------------------------------------------------------- */
+  var BUILD_PIN = { desk: 1.7, mob: 1.15 };
   TI.scenes.push(function (mm) {
     var build = $('[data-build]');
     if (!build) return;
@@ -98,7 +101,8 @@
       var tl = gsap.timeline({
         defaults: { ease: 'power3.out' },
         scrollTrigger: {
-          trigger: TI.stick(pinEl, desk ? 2.8 : 1.9), pin: false, start: 'top top', end: desk ? '+=280%' : '+=190%',
+          trigger: TI.stick(pinEl, desk ? BUILD_PIN.desk : BUILD_PIN.mob), pin: false, start: 'top top',
+          end: '+=' + Math.round((desk ? BUILD_PIN.desk : BUILD_PIN.mob) * 100) + '%',
           scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
           onUpdate: function (self) {
             var p = self.progress, i = 0;
@@ -165,58 +169,36 @@
   });
 
   /* ---------------------------------------------------------
-     ACCUEIL — Scène 2 : vue éclatée en 4 couches (pin ~260vh)
+     ACCUEIL — Couches : qui fait quoi (0712)
+     Plus d'épinglage ni de pile de plans 3D. Les intitulés et textes restent à opacité 1
+     en permanence : seuls bougent le filet de progression et l'image à l'intérieur de chaque
+     vignette (cadre en overflow:hidden, dans sa propre cellule : aucun recouvrement du texte).
      --------------------------------------------------------- */
   TI.scenes.push(function (mm) {
     var sec = $('[data-layers]');
     if (!sec) return;
-    var pinEl = $('.layers-pin', sec);
-    var stack = $('[data-stack]', sec);
-    var planes = $$('[data-plane]', sec);
-    var items = $$('[data-layer]', sec);
+    var list = $('[data-layer-list]', sec);
+    var rows = $$('[data-layer]', sec);
+    var rail = $('[data-layer-rail]', sec);
 
-    mm.add(MQ, function (ctx) {
-      var desk = ctx.conditions.desk;
-      var gap = desk ? 125 : 64;
-      sec.classList.add('is-scrubbed');
-      var cur = -2;
-      function setActive(i) {
-        if (i === cur) return;
-        cur = i;
-        items.forEach(function (it, k) { it.classList.toggle('is-on', i === k || i === 4); });
-        planes.forEach(function (p, k) { p.classList.toggle('is-on', i === k); });
-        stack.classList.toggle('has-on', i >= 0 && i <= 3);
-      }
-
-      var tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: TI.stick(pinEl, desk ? 2.6 : 1.9), pin: false, start: 'top top', end: desk ? '+=260%' : '+=190%',
-          scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
-          onUpdate: function (self) {
-            var p = self.progress;
-            if (p < 0.3) setActive(-1);
-            else if (p > 0.76) setActive(4);
-            else setActive(clamp(Math.floor((p - 0.3) / 0.115), 0, 3));
-          }
-        }
+    mm.add(MQ, function () {
+      sec.classList.add('is-live');
+      rows.forEach(function (row) {
+        var img = $('.ly-thumb img', row);
+        if (img) gsap.fromTo(img, { scale: 1.14, yPercent: 4 }, {
+          scale: 1, yPercent: 0, ease: 'none',
+          scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom 45%', scrub: true }
+        });
+        ScrollTrigger.create({ trigger: row, start: 'top 62%', end: 'bottom 38%', toggleClass: { targets: row, className: 'is-on' } });
       });
-
-      tl.fromTo(stack, { '--rx': '0deg', '--rz': '0deg', '--s': 0.86 }, { '--rx': '54deg', '--rz': '-38deg', '--s': 1, duration: 2, ease: 'power2.inOut' }, 0);
-      planes.forEach(function (p, i) {
-        tl.fromTo(p, { z: i * 2 }, { z: (i - 1.5) * gap, duration: 2.2, ease: 'power3.out' }, 1.3 + i * 0.12);
+      if (rail && list) gsap.fromTo(rail, { scaleY: 0 }, {
+        scaleY: 1, ease: 'none',
+        scrollTrigger: { trigger: list, start: 'top 62%', end: 'bottom 62%', scrub: true }
       });
-      tl.to(stack, { '--rz': '-30deg', duration: 3.6, ease: 'none' }, 3.6);
-      planes.forEach(function (p, i) {
-        tl.to(p, { z: i * 2, duration: 1.8, ease: 'power3.inOut' }, 7.3 + (3 - i) * 0.08);
-      });
-      tl.to(stack, { '--rx': '16deg', '--rz': '-6deg', '--s': 0.96, duration: 1.9, ease: 'power2.inOut' }, 7.4);
-      tl.to({}, { duration: 0.4 }, 9.3);
 
       return function () {
-        sec.classList.remove('is-scrubbed');
-        items.forEach(function (it) { it.classList.remove('is-on'); });
-        planes.forEach(function (p) { p.classList.remove('is-on'); });
-        stack.classList.remove('has-on');
+        sec.classList.remove('is-live');
+        rows.forEach(function (r) { r.classList.remove('is-on'); });
       };
     });
   });
@@ -352,8 +334,9 @@
         return {
           ry: gsap.quickSetter(st, 'rotationY', 'deg'),
           sc: gsap.quickSetter(st, 'scale'),
-          pz: gsap.quickSetter(ph, 'z', 'px'),
-          px: gsap.quickSetter(ph, 'x', 'px'),
+          /* 0712 : plus de z ni de x sur le téléphone (en rotation, z·sin θ le poussait sur le portable).
+             Il reste dans sa cellule ; seul un léger soulèvement vertical marque la carte active. */
+          py: gsap.quickSetter(ph, 'y', 'px'),
           mo: gsap.quickSetter(meta, 'opacity'),
           my: gsap.quickSetter(meta, 'y', 'px')
         };
@@ -377,8 +360,7 @@
           var s = setters[i];
           s.ry(clamp(-dd * (desk ? 48 : 30), -34, 34));
           s.sc(1 - a * 0.1);
-          s.pz(desk ? 50 + (1 - a) * 70 : 30);
-          s.px(dd * (desk ? -60 : -20));
+          s.py(-(1 - a) * 10);
           s.mo(clamp(1.25 - a * 1.6, 0.8, 1));
           s.my(a * 24);
           if (Math.abs(dd) < bestD) { bestD = Math.abs(dd); best = i; }
@@ -410,6 +392,9 @@
         sec.classList.remove('is-scrubbed');
         TI.unstick(pinEl);
         gsap.set(track, { clearProps: 'transform' });
+        docks.forEach(function (dk) {
+          gsap.set([$('.dock-stage', dk), $('.dev-phone', dk), $('.dock-meta', dk)].filter(Boolean), { clearProps: 'transform,opacity' });
+        });
         setActive(0);
       };
     });
@@ -480,9 +465,10 @@
       demos.forEach(function (dm) {
         var dsk = $('.ds-desk', dm), prd = $('.ds-prod', dm), mob = $('.ds-mob', dm), band = $('.demo-band', dm);
         var tl = gsap.timeline({ scrollTrigger: { trigger: dm, start: 'top bottom', end: 'bottom top', scrub: true } });
-        if (dsk) tl.fromTo(dsk, { y: desk ? 60 : 20, rotationY: desk ? 10 : 0 }, { y: desk ? -30 : -10, rotationY: desk ? -4 : 0, ease: 'none' }, 0);
-        if (prd) tl.fromTo(prd, { y: desk ? 140 : 40 }, { y: desk ? -60 : -15, ease: 'none' }, 0);
-        if (mob) tl.fromTo(mob, { y: desk ? 200 : 60, rotation: desk ? 6 : 2 }, { y: desk ? -110 : -30, rotation: -2, ease: 'none' }, 0);
+        /* 0712 (Gazouille « deux ailes collées ») : chaque figure a sa cellule de grille. Même translation
+           verticale pour les trois, sans rotation ni profondeur : les écarts (≥ 24 px) restent constants. */
+        var figs = [dsk, prd, mob].filter(Boolean);
+        if (figs.length) tl.fromTo(figs, { y: desk ? 50 : 16 }, { y: desk ? -30 : -10, ease: 'none' }, 0);
         if (band) tl.fromTo(band, { xPercent: -6 }, { xPercent: 6, ease: 'none' }, 0);
       });
       planches.forEach(function (p) {

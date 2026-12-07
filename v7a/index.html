@@ -17,9 +17,12 @@
 <style id="critical-css">/* CSS critique de l'accueil (LCP 03/12) : premier écran 390 et 1440 px, copie exacte des valeurs finales de styles.css. Le reste arrive par js/css-defer.js. */
 @font-face{font-family:"Unbounded";src:url("assets/fonts/Unbounded-Variable-latin.woff2") format("woff2");font-weight:200 900;font-display:optional}
 @font-face{font-family:"DM Sans";src:url("assets/fonts/DMSans-Variable-latin.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"DM Sans Fb";src:local("Arial"),local("Liberation Sans"),local("Arimo"),local("Helvetica");size-adjust:102.2%;ascent-override:97.06%;descent-override:30.33%;line-gap-override:0%}
+@font-face{font-family:"Unbounded Fb";src:local("Arial"),local("Liberation Sans"),local("Arimo"),local("Helvetica");size-adjust:134.8%;ascent-override:73.8%;descent-override:18.2%;line-gap-override:0%}
+@font-face{font-family:"Newsreader Fb";font-style:italic;src:local("Times New Roman Italic"),local("Liberation Serif Italic"),local("Tinos Italic"),local("Times New Roman"),local("Liberation Serif");size-adjust:96.1%;ascent-override:76.5%;descent-override:27.6%;line-gap-override:0%}
 @font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader-Italic-Variable-latin.woff2") format("woff2");font-weight:400 500;font-style:italic;font-display:optional}
-@font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-:root{--paper:#F5EDDF;--paper-2:#EEE3CF;--paper-3:#E3D3B5;--ink:#1B1410;--ink-2:#4B3B30;--ink-3:#66534A;--verm-light:#FF6B3E;--verm:#E5481F;--verm-ink:#B12E0D;--line:rgba(27,20,16,.16);--f-display:"Unbounded","DM Sans",ui-sans-serif,sans-serif;--f-body:"DM Sans",ui-sans-serif,sans-serif;--f-serif:"Newsreader",Georgia,serif;--f-mono:"Plex Mono",ui-monospace,monospace;--gut:clamp(20px,4vw,56px);--maxw:1320px;--r-m:18px;--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.7,0,.2,1);--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");font-weight:400;font-display:optional}
+:root{--paper:#F5EDDF;--paper-2:#EEE3CF;--paper-3:#E3D3B5;--ink:#1B1410;--ink-2:#4B3B30;--ink-3:#66534A;--verm-light:#FF6B3E;--verm:#E5481F;--verm-ink:#B12E0D;--line:rgba(27,20,16,.16);--f-display:"Unbounded","Unbounded Fb","DM Sans","DM Sans Fb",ui-sans-serif,sans-serif;--f-body:"DM Sans","DM Sans Fb",ui-sans-serif,sans-serif;--f-serif:"Newsreader","Newsreader Fb",Georgia,serif;--f-mono:"Plex Mono",ui-monospace,monospace;--gut:clamp(20px,4vw,56px);--maxw:1320px;--r-m:18px;--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.7,0,.2,1);--hd-h:76px;--fs-1:.8125rem;--fs-2:.9375rem;--fs-3:1.0625rem;--fs-4:clamp(1.1875rem,1.05rem + .45vw,1.375rem);--fs-5:clamp(1.625rem,1.1rem + 2.2vw,3rem);--fs-6:clamp(2rem,1rem + 3.6vw,4.6rem);--sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:clamp(2rem,1.5rem + 2vw,3rem);--sp-5:clamp(3.5rem,2.5rem + 4vw,6rem);--sp-6:clamp(4.5rem,3rem + 6vw,8.75rem)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
 @supports (overflow:clip){html{overflow-x:clip}}
@@ -78,6 +81,7 @@ em{font-style:italic}
 .hero-marks .mire{position:absolute;right:28px;top:22px;opacity:.55}
 .hero-marks .rule-v{position:absolute;left:-14px;top:40px;bottom:40px;width:8px;background:repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 12px);opacity:.35}
 .hero-marks .reg{position:absolute;left:24px;bottom:-4px;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+#hero-title em{display:block} /* 0712 : ligne déjà seule à toutes les largeurs, évite un recalage au chargement des polices */
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;position:relative;z-index:1}
 .hero-copy{min-width:0}
 .hero-chip{margin-bottom:clamp(18px,3vh,30px)}
@@ -138,8 +142,8 @@ em{font-style:italic}
 .js .build .lyr-h,.js .build .lyr-c,.js .build .bc-thumb{background-image:none}
 .js .build.is-near .lyr-h{background-image:url("assets/perche/accueil-desktop.webp")}
 .js .build.is-near .lyr-c,.js .build.is-near .bc-thumb{background-image:url("assets/perche/collection-desktop.webp")}
-@media (prefers-reduced-motion:no-preference){.js .build{height:calc(100svh + 280vh)}}
-@media (prefers-reduced-motion:no-preference) and (max-width:899px){.js .build{height:calc(100svh + 190vh)}}</style>
+@media (prefers-reduced-motion:no-preference){.js .build{height:calc(100svh + 170vh)}}
+@media (prefers-reduced-motion:no-preference) and (max-width:899px){.js .build{height:calc(100svh + 115vh)}}</style>
 <link rel="preload" href="styles.css" as="style">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
 <script src="js/css-defer.js" defer></script>
@@ -268,13 +272,13 @@ html.lenis,html.lenis body{height:auto}
     <div class="hero-visual">
       <figure class="hero-browser" data-hero-browser>
         <div class="hb-chrome" aria-hidden="true"><span class="br-dots"><i></i><i></i><i></i></span><span class="hb-url">perché.fr</span></div>
-        <div class="hb-view"><img src="assets/perche/accueil-desktop-800.webp" width="800" height="500" alt="Accueil de perché.fr, cas réel : deux entrées, Côté chat et Côté chien." loading="lazy" decoding="async"></div>
+        <div class="hb-view"><img src="assets/perche/accueil-desktop-800.webp" width="800" height="500" alt="Accueil de perché.fr, cas réel : deux entrées, Côté chat et Côté chien." loading="eager" decoding="async"></div>
         <figcaption class="hb-cap"><span class="hb-cote" aria-hidden="true"><i></i>Perché · cas réel, en ligne<i></i></span></figcaption>
       </figure>
       <a class="malt-mini" href="#avis" data-cursor="Lire">
         <span class="malt-stars" aria-hidden="true">★★★★★</span>
         <span class="malt-score"><b>5/5</b> sur Malt, 1&nbsp;avis</span>
-        <span class="malt-q">«&nbsp;MAXENCE a su dépassé mes attentes.&nbsp;»</span>
+        <span class="malt-q">«&nbsp;MAXENCE su dépassé mes attentes.&nbsp;»</span>
         <span class="malt-by">Doriane, bijoux fantaisie</span>
       </a>
     </div>
@@ -289,7 +293,7 @@ html.lenis,html.lenis body{height:auto}
       <div class="build-copy">
         <p class="kicker"><span class="kn">01</span>Construction</p>
         <h2 class="h2" id="build-title" data-split>Une boutique se monte pièce par pièce.</h2>
-        <p class="build-sub">Voici Perché, une vraie boutique en ligne que je gère avec un associé, remontée dans l'ordre où je la construis.</p>
+        <p class="build-sub">Exemple&nbsp;: Perché, une vraie boutique en ligne que je gère avec un associé, remontée dans l'ordre où je la construis.</p>
         <ol class="build-steps" data-steps>
           <li data-step="0"><span class="n">01</span>Barre d'adresse</li>
           <li data-step="1"><span class="n">02</span>En-tête</li>
@@ -348,7 +352,7 @@ html.lenis,html.lenis body{height:auto}
             <span class="br-tag" data-tag aria-hidden="true">perché.fr</span>
           </div>
         </figure>
-        <p class="build-cap">Reconstitution à partir des captures de perché.fr. Le panier est mis en scène pour la démonstration.</p>
+        <p class="build-cap">Reconstitution à partir des captures du site en ligne. Le panier est mis en scène pour la démonstration.</p>
       </div>
     </div>
   </div>
@@ -475,33 +479,66 @@ html.lenis,html.lenis body{height:auto}
 
 <!-- ============ SCÈNE 2 : VUE ÉCLATÉE ============ -->
 <section class="layers" id="couches" aria-labelledby="layers-title" data-layers>
-  <div class="layers-pin">
-    <div class="wrap layers-grid">
-      <div class="layers-copy">
-        <p class="kicker"><span class="kn">03</span>Vue éclatée</p>
-        <h2 class="h2" id="layers-title" data-split>Quatre couches. <em>Une seule personne</em> les tient toutes.</h2>
-        <ol class="layers-list" data-layer-list>
-          <li data-layer="0"><b><i>01</i>Design</b><span>Typographie, couleurs, mise en page. Je dessine l'accueil et une fiche produit avant d'écrire une ligne de code.</span></li>
-          <li data-layer="1"><b><i>02</i>Produit</b><span>Des fiches qui répondent avant qu'on pose la question&nbsp;: photos, variantes, prix, livraison.</span></li>
-          <li data-layer="2"><b><i>03</i>Campagne</b><span>Des sections pour un lancement ou une collection, que vous réorganisez ensuite dans l'éditeur de thème Shopify.</span></li>
-          <li data-layer="3"><b><i>04</i>Conversion</b><span>Le chemin jusqu'au paiement&nbsp;: panier, boutons, réassurance. On le teste ensemble pendant la recette.</span></li>
-        </ol>
-        <p class="layers-cap">Peaux&nbsp;: maquettes Ysaure, Ondée, Gazouille et CRAN/, des projets conceptuels aux marques inventées.</p>
-      </div>
-      <div class="layers-stage" aria-hidden="true">
-        <div class="stack" data-stack>
-          <div class="plane plane-0" data-plane><picture><source type="image/avif" srcset="assets/portfolio/ysaure-planche-800.avif 800w, assets/portfolio/ysaure-planche-1600.avif 1600w" sizes="(min-width:900px) 34vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ysaure-planche-800.webp 800w, assets/portfolio/ysaure-planche-1600.webp 1600w" sizes="(min-width:900px) 34vw, 80vw"><img src="assets/portfolio/ysaure-planche-1600.webp" srcset="assets/portfolio/ysaure-planche-800.webp 800w, assets/portfolio/ysaure-planche-1600.webp 1600w" sizes="(min-width:900px) 34vw, 80vw" width="1600" height="1105" alt="" loading="lazy" decoding="async"></picture><span class="plane-tag"><i>01</i>Design</span></div>
-          <div class="plane plane-1" data-plane><picture><source type="image/avif" srcset="assets/portfolio/ondee-produit-desktop-720.avif 720w, assets/portfolio/ondee-produit-desktop-1440.avif 1440w" sizes="(min-width:900px) 34vw, 80vw"><source type="image/webp" srcset="assets/portfolio/ondee-produit-desktop-720.webp 720w, assets/portfolio/ondee-produit-desktop-1440.webp 1440w" sizes="(min-width:900px) 34vw, 80vw"><img src="assets/portfolio/ondee-produit-desktop-1440.webp" srcset="assets/portfolio/ondee-produit-desktop-720.webp 720w, assets/portfolio/ondee-produit-desktop-1440.webp 1440w" sizes="(min-width:900px) 34vw, 80vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></picture><span class="plane-tag"><i>02</i>Produit</span></div>
-          <div class="plane plane-2" data-plane><picture><source type="image/avif" srcset="assets/portfolio/gazouille-accueil-desktop-720.avif 720w, assets/portfolio/gazouille-accueil-desktop-1440.avif 1440w" sizes="(min-width:900px) 34vw, 80vw"><source type="image/webp" srcset="assets/portfolio/gazouille-accueil-desktop-720.webp 720w, assets/portfolio/gazouille-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 34vw, 80vw"><img src="assets/portfolio/gazouille-accueil-desktop-1440.webp" srcset="assets/portfolio/gazouille-accueil-desktop-720.webp 720w, assets/portfolio/gazouille-accueil-desktop-1440.webp 1440w" sizes="(min-width:900px) 34vw, 80vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></picture><span class="plane-tag"><i>03</i>Campagne</span></div>
-          <div class="plane plane-3" data-plane><picture><source type="image/avif" srcset="assets/portfolio/cran-produit-desktop-720.avif 720w, assets/portfolio/cran-produit-desktop-1440.avif 1440w" sizes="(min-width:900px) 34vw, 80vw"><source type="image/webp" srcset="assets/portfolio/cran-produit-desktop-720.webp 720w, assets/portfolio/cran-produit-desktop-1440.webp 1440w" sizes="(min-width:900px) 34vw, 80vw"><img src="assets/portfolio/cran-produit-desktop-1440.webp" srcset="assets/portfolio/cran-produit-desktop-720.webp 720w, assets/portfolio/cran-produit-desktop-1440.webp 1440w" sizes="(min-width:900px) 34vw, 80vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></picture><span class="plane-tag"><i>04</i>Conversion</span></div>
-        </div>
-        <div class="stack-floor"></div>
-      </div>
+  <div class="wrap layers-grid">
+    <div class="layers-copy">
+      <p class="kicker"><span class="kn">03</span>Vue éclatée</p>
+      <h2 class="h2" id="layers-title" data-split>Quatre couches. <em>Une seule personne</em> les tient toutes.</h2>
+      <p class="layers-intro">Pour chaque couche, ce que je fais et ce que vous faites. Pas d'équipe, pas d'intermédiaire&nbsp;: vous parlez à la personne qui fait.</p>
+      <p class="layers-cap">Peaux&nbsp;: maquettes Ysaure, Ondée, Gazouille et CRAN/, des projets conceptuels aux marques inventées.</p>
+    </div>
+    <div class="layers-body">
+      <span class="ly-rail" aria-hidden="true"><i data-layer-rail></i></span>
+      <ol class="layers-list" data-layer-list>
+        <li class="ly-row" data-layer="0">
+          <div class="ly-head">
+            <h3 class="ly-t"><i>01</i>Design</h3>
+            <p class="ly-p">Typographie, couleurs, mise en page. Je dessine l'accueil et une fiche produit avant d'écrire une ligne de code.</p>
+          </div>
+          <div class="ly-who">
+            <dl class="who me"><dt>Moi</dt><dd>Je propose une direction et je dessine les maquettes. Rien n'est codé avant votre accord.</dd></dl>
+            <dl class="who you"><dt>Vous</dt><dd>Vous regardez les maquettes, vous demandez les changements, puis vous validez par e-mail.</dd></dl>
+          </div>
+          <figure class="ly-thumb" aria-hidden="true"><picture><source type="image/avif" srcset="assets/portfolio/ysaure-planche-800.avif 800w" sizes="(min-width:900px) 200px, 112px"><source type="image/webp" srcset="assets/portfolio/ysaure-planche-800.webp 800w" sizes="(min-width:900px) 200px, 112px"><img src="assets/portfolio/ysaure-planche-800.webp" width="800" height="553" alt="" loading="lazy" decoding="async"></picture></figure>
+        </li>
+        <li class="ly-row" data-layer="1">
+          <div class="ly-head">
+            <h3 class="ly-t"><i>02</i>Produit</h3>
+            <p class="ly-p">Des fiches qui répondent avant qu'on pose la question&nbsp;: photos, variantes, prix, livraison.</p>
+          </div>
+          <div class="ly-who">
+            <dl class="who me"><dt>Moi</dt><dd>Je construis le gabarit de fiche produit et j'organise les variantes pour qu'elles se lisent d'un coup d'œil.</dd></dl>
+            <dl class="who you"><dt>Vous</dt><dd>Vous m'envoyez photos et textes, et vous me dites ce que vos clients demandent le plus souvent.</dd></dl>
+          </div>
+          <figure class="ly-thumb" aria-hidden="true"><picture><source type="image/avif" srcset="assets/portfolio/ondee-produit-desktop-720.avif 720w" sizes="(min-width:900px) 200px, 112px"><source type="image/webp" srcset="assets/portfolio/ondee-produit-desktop-720.webp 720w" sizes="(min-width:900px) 200px, 112px"><img src="assets/portfolio/ondee-produit-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></picture></figure>
+        </li>
+        <li class="ly-row" data-layer="2">
+          <div class="ly-head">
+            <h3 class="ly-t"><i>03</i>Campagne</h3>
+            <p class="ly-p">Des sections pour un lancement ou une collection, que vous réorganisez ensuite dans l'éditeur de thème Shopify.</p>
+          </div>
+          <div class="ly-who">
+            <dl class="who me"><dt>Moi</dt><dd>Je code des sections réutilisables&nbsp;; le guide de prise en main écrit vous montre comment les déplacer.</dd></dl>
+            <dl class="who you"><dt>Vous</dt><dd>Vous composez vos pages de lancement vous-même, au rythme de vos collections.</dd></dl>
+          </div>
+          <figure class="ly-thumb" aria-hidden="true"><picture><source type="image/avif" srcset="assets/portfolio/gazouille-accueil-desktop-720.avif 720w" sizes="(min-width:900px) 200px, 112px"><source type="image/webp" srcset="assets/portfolio/gazouille-accueil-desktop-720.webp 720w" sizes="(min-width:900px) 200px, 112px"><img src="assets/portfolio/gazouille-accueil-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></picture></figure>
+        </li>
+        <li class="ly-row" data-layer="3">
+          <div class="ly-head">
+            <h3 class="ly-t"><i>04</i>Conversion</h3>
+            <p class="ly-p">Le chemin jusqu'au paiement&nbsp;: panier, boutons, réassurance. On le teste ensemble pendant la recette.</p>
+          </div>
+          <div class="ly-who">
+            <dl class="who me"><dt>Moi</dt><dd>Je prépare la recette, je note chaque correction et je la fais.</dd></dl>
+            <dl class="who you"><dt>Vous</dt><dd>Vous testez le parcours d'achat avec moi, sur ordinateur et sur téléphone, et vous dites ce qui vous gêne.</dd></dl>
+          </div>
+          <figure class="ly-thumb" aria-hidden="true"><picture><source type="image/avif" srcset="assets/portfolio/cran-produit-desktop-720.avif 720w" sizes="(min-width:900px) 200px, 112px"><source type="image/webp" srcset="assets/portfolio/cran-produit-desktop-720.webp 720w" sizes="(min-width:900px) 200px, 112px"><img src="assets/portfolio/cran-produit-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></picture></figure>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
 
-<div class="scene-cta"><div class="wrap scene-cta-in"><p><b>Quatre couches, une seule personne.</b> Parlons de la vôtre.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
+<div class="scene-cta scene-cta-me"><div class="wrap scene-cta-in"><p><span class="cta-mt" aria-hidden="true">MT</span><b>Quatre couches, une seule personne.</b> Parlons de la vôtre.</p><a class="btn btn-ink" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a></div></div>
 
 <!-- ============ SCÈNE 3 : MÉTHODE ============ -->
 <section class="method" id="methode" aria-labelledby="method-title" data-method>
@@ -534,7 +571,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Offre</p>
-      <h2 class="h2" id="offer-title" data-split>Quatre offres, quatre prix. <em>Rien de caché.</em></h2>
+      <h2 class="h2" id="offer-title" data-split>Quatre offres, quatre prix. <em>Tout est écrit sur le devis avant de commencer.</em></h2>
       <p class="sec-lead" data-reveal>Prix en euros, sans TVA ajoutée (TVA non applicable, art.&nbsp;293&nbsp;B du CGI). Le prix fixe est annoncé au devis.</p>
     </div>
     <div class="offers">
@@ -588,6 +625,7 @@ html.lenis,html.lenis body{height:auto}
         <a class="btn btn-line" href="rendez-vous.html" data-magnetic><span class="btn-txt"><span>Réserver un appel</span></span></a>
       </article>
     </div>
+    <p class="offer-more"><a class="link-arrow" href="offre.html">Comparer les quatre offres en détail</a></p>
     <p class="fine" data-reveal>Paiement en deux fois, 50&nbsp;% à la commande, 50&nbsp;% à la livraison. Un support après mise en ligne est prévu&nbsp;; sa durée est indiquée sur le devis. Non inclus&nbsp;: abonnement Shopify, thème et applications payantes, photos et rédaction des fiches produits.</p>
   </div>
 </section>
@@ -679,7 +717,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="proof-grid">
       <figure class="quote">
         <p class="quote-meta"><span class="malt-stars" aria-hidden="true">★★★★★</span> <b>5/5</b> sur 1&nbsp;avis · Malt</p>
-        <blockquote><p data-words>«&nbsp;Un travail professionnel exceptionnellement soigneux visuels super sympa, MAXENCE a su dépassé mes attentes. MERCI&nbsp;»</p></blockquote>
+        <blockquote><p data-words>«&nbsp;Un travail professionnel exceptionnellement soigneux visuels super sympa, MAXENCE su dépassé mes attentes. MERCI&nbsp;»</p></blockquote>
         <figcaption>Doriane, 22&nbsp;juillet&nbsp;2026, bijoux fantaisie</figcaption>
         <a class="link-arrow" href="https://www.malt.fr/profile/maxencetetu" target="_blank" rel="noopener noreferrer">Lire l'avis sur Malt<span class="sr-only"> (nouvel onglet)</span></a>
       </figure>
@@ -742,7 +780,7 @@ html.lenis,html.lenis body{height:auto}
     </div>
     <div class="final-side">
       <ul class="final-info" aria-label="Le rendez-vous en bref">
-        <li><span>Quand</span>Lundi–vendredi, 9&nbsp;h–12&nbsp;h&nbsp;30</li>
+        <li><span>Quand</span>Du lundi au samedi&nbsp;: 9&nbsp;h&nbsp;–&nbsp;13&nbsp;h en semaine, 10&nbsp;h&nbsp;–&nbsp;12&nbsp;h le samedi</li>
         <li><span>Durée</span>30&nbsp;minutes</li>
         <li><span>Prix</span>Gratuit, sans engagement</li>
         <li><span>Avec qui</span>Avec moi, pas avec un commercial</li>
@@ -758,18 +796,18 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap ft-grid">
     <div class="ft-id">
       <p class="ft-brand"><img src="assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt="" loading="lazy" decoding="async">Tetu Industries</p>
-      <p>Maxence Tetu, micro-entreprise.</p>
-      <p>E-mail&nbsp;: <a class="ft-mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a><br><a href="rendez-vous.html">Prendre rendez-vous</a></p>
+      <p class="ft-legal">TETU Industries · Maxence Tetu, entrepreneur individuel (EI), micro-entreprise.<br>SIRET 993&nbsp;357&nbsp;805&nbsp;00015<br>61 rue de Lyon, 75012 Paris</p>
+      <p class="ft-contact">E-mail&nbsp;: <a class="ft-mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a><br><a class="ft-rdv" href="rendez-vous.html">Prendre rendez-vous</a></p>
     </div>
-    <div>
+    <nav class="ft-col" aria-label="Le site, pied de page">
       <p class="ft-h">Le site</p>
-      <ul><li><a href="index.html#offre">Offre et prix</a></li><li><a href="accompagnement.html">Accompagnement</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="ma-boutique.html">Ma boutique</a></li><li><a href="rendez-vous.html">Réserver un appel</a></li></ul>
-    </div>
-    <div>
+      <ul><li><a href="index.html#offre">Offre et prix</a></li><li><a href="offre.html">Les offres en détail</a></li><li><a href="accompagnement.html">Accompagnement</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="ma-boutique.html">Ma boutique</a></li><li><a href="rendez-vous.html">Réserver un appel</a></li></ul>
+    </nav>
+    <nav class="ft-col" aria-label="Informations légales">
       <p class="ft-h">Informations légales</p>
       <ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">CGV prestations</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
       <p class="ft-small">TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
-    </div>
+    </nav>
   </div>
   <p class="ft-word" aria-hidden="true">Tetu Industries</p>
 </footer>

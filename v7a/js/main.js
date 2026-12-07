@@ -481,6 +481,29 @@
     return s;
   }
 
+  /* Compteurs (0712) : la valeur finale est écrite dans le HTML et n'est jamais remplacée par « 0 » d'avance.
+     - un compteur déjà visible (ou dépassé) quand les scènes démarrent n'est pas animé ;
+     - l'animation ne réécrit le texte qu'une fois déclenchée ;
+     - filet de sécurité : 3 s après le déclenchement, à l'impression (beforeprint) ou au démontage
+       de la scène, la valeur finale est écrite et l'animation arrêtée. */
+  var counters = [];
+  function finishCounter(c) {
+    if (c.done) return;
+    c.done = true;
+    if (c.timer) clearTimeout(c.timer);
+    if (c.tw) { try { c.tw.kill(); } catch (e) { /* noop */ } }
+    c.el.textContent = formatNum(c.to, c.fmt);
+  }
+  function finishAllCounters() { counters.forEach(finishCounter); }
+  TI.finishCounters = finishAllCounters;
+  w.addEventListener('beforeprint', finishAllCounters);
+  if (w.matchMedia) {
+    var mqPrint = w.matchMedia('print');
+    var onPrint = function (e) { if (e.matches) finishAllCounters(); };
+    if (mqPrint.addEventListener) mqPrint.addEventListener('change', onPrint);
+    else if (mqPrint.addListener) mqPrint.addListener(onPrint);
+  }
+
   /* LCP / premier écran (G1 03/12) : ce qui est déjà visible au chargement n'a pas d'entrée animée. */
   function inFirstScreen(el) {
     return el.getBoundingClientRect().top < (w.innerHeight || d.documentElement.clientHeight);
@@ -511,15 +534,20 @@
 
       d.querySelectorAll('[data-count]').forEach(function (el) {
         var to = parseFloat(el.getAttribute('data-count'));
+        if (!isFinite(to)) return;
+        // déjà à l'écran (ou au-dessus) : on garde la valeur finale du HTML, sans animation
+        if (inFirstScreen(el)) return;
         var fmt = el.getAttribute('data-format');
+        var c = { el: el, to: to, fmt: fmt, done: false, timer: 0, tw: null };
         var o = { v: 0 };
-        el.textContent = formatNum(0, fmt);
-        gsap.to(o, {
+        c.tw = gsap.to(o, {
           v: to, duration: to > 100 ? 1.8 : 1.1, ease: 'power3.out',
           scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-          onUpdate: function () { el.textContent = formatNum(o.v, fmt); },
-          onComplete: function () { el.textContent = formatNum(to, fmt); }
+          onStart: function () { c.timer = setTimeout(function () { finishCounter(c); }, 3000); },
+          onUpdate: function () { if (!c.done) el.textContent = formatNum(o.v, fmt); },
+          onComplete: function () { finishCounter(c); }
         });
+        counters.push(c);
       });
 
       d.querySelectorAll('[data-words]').forEach(function (el) {
@@ -533,6 +561,8 @@
 
       return function () {
         splits.forEach(function (s) { if (s && s.revert) s.revert(); });
+        finishAllCounters();
+        counters = [];
         d.querySelectorAll('[data-count]').forEach(function (el) {
           el.textContent = formatNum(parseFloat(el.getAttribute('data-count')), el.getAttribute('data-format'));
         });

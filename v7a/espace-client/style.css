@@ -173,3 +173,7 @@ main{padding-block:var(--sp-4) var(--sp-5)}
   .prepa{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 0712 : statuts expliqués */
+.statuts{display:grid;gap:var(--sp-2)}
+.statuts>div{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:var(--sp-2) var(--sp-3);align-items:baseline;padding-bottom:var(--sp-2);border-bottom:1px solid var(--line, rgba(27,20,16,.15))}
+@media (max-width:520px){.statuts>div{grid-template-columns:1fr}}

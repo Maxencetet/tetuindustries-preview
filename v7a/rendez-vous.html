@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réserver un appel de 30 minutes — Tetu Industries</title>
-<meta name="description" content="Réservez un appel de 30 minutes avec Maxence Tetu, du lundi au vendredi de 9 h à 12 h 30. Gratuit, sans engagement, avec la personne qui fera le travail.">
+<meta name="description" content="Réservez un appel de 30 minutes avec Maxence Tetu, du lundi au samedi : 9 h – 13 h en semaine, 10 h – 12 h le samedi. Gratuit, sans engagement, avec la personne qui fera le travail.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://maxencetet.github.io/tetuindustries-preview/v7a/rendez-vous.html">
 <meta name="theme-color" content="#F5EDDF">
@@ -104,6 +104,7 @@ html.lenis,html.lenis body{height:auto}
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/rdv-objet.js" defer></script>
 <script src="js/scroll.js" defer></script>
 </head>
 <body class="page-rdv">
@@ -145,19 +146,32 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap rdv-grid">
     <div class="rdv-card" data-hero-in>
       <h2 class="h2" id="rdv-book">Choisissez un créneau.</h2>
-      <p>Du lundi au vendredi, de 9&nbsp;h à 12&nbsp;h&nbsp;30. Gratuit et sans engagement.</p>
-      <a class="btn btn-ink btn-lg" href="https://calendly.com/max-site-ecommerce/30min" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Ouvrir"><span class="btn-txt"><span>Choisir un créneau sur Calendly</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+      <p>Du lundi au samedi&nbsp;: 9&nbsp;h&nbsp;–&nbsp;13&nbsp;h en semaine, 10&nbsp;h&nbsp;–&nbsp;12&nbsp;h le samedi. Gratuit et sans engagement.</p>
+      <fieldset class="rdv-objet">
+        <legend>Objet de l'appel</legend>
+        <div class="rdv-pills">
+          <label class="rdv-pill"><input type="radio" name="objet" value="Création de boutique">Création de boutique</label>
+          <label class="rdv-pill"><input type="radio" name="objet" value="Refonte ou migration">Refonte ou migration</label>
+          <label class="rdv-pill"><input type="radio" name="objet" value="Automatisation">Automatisation</label>
+          <label class="rdv-pill"><input type="radio" name="objet" value="Accompagnement / forfait">Accompagnement / forfait</label>
+          <label class="rdv-pill"><input type="radio" name="objet" value="Audit">Audit</label>
+          <label class="rdv-pill"><input type="radio" name="objet" value="Autre">Autre</label>
+        </div>
+      </fieldset>
+      <p class="rdv-help">Votre choix est repris dans la première question du formulaire Calendly. Vous pourrez le modifier là-bas.</p>
+      <p class="rdv-status" id="cal-status" aria-live="polite"></p>
+      <a class="btn btn-ink btn-lg" id="cal-link" data-cal="https://calendly.com/max-site-ecommerce/30min" href="https://calendly.com/max-site-ecommerce/30min" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor="Ouvrir"><span class="btn-txt"><span>Choisir un créneau sur Calendly</span></span><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
       <p class="rdv-note">Calendly est un service tiers&nbsp;: la réservation s'ouvre dans un nouvel onglet. Aucune donnée n'est envoyée depuis cette page.</p>
       <p>Vous préférez écrire&nbsp;? <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
-      <div class="week" data-week aria-label="Créneaux d'appel : du lundi au vendredi, de 9 h à 12 h 30" role="img">
-        <p class="week-h" aria-hidden="true"><span>Semaine type</span><span>9&nbsp;h → 12&nbsp;h&nbsp;30</span></p>
+      <div class="week" data-week aria-label="Créneaux d'appel : du lundi au samedi : 9 h – 13 h en semaine, 10 h – 12 h le samedi" role="img">
+        <p class="week-h" aria-hidden="true"><span>Semaine type</span><span>9&nbsp;h → 13&nbsp;h · sam. 10&nbsp;h → 12&nbsp;h</span></p>
         <div class="week-g" aria-hidden="true">
           <div class="week-d on">L<span></span></div>
           <div class="week-d on">M<span></span></div>
           <div class="week-d on">M<span></span></div>
           <div class="week-d on">J<span></span></div>
           <div class="week-d on">V<span></span></div>
-          <div class="week-d">S<span></span></div>
+          <div class="week-d on sat">S<span></span></div>
           <div class="week-d">D<span></span></div>
         </div>
         <p class="week-legend" aria-hidden="true"><i></i>Plage d'appel, le matin</p>
@@ -167,7 +181,7 @@ html.lenis,html.lenis body{height:auto}
       <h2 class="sr-only">Comment se passe l'appel</h2>
       <ul class="rdv-list" data-hero-in>
         <li class="rdv-item"><span class="ic" aria-hidden="true">30</span><div><h3>Trente minutes</h3><p>Le temps de comprendre votre projet et de vous dire comment je m'y prendrais.</p></div></li>
-        <li class="rdv-item"><span class="ic" aria-hidden="true">L–V</span><div><h3>Le matin, en semaine</h3><p>Du lundi au vendredi, entre 9&nbsp;h et 12&nbsp;h&nbsp;30.</p></div></li>
+        <li class="rdv-item"><span class="ic" aria-hidden="true">L–S</span><div><h3>Le matin, du lundi au samedi</h3><p>Du lundi au samedi&nbsp;: 9&nbsp;h&nbsp;–&nbsp;13&nbsp;h en semaine, 10&nbsp;h&nbsp;–&nbsp;12&nbsp;h le samedi.</p></div></li>
         <li class="rdv-item"><span class="ic" aria-hidden="true">1</span><div><h3>Avec moi</h3><p>Maxence. Celui qui dessine et code votre boutique. Pas d'intermédiaire.</p></div></li>
         <li class="rdv-item"><span class="ic" aria-hidden="true">€</span><div><h3>Ensuite, un devis</h3><p>Si cela vous convient, je vous envoie un devis à prix fixe. Il vient après l'appel, pas avant.</p></div></li>
       </ul>
@@ -195,18 +209,18 @@ html.lenis,html.lenis body{height:auto}
   <div class="wrap ft-grid">
     <div class="ft-id">
       <p class="ft-brand"><img src="assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt="" loading="lazy" decoding="async">Tetu Industries</p>
-      <p>Maxence Tetu, micro-entreprise.</p>
-      <p>E-mail&nbsp;: <a class="ft-mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a><br><a href="rendez-vous.html">Prendre rendez-vous</a></p>
+      <p class="ft-legal">TETU Industries · Maxence Tetu, entrepreneur individuel (EI), micro-entreprise.<br>SIRET 993&nbsp;357&nbsp;805&nbsp;00015<br>61 rue de Lyon, 75012 Paris</p>
+      <p class="ft-contact">E-mail&nbsp;: <a class="ft-mail" href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a><br><a class="ft-rdv" href="rendez-vous.html">Prendre rendez-vous</a></p>
     </div>
-    <div>
+    <nav class="ft-col" aria-label="Le site, pied de page">
       <p class="ft-h">Le site</p>
-      <ul><li><a href="index.html#offre">Offre et prix</a></li><li><a href="accompagnement.html">Accompagnement</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="ma-boutique.html">Ma boutique</a></li><li><a href="rendez-vous.html">Réserver un appel</a></li></ul>
-    </div>
-    <div>
+      <ul><li><a href="index.html#offre">Offre et prix</a></li><li><a href="offre.html">Les offres en détail</a></li><li><a href="accompagnement.html">Accompagnement</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="ma-boutique.html">Ma boutique</a></li><li><a href="rendez-vous.html" aria-current="page">Réserver un appel</a></li></ul>
+    </nav>
+    <nav class="ft-col" aria-label="Informations légales">
       <p class="ft-h">Informations légales</p>
       <ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">CGV prestations</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul>
       <p class="ft-small">TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
-    </div>
+    </nav>
   </div>
   <p class="ft-word" aria-hidden="true">Tetu Industries</p>
 </footer>
