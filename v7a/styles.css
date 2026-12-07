@@ -758,7 +758,7 @@ em{font-style:italic}
 .hero-marks .mire{position:absolute;right:28px;top:22px;opacity:.55}
 .hero-marks .rule-v{position:absolute;left:-14px;top:40px;bottom:40px;width:8px;background:repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 12px);opacity:.35}
 .hero-marks .reg{position:absolute;left:24px;bottom:-4px;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
-.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;position:relative;z-index:1}
+.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;position:relative;z-index:1}
 .hero-copy{min-width:0}
 .hero .h1{max-width:11.5em}
 .hero-visual{position:relative;perspective:1600px;min-width:0}

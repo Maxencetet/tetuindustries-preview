@@ -13,6 +13,7 @@
 <link rel="icon" href="assets/logos/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('js-anim');window.__tiFallback=setTimeout(function(){h.classList.remove('js-anim')},1400)}try{if(sessionStorage.getItem('ti-pt')){sessionStorage.removeItem('ti-pt');if(!r)h.classList.add('is-arriving')}}catch(e){}})(document);</script>
 <style id="critical-css">/* CSS critique de l'accueil (LCP 03/12) : premier écran 390 et 1440 px, copie exacte des valeurs finales de styles.css. Le reste arrive par js/css-defer.js. */
 @font-face{font-family:"Unbounded";src:url("assets/fonts/Unbounded-Variable-latin.woff2") format("woff2");font-weight:200 900;font-display:optional}
@@ -82,7 +83,7 @@ em{font-style:italic}
 .hero-marks .rule-v{position:absolute;left:-14px;top:40px;bottom:40px;width:8px;background:repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 12px);opacity:.35}
 .hero-marks .reg{position:absolute;left:24px;bottom:-4px;font-family:var(--f-mono);font-size:var(--fs-1);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 #hero-title em{display:block} /* 0712 : ligne déjà seule à toutes les largeurs, évite un recalage au chargement des polices */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;position:relative;z-index:1}
 .hero-copy{min-width:0}
 .hero-chip{margin-bottom:clamp(18px,3vh,30px)}
 .hero .h1{max-width:11.5em}
@@ -137,7 +138,7 @@ em{font-style:italic}
 @media (min-width:900px) and (max-width:1360px){.nav ul{gap:0}.nav a{padding:.45rem .5rem;font-size:var(--fs-1)}.hd-cta{padding-inline:.9rem}}
 @media (min-width:900px) and (max-width:1180px){.burger{display:block;z-index:3}.nav{position:fixed;inset:0;z-index:2;display:flex;align-items:center;padding:100px var(--gut) 40px;background:var(--verm);visibility:hidden;clip-path:circle(0% at calc(100% - 44px) 34px)}.nav.is-open{visibility:visible;clip-path:circle(150% at calc(100% - 44px) 34px)}.nav ul{flex-direction:column;gap:.2rem;width:100%}.nav a{font-family:var(--f-display);font-weight:600;font-size:var(--fs-5);letter-spacing:-.03em;padding:.3rem 0;border-radius:0}.hd-cta{margin-left:auto;margin-right:12px}}
 @media (max-width:1180px){.nav{overflow-y:auto;align-items:flex-start}.nav ul{margin-block:auto}.nav a{line-height:1.25}}
-@media (min-width:900px){.hero-visual{margin-right:12px}}
+@media (min-width:900px){.hero-visual{margin-right:12px} /* 0712 CLS : le visuel ne descend plus si le titre reflowe au chargement des polices */}
 @media (prefers-reduced-motion:reduce){.hero-browser{transform:none}}
 .js .build .lyr-h,.js .build .lyr-c,.js .build .bc-thumb{background-image:none}
 .js .build.is-near .lyr-h{background-image:url("assets/perche/accueil-desktop.webp")}
