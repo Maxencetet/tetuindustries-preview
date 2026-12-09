@@ -1,5 +1,5 @@
 /* =====================================================================
-   sections-0912 · _commun/matiere.css — base de MATIÈRE commune (09/12/2026)
+   sections-0912 · commun/matiere.css — base de MATIÈRE commune (09/12/2026)
    Remplace la reco « hero A papier mat uni » du 08/12 (retour Max : « pas assez de fond et de texture »).
    Charte : papier crème, encre, UNE couleur forte (--verm). Aucun dégradé, aucun flou, aucun halo, aucun verre.
    - Grain : grain.svg (feTurbulence, 0,6 Ko) en tuile 240 px ; vergé : verge.svg (grain + lignes vergées de 1 px tous les 6 px, 2,4 Ko ; fibres et lignes de chaînette retirées le 09/12 au rendu : traînées floues et effet quadrillage au rendu).

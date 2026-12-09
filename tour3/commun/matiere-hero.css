@@ -2,7 +2,7 @@
    sections-0912 · 00-matiere/matiere-hero.css — base de matière appliquée au HERO + fond de page
    Remplace la reco 08/12 « papier mat uni » (sections-0812/08-hero-fond/piste-a.css).
    Principe : une planche imprimée posée sur un plan de travail.
-     1. fond de page = papier (grain ou vergé, calque unique body::after de _commun/matiere.css) ;
+     1. fond de page = papier (grain ou vergé, calque unique body::after de commun/matiere.css) ;
      2. cadre de filets (encre en tête, --line sur les côtés) qui tient la composition, coins de repérage conservés ;
      3. un APLAT --paper-2 (subtile) / --paper-3 (affirmée) à droite, à fond perdu : le « plan » sur lequel
         le visuel est posé ;
@@ -108,7 +108,7 @@ html.matiere-affirmee section.hero .hero-marks .reg{background:var(--paper)}
 
 /* retouche Eiffel 09/12 (contraste mesuré au rendu sur le grain) : sur l'aplat --paper-3 de l'intensité affirmée,
    --ink-3 tombait à 4,2:1 et --verm-ink à 3,7:1 (pixels sombres du grain : 3,5 et 3,1). Les petits textes posés
-   sur l'aplat passent en --ink-2 ; opacité du vergé ramenée de .38 à .32 dans _commun/matiere.css. */
+   sur l'aplat passent en --ink-2 ; opacité du vergé ramenée de .38 à .32 dans commun/matiere.css. */
 html.matiere-affirmee section.hero .hb-cap,
 html.matiere-affirmee section.hero .hero-marks .reg,
 html.matiere-affirmee section.hero .hero-visual .hb-cote{color:var(--ink-2)}
