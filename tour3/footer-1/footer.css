@@ -1,0 +1,19 @@
+/* tour 3 · footer 1 « Avant + encre de A, signature entière sous le contenu » (09/12, Eiffel)
+   - Structure, bloc carte (.ft-id) et colonnes : ceux de l'AVANT (v7a), HTML inchangé (diff texte 0).
+   - Ambiance encre de A : aplat encre plein, tranche vermillon pleine en tête (remplace la règle en
+     repeating-linear-gradient), mentions légales en Plex Mono, ombre de carte sèche.
+   - « Tetu Industries » ENTIER : on réutilise le .ft-word aria-hidden déjà présent dans v7a. Taille calculée
+     sur la largeur de la grille (unités de conteneur) : largeur mesurée du mot = 8,78 em (Unbounded 800,
+     interlettrage -0,06 em) ; on divise par 9,2 pour garder 4 à 5 % de marge, police de secours comprise.
+     Aucune coupure à aucune largeur. Ton sur ton, pointer-events:none, aucune animation. */
+footer.ft{container-type:inline-size;--ft-w:min(100cqi - 2 * var(--gut),var(--maxw));padding-top:calc(var(--sp-5) + 6px)}
+footer.ft::after{background:var(--verm);height:6px;border:0}                 /* tranche pleine, plus de dégradé */
+footer.ft .ft-id{box-shadow:5px 5px 0 var(--verm);border-color:#4A3A31}        /* carte de l'avant, ombre sèche décalée */
+footer.ft .ft-legal{font-family:var(--f-mono);font-size:var(--fs-1);line-height:1.75;color:#D9CBB3}
+footer.ft .ft-rdv{background:var(--verm-light);border-color:var(--verm-light)} /* texte encre sur #FF6B3E : 6,4:1 (était 3,4:1) */
+footer.ft .ft-word{
+  display:block;width:var(--ft-w);margin:clamp(36px,6vw,72px) auto 0;
+  font-size:calc(var(--ft-w) / 9.2);line-height:.78;letter-spacing:-.06em;font-weight:800;
+  color:#31261F;-webkit-text-stroke:0;text-align:left;overflow:visible;pointer-events:none;user-select:none
+}
+footer.ft .ft-end{width:var(--ft-w);margin-left:auto;margin-right:auto}

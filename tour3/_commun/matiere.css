@@ -1,0 +1,45 @@
+/* =====================================================================
+   sections-0912 · _commun/matiere.css — base de MATIÈRE commune (09/12/2026)
+   Remplace la reco « hero A papier mat uni » du 08/12 (retour Max : « pas assez de fond et de texture »).
+   Charte : papier crème, encre, UNE couleur forte (--verm). Aucun dégradé, aucun flou, aucun halo, aucun verre.
+   - Grain : grain.svg (feTurbulence, 0,6 Ko) en tuile 240 px ; vergé : verge.svg (grain + lignes vergées de 1 px tous les 6 px, 2,4 Ko ; fibres et lignes de chaînette retirées le 09/12 au rendu : traînées floues et effet quadrillage au rendu).
+   - UN SEUL calque : body::after, position ABSOLUE (pas fixed), pointer-events:none, au-dessus du contenu
+     en mix-blend-mode:multiply à faible opacité (assombrit à peine l'encre, ne change pas la teinte).
+     body::before (fibres v7a) est coupé.
+   - Profondeur : filets, ombres portées sèches et courtes (aucun flou), aplats encre / crème superposés, marges de page.
+   - Intensité : html.matiere-subtile (défaut) ou html.matiere-affirmee. Aucun mouvement (reduced-motion sans objet).
+   - LCP : rien n'est en fondu, aucune image chargée en premier écran (les SVG sont des fonds décoratifs de 0,6 à 2,8 Ko).
+   ===================================================================== */
+:root{
+  --mat-op:.22;                 /* subtile : on la sent (grain fin seul) */
+  --mat-tuile:url("grain.svg");
+  --filet:1px solid var(--ink);
+  --filet-l:1px solid var(--line);
+  --ombre-papier:3px 3px 0 rgba(27,20,16,.16);   /* feuille posée sur feuille */
+  --ombre-carton:5px 5px 0 var(--ink);           /* aplat encre décalé, sec */
+  --marge-page:clamp(10px,1.4vw,18px);
+}
+/* tour 3 (09/12) : l'affirmée devient franchement visible : vergé serré (1 px / 5 px), chaînettes tous les 160 px, fibres courtes. */
+html.matiere-affirmee{--mat-op:.62;--mat-tuile:url("verge-fort.svg")}
+html.matiere-affirmee body::after{background-size:320px 320px}
+html.matiere-affirmee body{background:var(--paper-2)}
+html body{position:relative;background:var(--paper)}
+html body::before{content:none;display:none;background:none}
+html body::after{
+  content:"";position:absolute;inset:0;z-index:95;pointer-events:none;
+  background:var(--mat-tuile) repeat 0 0 / 240px 240px;
+  opacity:var(--mat-op);mix-blend-mode:multiply;
+  animation:none;transform:none
+}
+/* ---- outils de profondeur (sans dégradé ni flou) ---- */
+.mat-feuille{background:var(--paper);border:var(--filet-l);box-shadow:var(--ombre-papier)}
+.mat-feuille-2{background:var(--paper-2);border:var(--filet-l);box-shadow:var(--ombre-papier)}
+.mat-aplat-encre{background:var(--ink);color:var(--paper)}
+.mat-carton{border:var(--filet);box-shadow:var(--ombre-carton)}
+.mat-filet-haut{border-top:var(--filet)}
+.mat-filet-bas{border-bottom:var(--filet)}
+.mat-marge{outline:1px solid var(--line);outline-offset:calc(-1 * var(--marge-page))}
+@media (prefers-reduced-motion:reduce){html body::after{animation:none;transition:none}}
+@media print{html body::after{display:none}}
+/* tour 3 · contraste AA sur le vergé affirmé (mesuré sur les pixels sombres du grain) : petits textes gris et vermillon foncés d'un cran. */
+html.matiere-affirmee{--ink-3:#4B3B30;--verm-ink:#9A260A}

@@ -1,0 +1,8 @@
+/* tour 3 · footer 2 « Avant + encre de A, signature entière EN FOND » (09/12, Eiffel)
+   Même base que footer 1, mais le mot entier passe derrière la grille, calé en bas : un vrai filigrane.
+   La carte garde son fond encre plein pour que la mention légale reste lisible par-dessus. */
+@import url("../footer-1/footer.css");
+footer.ft{position:relative;padding-bottom:calc(var(--ft-w) / 9.2 * .35 + var(--sp-3))}
+footer.ft .ft-grid{position:relative;z-index:1}
+footer.ft .ft-id{background:var(--ink)}
+footer.ft .ft-word{position:absolute;z-index:0;left:0;right:0;bottom:clamp(10px,2vw,28px);margin:0 auto;color:#35291F}

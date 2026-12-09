@@ -1,0 +1,10 @@
+/* tour 3 · palette 3 « Kiosque » — source : https://monocle.com (couleurs relevées dans le code de la page d'accueil le 09/12/2026 à 19h24 : #FDFCF3, #FDFBE4, #231F20, #019949, #E7E7E7, #5E5E5E).
+   Papier journal clair et encre presque noire ; une seule couleur forte : le vert #019949 (aplats, boutons) ; #00753A en est la version texte (dérivée, pour l'AA). */
+:root{--paper:#FDFCF3;--paper-2:#FDFBE4;--paper-3:#E7E7E7;--ink:#231F20;--ink-2:#3A3536;--ink-3:#5E5E5E;
+  --verm-light:#019949;--verm:#019949;--verm-ink:#00753A;--line:rgba(35,31,32,.18)}
+footer.ft .ft-legal{color:#E2E0D8}
+footer.ft .ft-id{border-color:#4A4445}
+footer.ft .ft-word{color:#2F2A2B}
+footer.ft .ft-rdv{color:#FFFFFF}
+footer.ft .ft-h{color:#3CCB7F}
+footer.ft .ft-rdv,.btn-verm,.mbar a{background:#00753A;border-color:#00753A;color:#FFFFFF}  /* blanc sur #019949 : 3,71:1 (échec) → bouton en #00753A : 5,82:1 */

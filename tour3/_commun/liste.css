@@ -1,0 +1,13 @@
+body{margin:0;background:#F5EDDF;color:#1B1410;font:17px/1.55 "DM Sans",Arial,sans-serif}
+@font-face{font-family:"Unbounded";src:url("../../v7a/assets/fonts/Unbounded-Variable-latin.woff2") format("woff2");font-weight:200 900}
+@font-face{font-family:"DM Sans";src:url("../../v7a/assets/fonts/DMSans-Variable-latin.woff2") format("woff2");font-weight:100 1000}
+main{max-width:1100px;margin:0 auto;padding:48px 20px 80px}
+h1{font-family:Unbounded,Arial,sans-serif;font-size:clamp(28px,4vw,46px);line-height:1.05;margin:0 0 12px}
+h2{font-family:Unbounded,Arial,sans-serif;font-size:20px;margin:40px 0 8px;padding-top:14px;border-top:1.5px solid #1B1410}
+p,li{max-width:70ch}
+a{color:#B12E0D;text-underline-offset:.2em}
+.p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin:14px 0 26px;padding:16px;border:1px solid #1B1410;background:#FFFDF8;box-shadow:4px 4px 0 #1B1410}
+.p img{width:100%;height:auto;border:1px solid rgba(27,20,16,.2)}
+.p h3{margin:0 0 6px;font-size:18px}
+.mono{font-family:"Plex Mono",ui-monospace,monospace;font-size:14px}
+@media (max-width:760px){.p{grid-template-columns:1fr}}

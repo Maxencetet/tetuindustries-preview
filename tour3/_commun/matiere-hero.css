@@ -1,0 +1,114 @@
+/* =====================================================================
+   sections-0912 · 00-matiere/matiere-hero.css — base de matière appliquée au HERO + fond de page
+   Remplace la reco 08/12 « papier mat uni » (sections-0812/08-hero-fond/piste-a.css).
+   Principe : une planche imprimée posée sur un plan de travail.
+     1. fond de page = papier (grain ou vergé, calque unique body::after de _commun/matiere.css) ;
+     2. cadre de filets (encre en tête, --line sur les côtés) qui tient la composition, coins de repérage conservés ;
+     3. un APLAT --paper-2 (subtile) / --paper-3 (affirmée) à droite, à fond perdu : le « plan » sur lequel
+        le visuel est posé ;
+     4. le visuel = feuille posée sur feuille : une feuille de dessous décalée + une ombre sèche (aucun flou).
+   Aucun dégradé (la grille en linear-gradient et la règle en repeating-linear-gradient sont coupées),
+   aucun flou, aucun mouvement. L'image LCP n'est pas touchée (ni src, ni loading, ni fondu).
+   ===================================================================== */
+
+/* ---------- 1. fond de page ---------- */
+html body{background:var(--paper)}
+html.matiere-affirmee body{background:var(--paper)}
+
+/* ---------- 2. hero : on coupe le décor « gabarit » ---------- */
+section.hero{background:var(--paper);isolation:isolate}
+section.hero::before{                                   /* était : quadrillage linear-gradient + masque en dégradé */
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  background:none;mask-image:none;-webkit-mask-image:none;
+  /* devient : l'aplat (plan de travail) à droite, à fond perdu, sous un filet encre */
+  top:calc(var(--hd-h) + 8px);bottom:0;right:0;
+  left:calc(max(var(--gut),(100% - var(--maxw)) / 2) + min(100% - 2 * var(--gut),var(--maxw)) * .52);
+  background-color:var(--paper-2);
+  border-top:1px solid var(--ink);border-left:1px solid var(--ink)
+}
+section.hero .hero-marks .mire,
+section.hero .hero-marks .rule-v{display:none}
+
+/* cadre de filets sur la grille (le .hero-marks existant porte déjà l'emprise de .wrap) */
+section.hero .hero-marks{
+  border-top:1.5px solid var(--ink);
+  border-left:1px solid var(--line);border-right:1px solid var(--line)
+}
+section.hero .hero-marks .cm{width:14px;height:14px}
+section.hero .hero-marks .tl,section.hero .hero-marks .tr{top:-8px}
+section.hero .hero-marks .tl{left:-8px;border-width:0 1px 0 0}      /* croix de coupe : deux traits fins à l'extérieur */
+section.hero .hero-marks .tr{right:-8px;border-width:0 0 0 1px}
+section.hero .hero-marks .bl{left:-8px;bottom:-8px;border-width:0 1px 0 0}
+section.hero .hero-marks .br{right:-8px;bottom:-8px;border-width:0 0 0 1px}
+section.hero .hero-marks .reg{
+  left:0;bottom:0;padding:.35rem .6rem .35rem 0;background:var(--paper);
+  border-top:1px solid var(--ink);color:var(--ink-2);letter-spacing:.1em
+}
+
+/* ---------- 3. repères : étiquettes d'imprimé, angles droits ---------- */
+section.hero .hero-chip{border-radius:0;background:var(--paper);border:1px solid var(--ink);box-shadow:var(--ombre-papier)}
+section.hero .hero-facts{gap:0;margin-top:1.6rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+section.hero .hero-facts li{
+  border-radius:0;background:none;border:0;border-right:1px solid var(--line);
+  padding:.75rem 1.1rem .75rem 0;margin-right:1.1rem;color:var(--ink-2)
+}
+section.hero .hero-facts li:last-child{border-right:0;margin-right:0}
+section.hero .hero-facts li:first-child{background:none;color:var(--ink-2);border-color:var(--line)}
+section.hero .hero-facts li:first-child b{color:var(--verm-ink)}
+
+/* ---------- 4. le visuel : feuille posée sur feuille ---------- */
+section.hero .hero-visual{perspective:none;isolation:isolate}
+section.hero .hero-visual::before{                    /* feuille de dessous, décalée, bord net */
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  top:14px;left:14px;right:-14px;
+  aspect-ratio:1440/938;                               /* hauteur ≈ figure (chrome 38 px + image 1440/900) */
+  background:var(--paper);border:1px solid var(--ink)
+}
+section.hero .hero-browser,
+section.hero .hero-visual:hover .hero-browser{
+  transform:none!important;                            /* neutralise la rotation 3D (CSS critique + GSAP inline) */
+  transition:none;border:1px solid var(--ink);border-radius:2px;
+  box-shadow:var(--ombre-papier)
+}
+section.hero .hb-chrome{background:var(--paper);border-bottom:1px solid var(--ink)}
+section.hero .hb-url{border-radius:0;background:var(--paper-2)}
+section.hero .hb-cote i{background:none;height:5px;border-width:0 1px 1px}
+section.hero .hb-cap{bottom:-36px}
+section.hero .hero-visual .malt-mini{border-radius:0;box-shadow:var(--ombre-carton);transform:rotate(-1deg)}
+
+/* ---------- 5. intensité AFFIRMÉE : vergé (body::after), aplat --paper-3, ombres d'encre pleines ---------- */
+html.matiere-affirmee section.hero::before{background-color:var(--paper-3);border-top-width:1.5px}
+html.matiere-affirmee section.hero::after{             /* bande d'encre de 10 px en pied d'aplat : le « dos » du carnet */
+  content:"";position:absolute;z-index:-1;pointer-events:none;right:0;bottom:0;height:10px;
+  left:calc(max(var(--gut),(100% - var(--maxw)) / 2) + min(100% - 2 * var(--gut),var(--maxw)) * .52);
+  background:var(--ink)
+}
+html.matiere-affirmee section.hero .hero-visual::before{top:18px;left:18px;right:-18px;background:var(--paper-2)}
+html.matiere-affirmee section.hero .hero-browser{box-shadow:6px 6px 0 var(--ink)}
+html.matiere-affirmee section.hero .hero-chip{box-shadow:3px 3px 0 var(--ink)}
+html.matiere-affirmee section.hero .hero-facts{border-top-width:2px}
+html.matiere-affirmee section.hero .hero-marks .reg{background:var(--paper)}
+
+/* ---------- 6. tablette / mobile : l'aplat passe sous le visuel, pleine largeur ---------- */
+@media (max-width:899px){
+  section.hero::before,
+  html.matiere-affirmee section.hero::after{left:0}
+  section.hero::before{top:auto;height:clamp(300px,44%,560px);border-left:0}
+  section.hero .hero-marks{border-left:0;border-right:0}
+  section.hero .hero-visual::before{top:10px;left:10px;right:-10px}
+  html.matiere-affirmee section.hero .hero-visual::before{top:12px;left:12px;right:-12px}
+  html.matiere-affirmee section.hero .hero-browser{box-shadow:5px 5px 0 var(--ink)}
+}
+@media (max-width:520px){
+  section.hero .hero-facts li{flex:1 1 100%;border-right:0;margin-right:0;border-bottom:1px solid var(--line)}
+  section.hero .hero-facts li:last-child{border-bottom:0}
+  section.hero .hero-visual .malt-mini{transform:none}
+}
+@media (prefers-reduced-motion:reduce){section.hero .hero-browser{transition:none}}
+
+/* retouche Eiffel 09/12 (contraste mesuré au rendu sur le grain) : sur l'aplat --paper-3 de l'intensité affirmée,
+   --ink-3 tombait à 4,2:1 et --verm-ink à 3,7:1 (pixels sombres du grain : 3,5 et 3,1). Les petits textes posés
+   sur l'aplat passent en --ink-2 ; opacité du vergé ramenée de .38 à .32 dans _commun/matiere.css. */
+html.matiere-affirmee section.hero .hb-cap,
+html.matiere-affirmee section.hero .hero-marks .reg,
+html.matiere-affirmee section.hero .hero-visual .hb-cote{color:var(--ink-2)}

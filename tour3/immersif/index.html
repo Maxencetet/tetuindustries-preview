@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; object-src 'none'">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototype · La boutique qui se construit · Tetu Industries</title>
+<meta name="description" content="Prototype interne : la boutique Perché se monte pièce par pièce au défilement.">
+<link rel="preload" href="../../v7a/assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../v7a/assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+
+<a class="skip" href="#fin">Aller à la prise de rendez-vous</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../v7a/index.html"><img src="../../v7a/assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><span>Tetu Industries</span></a>
+    <a class="btn btn-ink" href="../../v7a/rendez-vous.html">Réserver un appel</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO : image LCP visible immédiatement, aucune animation ============ -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="kn">01</span>Construction</p>
+      <h1 id="h1">Une boutique se monte <em>pièce par pièce.</em></h1>
+      <p class="lede">Je conçois et je code seul des boutiques Shopify sur mesure. Voici Perché, une vraie boutique en ligne que je gère avec un associé. Faites défiler&nbsp;: je la remonte dans l'ordre où je la construis.</p>
+      <p class="hint" aria-hidden="true">Défilez <span class="arr">↓</span></p>
+    </div>
+    <figure class="hero-shot">
+      <div class="shot-frame">
+        <img src="../../v7a/assets/perche/accueil-desktop-800.webp"
+             srcset="../../v7a/assets/perche/accueil-desktop-800.webp 800w, ../../v7a/assets/perche/accueil-desktop.webp 1440w"
+             sizes="(min-width: 900px) 46vw, 92vw"
+             width="800" height="500" fetchpriority="high" decoding="async"
+             alt="Accueil de perché.fr en ligne : deux entrées, Côté chat et Côté chien.">
+      </div>
+      <figcaption>perché.fr, la version en ligne.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ SCÈNE : navigateur collé (sticky), pièces pilotées par view-timeline ============ -->
+<section class="scene" aria-labelledby="scene-title">
+  <div class="stage">
+    <div class="wrap stage-grid">
+
+      <div class="stage-copy">
+        <h2 class="h2" id="scene-title">Dans l'ordre où je la construis.</h2>
+        <ol class="steps">
+          <li class="st st1"><span class="ck" aria-hidden="true"></span><span class="n">01</span>Barre d'adresse</li>
+          <li class="st st2"><span class="ck" aria-hidden="true"></span><span class="n">02</span>En-tête</li>
+          <li class="st st3"><span class="ck" aria-hidden="true"></span><span class="n">03</span>Titres</li>
+          <li class="st st4"><span class="ck" aria-hidden="true"></span><span class="n">04</span>Photos</li>
+          <li class="st st5"><span class="ck" aria-hidden="true"></span><span class="n">05</span>Fiche produit</li>
+          <li class="st st6"><span class="ck" aria-hidden="true"></span><span class="n">06</span>Panier</li>
+        </ol>
+        <div class="bar" aria-hidden="true"><i></i></div>
+      </div>
+
+      <figure class="browser">
+        <div class="frame">
+          <div class="chrome" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="pc pc-url"><span class="lock"></span>perché.fr</span>
+          </div>
+
+          <div class="view" role="img" aria-label="Accueil de perché.fr reconstitué pièce par pièce : barre d'adresse, en-tête, titres, photos, fiche produit, puis panier.">
+            <div class="plan" aria-hidden="true">
+              <span class="wf wf-head"></span>
+              <span class="wf wf-tag"></span>
+              <span class="wf wf-p1"></span>
+              <span class="wf wf-p2"></span>
+            </div>
+
+            <div class="pc pc-head" aria-hidden="true">
+              <img src="../../v7a/assets/perche/accueil-desktop.webp" srcset="../../v7a/assets/perche/accueil-desktop-800.webp 800w, ../../v7a/assets/perche/accueil-desktop.webp 1440w" sizes="(min-width: 900px) 60vw, 92vw" width="1440" height="900" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="pc pc-tag" aria-hidden="true">
+              <img src="../../v7a/assets/perche/accueil-desktop.webp" srcset="../../v7a/assets/perche/accueil-desktop-800.webp 800w, ../../v7a/assets/perche/accueil-desktop.webp 1440w" sizes="(min-width: 900px) 60vw, 92vw" width="1440" height="900" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="pc pc-photos" aria-hidden="true">
+              <img src="../../v7a/assets/perche/accueil-desktop.webp" srcset="../../v7a/assets/perche/accueil-desktop-800.webp 800w, ../../v7a/assets/perche/accueil-desktop.webp 1440w" sizes="(min-width: 900px) 60vw, 92vw" width="1440" height="900" alt="" loading="lazy" decoding="async">
+            </div>
+
+            <div class="pc pc-fiche" aria-hidden="true">
+              <span class="fi-img"><img src="../../v7a/assets/perche/collection-desktop.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></span>
+              <span class="fi-name">Canopée</span>
+              <span class="fi-btn">Ajouter au panier</span>
+            </div>
+
+            <div class="pc pc-cart" aria-hidden="true">
+              <span class="ca-h">Panier <b>(1)</b></span>
+              <span class="ca-item"><span class="ca-thumb"><img src="../../v7a/assets/perche/collection-desktop.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="ca-name">Canopée</span></span>
+              <span class="ca-btn">Commander</span>
+            </div>
+          </div>
+
+          <div class="cta">
+            <div class="cta-in">
+              <p class="cta-q">Et la vôtre&nbsp;?</p>
+              <a class="btn btn-hot btn-lg" href="../../v7a/rendez-vous.html">Réserver un appel <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <figcaption class="cap">Reconstitution à partir des captures du site en ligne. Le panier est mis en scène pour la démonstration.</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIN ============ -->
+<section class="end" id="fin" aria-labelledby="end-title">
+  <div class="wrap end-in">
+    <p class="kicker"><span class="kn">→</span>La suite</p>
+    <h2 class="h2" id="end-title">Votre boutique, construite <em>par la même personne</em> du début à la fin.</h2>
+    <p class="end-txt">Je dessine, je code et je mets en ligne votre boutique Shopify sur mesure, en 3&nbsp;semaines. Dès <b>2&nbsp;900&nbsp;€&nbsp;HT</b>. On commence par un appel de 30&nbsp;minutes pour voir si votre projet me correspond.</p>
+    <a class="btn btn-ink btn-lg" href="../../v7a/rendez-vous.html">Réserver un appel <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Tetu Industries · Max Tetu, Paris</p>
+    <p class="mono">Prototype interne, non indexé.</p>
+  </div>
+</footer>
+
+</body>
+</html>

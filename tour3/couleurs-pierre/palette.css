@@ -1,0 +1,10 @@
+/* tour 3 · palette 1 « Pierre et rouge » — source : https://www.pentagram.com (couleurs relevées dans le code de la page d'accueil le 09/12/2026 à 19h24 : #1A1A1A ×100, #E3E4E5 ×54, #E61428 ×32, #F2F2F2, #4D4D4D, #767676).
+   Une seule couleur forte : le rouge #E61428 (aplats, boutons) ; #B30F1F en est la version texte (dérivée, pour l'AA). Fond gris pierre au lieu du crème. */
+:root{--paper:#E3E4E5;--paper-2:#F2F2F2;--paper-3:#D3D5D7;--ink:#1A1A1A;--ink-2:#262626;--ink-3:#4D4D4D;
+  --verm-light:#E61428;--verm:#E61428;--verm-ink:#B30F1F;--line:rgba(26,26,26,.18)}
+footer.ft .ft-legal{color:#D2D4D6}
+footer.ft .ft-id{border-color:#3A3A3A}
+footer.ft .ft-word{color:#262626}
+footer.ft .ft-rdv{color:#FFFFFF}
+footer.ft .ft-h{color:#FF5A66}
+.btn-verm,.mbar a{color:#FFFFFF}  /* texte blanc sur #E61428 : 4,67:1 (encre : 3,7:1) */

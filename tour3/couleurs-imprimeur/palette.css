@@ -1,0 +1,11 @@
+/* tour 3 · palette 2 « Vert d'imprimeur » — source : https://www.gfsmith.com (G.F Smith, papetier ; couleurs relevées dans le code de la page d'accueil et de ses CSS le 09/12/2026 à 19h24 : #193F1A ×17, #0050D5 ×18, #F9F8F6 ×16, #EBEBEB ×10, #5C5C5C ×10, #212121 ×15).
+   L'encre devient un vert sapin profond (#193F1A) ; une seule couleur forte : le bleu cobalt #0050D5. Fond blanc papier, pas crème. */
+:root{--paper:#F9F8F6;--paper-2:#EBEBEB;--paper-3:#E0DFDA;--ink:#193F1A;--ink-2:#212121;--ink-3:#5C5C5C;
+  --verm-light:#0050D5;--verm:#0050D5;--verm-ink:#0050D5;--line:rgba(25,63,26,.18)}
+footer.ft .ft-legal{color:#DCE3DA}
+footer.ft .ft-id{border-color:#3D5C3E}
+footer.ft .ft-word{color:#22492A}
+footer.ft .ft-rdv{color:#FFFFFF}
+footer.ft .ft-h{color:#B9CCFF}
+footer.ft ul a::after{color:#B9CCFF}
+.btn-verm,.mbar a{color:#FFFFFF}  /* blanc sur #0050D5 : 6,76:1 */
