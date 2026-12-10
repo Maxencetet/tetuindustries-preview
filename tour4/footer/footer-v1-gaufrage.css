@@ -1,0 +1,5 @@
+/* Variante 1 « Gaufrage » : le mot est imprimé à sec dans l'encre (ton sur ton + arête claire en haut à gauche,
+   ombre en bas à droite), comme un papier gaufré. Le fond encre porte un grain clair visible. */
+@import url("footer-base.css");
+footer.ft .ft-word{color:var(--ink);
+  text-shadow:-1px -1px 0 color-mix(in srgb,var(--paper) 22%,var(--ink)),1px 1px 0 rgba(0,0,0,.55),2px 3px 0 rgba(0,0,0,.25)}

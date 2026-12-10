@@ -1,0 +1,9 @@
+/* Variante 2 « Plaque » : le footer devient une plaque d'encre posée SUR le papier de la page, avec une marge,
+   des coins à 6 px et une ombre portée réelle sur le papier (profondeur). Le mot entier est en ton clair
+   sur la plaque, plus présent qu'en V1. */
+@import url("footer-base.css");
+footer.ft{margin:clamp(24px,4vw,48px) var(--gut) var(--gut);border-radius:6px;overflow:hidden;
+  --ft-w:min(100cqi - 2 * var(--gut),var(--maxw));
+  box-shadow:0 1px 0 var(--line),3px 4px 0 var(--shadow),10px 16px 18px -10px var(--shadow),18px 30px 30px -22px var(--shadow)}
+footer.ft::after{border-radius:6px 6px 0 0}
+footer.ft .ft-word{color:color-mix(in srgb,var(--paper) 14%,var(--ink))}

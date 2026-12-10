@@ -1,0 +1,20 @@
+/* tour 4 · base commune des deux variantes du footer 2 (10/12, Eiffel)
+   Repart du footer 2 du tour 3 retenu par Max : structure et carte de l'AVANT, encre de A,
+   « Tetu Industries » ENTIER en fond, calé sur la largeur de la grille (unités de conteneur, jamais coupé).
+   Couleurs : uniquement les variables de palette (A ou B). HTML de v7a inchangé (diff texte 0). */
+footer.ft{container-type:inline-size;--ft-w:min(100cqi - 2 * var(--gut),var(--maxw));position:relative;
+  background-color:var(--ink);background-image:url("textures/grain-clair.svg");background-size:280px 280px;
+  color:var(--paper);padding-top:calc(var(--sp-5) + 6px);padding-bottom:calc(var(--ft-w) / 9.2 * .78 + clamp(20px,3vw,40px) + var(--sp-4))}
+footer.ft::before{content:none}
+footer.ft::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--accent);border:0}
+footer.ft .ft-grid{position:relative;z-index:1}
+footer.ft .ft-id{background:var(--ink);border:1px solid color-mix(in srgb,var(--paper) 22%,var(--ink));
+  box-shadow:5px 5px 0 var(--accent),0 18px 30px -18px rgba(0,0,0,.6)}
+footer.ft .ft-legal{font-family:var(--f-mono);font-size:max(13px,var(--fs-1));line-height:1.75;color:color-mix(in srgb,var(--paper) 88%,var(--ink))}
+footer.ft .ft-h{color:var(--accent)}
+footer.ft .ft-small{font-size:max(13px,var(--fs-1));color:color-mix(in srgb,var(--paper) 85%,var(--ink))}
+footer.ft a{color:var(--paper)}
+footer.ft .ft-rdv{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+footer.ft .ft-word{position:absolute;z-index:0;left:0;right:0;bottom:clamp(10px,2vw,28px);display:block;width:var(--ft-w);margin:0 auto;
+  font-size:calc(var(--ft-w) / 9.2);line-height:.78;letter-spacing:-.06em;font-weight:800;text-align:left;white-space:nowrap;
+  overflow:visible;pointer-events:none;user-select:none;-webkit-text-stroke:0;color:color-mix(in srgb,var(--paper) 9%,var(--ink))}

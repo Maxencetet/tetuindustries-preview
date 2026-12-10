@@ -1,0 +1,16 @@
+/* Direction A « Torréfaction » — inspirée de Delta Cafés (deltacafes.com : brun torréfié #2B1B14/#35221A,
+   sable rosé #EDD1BD/#F2DECE, vert #296D10 relevé dans le CSS le 10/12/2026 18h55) et de Carter Ogunsola
+   (carterogunsola.com : grain de bruit sur tout le fond). Une seule couleur forte : le vert. */
+:root{
+  --paper:#F2DECE;      /* sable rosé (Delta) */
+  --paper-2:#EDD1BD;    /* sable plus dense (Delta) */
+  --paper-3:#E3C1AD;    /* kraft (Delta, texte clair) utilisé en couche */
+  --ink:#2B1B14;        /* brun torréfié (Delta) */
+  --ink-2:#35221A;
+  --ink-3:#5E4636;      /* 6,0:1 sur #EDD1BD */
+  --accent:#6FB04A;     /* vert clair, dérivé du vert Delta : fonds de boutons (texte brun 6,3:1) et texte sur brun (6,3:1) */
+  --accent-ink:#1F560B; /* vert Delta assombri pour le texte sur papier */
+  --on-accent:#2B1B14;
+  --line:rgba(43,27,20,.2);
+  --shadow:rgba(43,27,20,.34);
+}

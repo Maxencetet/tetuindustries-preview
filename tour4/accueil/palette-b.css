@@ -1,0 +1,16 @@
+/* Direction B « Atelier » — inspirée de Ffern (ffern.co : papiers #EFE7DA/#F5F2EC en couches, encre #11192B,
+   gris chauds #59524A/#382B1F), de Lemaire (lemaire.fr : grain fractalNoise à 12 % sur les grandes images)
+   et d'Oatly (oatly.com : étiquettes posées, ombres décalées nettes, bleu #98C5D3). Une seule couleur forte : le bleu. */
+:root{
+  --paper:#EFE7DA;      /* papier Ffern */
+  --paper-2:#F5F2EC;    /* papier clair Ffern, feuille posée */
+  --paper-3:#E2D8C8;
+  --ink:#11192B;        /* bleu nuit Ffern */
+  --ink-2:#382B1F;      /* brun Ffern */
+  --ink-3:#59524A;      /* 6,3:1 sur #EFE7DA */
+  --accent:#98C5D3;     /* bleu étiquette Oatly : fonds (texte bleu nuit 9,4:1) et texte sur bleu nuit (9,4:1) */
+  --accent-ink:#1F4E66; /* même bleu, foncé, pour le texte sur papier (7,3:1) */
+  --on-accent:#11192B;
+  --line:rgba(17,25,43,.18);
+  --shadow:rgba(17,25,43,.30);
+}
