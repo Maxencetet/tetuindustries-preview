@@ -264,3 +264,5 @@ button{font:inherit;color:inherit}
   .rv{opacity:1!important;transform:none!important}
 }
 .s-gris .mention,.s-gris .mention *{color:#52525B}
+/* réserve de hauteur du hero (évite tout décalage au chargement des polices) */
+@media (max-width:899px){.hero h1{min-height:calc(2 * 1.08em)}.hero-sous{min-height:calc(1.5em + 1px)}.prix{min-height:calc(2 * 1.45em)}}
