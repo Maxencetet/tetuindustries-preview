@@ -21,14 +21,17 @@
     });
   }
 
-  /* 2. Téléphone-démo : swipe natif (scroll-snap), numéros, légende */
-  var bloc = doc.querySelector('[data-demo]');
-  if (!bloc) return;
+  /* 2. Démos : swipe natif (scroll-snap), numéros, légende.
+     Deux blocs [data-demo] : téléphone (≥ 900 px) et cartes (< 900 px). */
+  Array.prototype.forEach.call(doc.querySelectorAll('[data-demo]'), initDemo);
+
+  function initDemo(bloc) {
   var piste = bloc.querySelector('[data-piste]');
-  var vues = Array.prototype.slice.call(piste.querySelectorAll('.vue'));
+  if (!piste) return;
+  var vues = Array.prototype.slice.call(piste.children);
   var nums = Array.prototype.slice.call(bloc.querySelectorAll('.nums button'));
-  var nom = bloc.querySelector('[data-nom]');
-  var meca = bloc.querySelector('[data-meca]');
+  var nom = bloc.querySelector('.legende [data-nom]');
+  var meca = bloc.querySelector('.legende [data-meca]');
   var ouvrir = bloc.querySelector('[data-ouvrir]');
   var web = bloc.querySelector('[data-web]');
   var actif = 0;
@@ -38,16 +41,17 @@
     actif = i;
     var v = vues[i];
     nums.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-    nom.textContent = v.getAttribute('data-nom');
-    meca.textContent = v.getAttribute('data-meca');
     var slug = v.getAttribute('data-slug');
-    ouvrir.href = './demos/' + slug + '/index.html';
+    if (!slug) return;
+    if (nom) nom.textContent = v.getAttribute('data-nom');
+    if (meca) meca.textContent = v.getAttribute('data-meca');
+    if (ouvrir) ouvrir.href = './demos/' + slug + '/index.html';
     if (web && web.offsetParent !== null) web.src = 'assets/demos/' + slug + '-desktop-720.webp';
   }
 
   function aller(i) {
     i = (i + vues.length) % vues.length;
-    piste.scrollTo({ left: i * piste.clientWidth, behavior: reduit ? 'auto' : 'smooth' });
+    piste.scrollTo({ left: vues[i].offsetLeft - vues[0].offsetLeft, behavior: reduit ? 'auto' : 'smooth' });
     activer(i);
   }
 
@@ -69,4 +73,5 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); aller(actif + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); aller(actif - 1); }
   });
+  }
 })();

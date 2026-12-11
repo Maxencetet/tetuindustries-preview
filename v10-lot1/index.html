@@ -32,15 +32,22 @@
 <section class="s-noir hero" id="haut" aria-labelledby="h1">
   <div class="wrap hero-grid">
     <div class="hero-txt">
-      <h1 id="h1">Des boutiques Shopify qui vendent sur mobile.</h1>
-      <p class="hero-sous">Studio à Paris. Feuilletez une démo du doigt.</p>
-      <p class="prix"><strong>Audit de boutique : 390&nbsp;€&nbsp;HT</strong>, déduit si refonte sous 30&nbsp;jours. <a class="lien" href="#contact">Commander un audit</a></p>
-      <div class="ctas">
+      <p class="hero-sur m-only">Studio Shopify · Paris</p>
+      <h1 id="h1"><span class="d-only">Des boutiques Shopify qui vendent sur mobile.</span><span class="m-only">Création et refonte de boutiques Shopify qui vendent.</span></h1>
+      <p class="hero-sous d-only">Studio à Paris. Feuilletez une démo du doigt.</p>
+      <p class="hero-sous-m m-only">Conçues d'abord pour le téléphone. Livrées en 3 à 4&nbsp;semaines.</p>
+      <p class="prix d-only"><strong>Audit de boutique : 390&nbsp;€&nbsp;HT</strong>, déduit si refonte sous 30&nbsp;jours. <a class="lien" href="#contact">Commander un audit</a></p>
+      <div class="ctas d-only">
         <a class="btn btn-plein" href="#contact">Réserver un appel</a>
+      </div>
+      <div class="ctas-m m-only">
+        <a class="btn btn-plein" href="#contact">Réserver un appel gratuit</a>
+        <a class="btn btn-contour" href="mailto:contact@tetuindustries.com?subject=Audit%20de%20boutique%20390%20%E2%82%AC%20HT">Commander un audit · 390&nbsp;€&nbsp;HT</a>
+        <p class="mention">Audit déduit si refonte signée sous 30&nbsp;jours.</p>
       </div>
     </div>
 
-    <div class="hero-demo" data-demo>
+    <div class="hero-demo d-only" data-demo>
       <div class="scene">
         <div class="nav-web" aria-hidden="true">
           <div class="nav-web-barre"><i></i><i></i><i></i></div>
@@ -75,6 +82,49 @@
         </div>
       </div>
     </div>
+
+    <div class="cartes m-only" data-demo>
+      <div class="piste-m" tabindex="0" role="region" aria-label="Démos de boutiques, faites défiler horizontalement" data-piste>
+        <article class="carte" id="carte-cran" aria-label="Démo 01, CRAN/">
+          <p class="carte-eti"><span>Démo 01</span> · CRAN/</p>
+          <div class="carte-img"><img src="assets/demos/cran-mobile.webp" width="390" height="844" alt="Démo CRAN/, accueil mobile : boutique streetwear en drops numérotés" fetchpriority="high" decoding="async"></div>
+          <p class="carte-txt">Streetwear en drops numérotés</p>
+          <a class="lien lien-fleche" href="./demos/cran/index.html">Ouvrir la démo ↗<span class="sr-only"> CRAN/</span></a>
+        </article>
+        <article class="carte" id="carte-gazouille" aria-label="Démo 02, Gazouille">
+          <p class="carte-eti"><span>Démo 02</span> · Gazouille</p>
+          <div class="carte-img"><img src="assets/demos/gazouille-mobile.webp" width="390" height="844" alt="Démo Gazouille, accueil mobile : boissons peu sucrées" loading="lazy" decoding="async"></div>
+          <p class="carte-txt">Boissons peu sucrées, box à composer et abonnement</p>
+          <a class="lien lien-fleche" href="./demos/gazouille/index.html">Ouvrir la démo ↗<span class="sr-only"> Gazouille</span></a>
+        </article>
+        <article class="carte" id="carte-ysaure" aria-label="Démo 03, Ysaure">
+          <p class="carte-eti"><span>Démo 03</span> · Ysaure</p>
+          <div class="carte-img"><img src="assets/demos/ysaure-mobile.webp" width="390" height="844" alt="Démo Ysaure, accueil mobile : joaillerie" loading="lazy" decoding="async"></div>
+          <p class="carte-txt">Joaillerie, gravure avec aperçu</p>
+          <a class="lien lien-fleche" href="./demos/ysaure/index.html">Ouvrir la démo ↗<span class="sr-only"> Ysaure</span></a>
+        </article>
+        <article class="carte" id="carte-ouvree" aria-label="Démo 04, Ouvrée">
+          <p class="carte-eti"><span>Démo 04</span> · Ouvrée</p>
+          <div class="carte-img"><img src="assets/demos/ouvree-mobile.webp" width="390" height="844" alt="Démo Ouvrée, accueil mobile : céramique et lin" loading="lazy" decoding="async"></div>
+          <p class="carte-txt">Céramique et lin, vraie page panier</p>
+          <a class="lien lien-fleche" href="./demos/ouvree/index.html">Ouvrir la démo ↗<span class="sr-only"> Ouvrée</span></a>
+        </article>
+        <article class="carte" id="carte-ondee" aria-label="Démo 05, Ondée">
+          <p class="carte-eti"><span>Démo 05</span> · Ondée</p>
+          <div class="carte-img"><img src="assets/demos/ondee-mobile.webp" width="390" height="844" alt="Démo Ondée, accueil mobile : soins" loading="lazy" decoding="async"></div>
+          <p class="carte-txt">Soins, quiz rituel et coffrets</p>
+          <a class="lien lien-fleche" href="./demos/ondee/index.html">Ouvrir la démo ↗<span class="sr-only"> Ondée</span></a>
+        </article>
+      </div>
+      <div class="nums nums-m" role="group" aria-label="Choisir une démo">
+        <button type="button" aria-pressed="true" aria-controls="carte-cran" aria-label="Démo 01, CRAN/">1</button>
+        <button type="button" aria-pressed="false" aria-controls="carte-gazouille" aria-label="Démo 02, Gazouille">2</button>
+        <button type="button" aria-pressed="false" aria-controls="carte-ysaure" aria-label="Démo 03, Ysaure">3</button>
+        <button type="button" aria-pressed="false" aria-controls="carte-ouvree" aria-label="Démo 04, Ouvrée">4</button>
+        <button type="button" aria-pressed="false" aria-controls="carte-ondee" aria-label="Démo 05, Ondée">5</button>
+      </div>
+      <p class="mention cartes-mention">Marques et produits inventés pour la démonstration.</p>
+    </div>
   </div>
 </section>
 
@@ -98,7 +148,7 @@
     </div>
     <div class="cell">
       <h3>Un seul interlocuteur</h3>
-      <p>Un seul interlocuteur, de la maquette à la mise en ligne.</p>
+      <p>De la maquette à la mise en ligne, la même personne conçoit, construit et vous forme.</p>
     </div>
   </div>
 </section>
@@ -114,19 +164,19 @@
     <div class="demos-cols">
       <a class="une" href="./demos/cran/index.html">
         <figure>
-          <img src="assets/demos/cran-desktop.webp" srcset="assets/demos/cran-desktop-720.webp 720w, assets/demos/cran-desktop.webp 1440w" sizes="(min-width:900px) 700px, 100vw" width="1440" height="900" alt="Démo CRAN/, page d'accueil sur ordinateur" loading="lazy" decoding="async">
+          <picture><source media="(max-width:899px)" srcset="assets/demos/cran-desktop-720.webp" width="720" height="450"><img src="assets/demos/cran-desktop.webp" srcset="assets/demos/cran-desktop-720.webp 720w, assets/demos/cran-desktop.webp 1440w" sizes="(min-width:900px) 700px, 100vw" width="1440" height="900" alt="Démo CRAN/, page d'accueil sur ordinateur" loading="lazy" decoding="async"></picture>
         </figure>
         <div class="une-txt">
           <span class="une-n" aria-hidden="true">01</span>
           <h3>CRAN/</h3>
-          <p>Streetwear en drops numérotés : compte à rebours, archive. <span class="fl">Ouvrir la démo</span></p>
+          <p>Streetwear en drops numérotés : compte à rebours, archive. <span class="fl">Ouvrir la démo<span class="m-only"> ↗</span></span></p>
         </div>
       </a>
       <ol class="liste">
-        <li><a href="./demos/gazouille/index.html"><span class="n">02</span><span><b>Gazouille</b><span class="m">Boissons peu sucrées : box à composer, abonnement.</span></span><img src="assets/demos/gazouille-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></a></li>
-        <li><a href="./demos/ysaure/index.html"><span class="n">03</span><span><b>Ysaure</b><span class="m">Joaillerie : métal et taille en boutons, gravure avec aperçu.</span></span><img src="assets/demos/ysaure-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></a></li>
-        <li><a href="./demos/ouvree/index.html"><span class="n">04</span><span><b>Ouvrée</b><span class="m">Céramique et lin : méga-menu, cotes sur la fiche, vraie page panier.</span></span><img src="assets/demos/ouvree-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></a></li>
-        <li><a href="./demos/ondee/index.html"><span class="n">05</span><span><b>Ondée</b><span class="m">Soins : quiz rituel, abonnement, coffrets.</span></span><img src="assets/demos/ondee-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"></a></li>
+        <li><a href="./demos/gazouille/index.html"><span class="n">02</span><span><b>Gazouille</b><span class="m">Boissons peu sucrées : box à composer, abonnement.</span></span><img src="assets/demos/gazouille-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"><span class="fl m-only">Ouvrir la démo ↗</span></a></li>
+        <li><a href="./demos/ysaure/index.html"><span class="n">03</span><span><b>Ysaure</b><span class="m">Joaillerie : métal et taille en boutons, gravure avec aperçu.</span></span><img src="assets/demos/ysaure-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"><span class="fl m-only">Ouvrir la démo ↗</span></a></li>
+        <li><a href="./demos/ouvree/index.html"><span class="n">04</span><span><b>Ouvrée</b><span class="m">Céramique et lin : méga-menu, cotes sur la fiche, vraie page panier.</span></span><img src="assets/demos/ouvree-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"><span class="fl m-only">Ouvrir la démo ↗</span></a></li>
+        <li><a href="./demos/ondee/index.html"><span class="n">05</span><span><b>Ondée</b><span class="m">Soins : quiz rituel, abonnement, coffrets.</span></span><img src="assets/demos/ondee-desktop-720.webp" width="720" height="450" alt="" loading="lazy" decoding="async"><span class="fl m-only">Ouvrir la démo ↗</span></a></li>
       </ol>
     </div>
     <div class="demos-pied">
@@ -222,7 +272,7 @@
       <span class="eti eti-sec">Tarif lancement</span>
       <h2 id="t-lance">5 places au tarif lancement, en échange d'un cas client publié.</h2>
       <!-- compteur à mettre à jour à la main -->
-      <p class="compteur"><b>5</b><span>Places restantes : 5 / 5</span></p>
+      <p class="compteur"><b>5</b><span>Places restantes : <strong>5 / 5</strong></span></p>
     </div>
     <dl class="tarifs">
       <div><dt>Signature</dt><dd>2&nbsp;900&nbsp;€&nbsp;HT</dd></div>
