@@ -202,6 +202,7 @@ button{font:inherit;color:inherit}
 .offre-pied{margin-top:24px;display:grid;gap:6px}
 @media (min-width:900px){
   .offres{grid-template-columns:repeat(4,1fr)}
+  .offre{align-content:start}.offre-t{flex-direction:column;align-items:flex-start;gap:6px}
   .inclus{grid-template-columns:1fr 1fr;gap:48px}
   .options dl{grid-template-columns:1fr 1fr;column-gap:48px}
 }
