@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Devis et factures — Carnet de chantier (démo) — Tetu Industries</title>
+<link rel="icon" href="../assets/logos/favicon.png">
+<link rel="preload" href="../assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<p class="demo-bar">Démo&nbsp;: données fictives, rien n'est envoyé.</p>
+<header class="hd"><div class="page hd-in"><img src="../assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><p class="hd-t"><b>Carnet de chantier</b><span>Maison Exemple <span class="fict">exemple fictif</span></span></p>
+  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></header>
+<nav class="onglets" aria-label="Espace client"><div class="page">
+  <ul><li><a href="suivi.html">Avancement</a></li><li><a href="retouches.html">Retouches</a></li><li><a href="factures.html" aria-current="page"><span class="lg">Devis et factures</span><span class="ct">Factures</span></a></li><li><a href="appel.html"><span class="lg">Réserver un appel</span><span class="ct">Appel</span></a></li></ul>
+</div></nav>
+<main class="page" id="contenu">
+  <p class="sur">Devis et factures · <span class="fict">exemple fictif</span></p>
+  <h1>Vos documents, <em>émis sur Shine.</em></h1>
+  <p class="chapo">Je fais mes devis et mes factures sur Shine. Ici, vous en avez la liste&nbsp;; chaque document s'ouvre sur Shine.</p>
+  <p class="hint">Paiement en deux fois&nbsp;: 50&nbsp;% à la commande, 50&nbsp;% à la livraison.</p>
+
+  <h2>Documents du&nbsp;projet</h2>
+  <ul class="docs">
+    <li class="doc">
+      <h3>Devis, création de la boutique</h3>
+      <dl>
+        <div><dt>Numéro</dt><dd class="num">D-2026-014</dd></div>
+        <div><dt>Date</dt><dd class="num">13/11/2026</dd></div>
+        <div><dt>Montant</dt><dd class="somme">2&nbsp;900,00&nbsp;€</dd></div>
+        <div class="large"><dt>Statut</dt><dd><span class="etat fait">Acompte de 50&nbsp;% payé</span></dd></div>
+      </dl>
+      <a class="btn" href="shine-exemple.html">Ouvrir sur Shine (exemple)<span class="sr-only">&nbsp;: devis D-2026-014</span></a>
+    </li>
+    <li class="doc">
+      <h3>Facture d'acompte, 50&nbsp;%</h3>
+      <dl>
+        <div><dt>Numéro</dt><dd class="num">F-2026-031</dd></div>
+        <div><dt>Date</dt><dd class="num">17/11/2026</dd></div>
+        <div><dt>Montant</dt><dd class="somme">1&nbsp;450,00&nbsp;€</dd></div>
+        <div class="large"><dt>Statut</dt><dd><span class="etat fait">Soldée</span></dd></div>
+      </dl>
+      <a class="btn" href="shine-exemple.html">Ouvrir sur Shine (exemple)<span class="sr-only">&nbsp;: facture F-2026-031</span></a>
+    </li>
+    <li class="doc">
+      <h3>Facture de solde, 50&nbsp;%</h3>
+      <dl>
+        <div><dt>Numéro</dt><dd class="num">F-2026-038</dd></div>
+        <div><dt>Date</dt><dd class="num">02/12/2026</dd></div>
+        <div><dt>Montant</dt><dd class="somme">1&nbsp;450,00&nbsp;€</dd></div>
+        <div class="large"><dt>Statut</dt><dd><span class="etat venir">Envoyée</span></dd></div>
+      </dl>
+      <p class="hint">À régler à la mise en ligne, prévue le 10&nbsp;décembre.</p>
+      <a class="btn" href="shine-exemple.html">Ouvrir sur Shine (exemple)<span class="sr-only">&nbsp;: facture F-2026-038</span></a>
+    </li>
+  </ul>
+  <p class="note">TVA non applicable, art.&nbsp;293&nbsp;B du CGI. Numéros, dates et montants fictifs. Les documents eux-mêmes ne sont pas dans le carnet&nbsp;: ils restent sur Shine.</p>
+
+  <h2 id="lire">Lire un statut</h2>
+  <dl class="statuts">
+    <div><dt><span class="etat venir">Envoyée</span></dt><dd>Je vous ai envoyé le document depuis Shine. Il n'est pas encore réglé.</dd></div>
+    <div><dt><span class="etat fait">Acompte de 50&nbsp;% payé</span></dt><dd>Sur un devis&nbsp;: vous l'avez accepté et l'acompte est réglé. C'est le point de départ du travail.</dd></div>
+    <div><dt><span class="etat fait">Soldée</span></dt><dd>La facture est entièrement réglée. Il ne reste rien à payer sur ce document.</dd></div>
+  </dl>
+
+  <h2 id="ou">Ce que vous voyez, et où sont vos documents</h2>
+  <ul class="liste">
+    <li><b>Dans le carnet&nbsp;:</b> la liste de vos devis et factures (numéro, date, montant, statut), que je tiens à jour à la main. Le carnet n'encaisse rien et ne contient pas les documents eux-mêmes.</li>
+    <li><b>Le lien «&nbsp;Ouvrir sur Shine&nbsp;»&nbsp;:</b> il ouvre le document tel que je l'ai émis sur Shine, l'outil de mon compte professionnel avec lequel je fais devis et factures. C'est ce document qui fait foi.</li>
+    <li><b>Vos données&nbsp;:</b> vos coordonnées de facturation et vos documents sont chez Shine. Les détails figurent dans la <a href="../confidentialite.html#espace-client">politique de confidentialité</a>.</li>
+  </ul>
+</main>
+<footer class="ft"><div class="page"><img src="../assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt=""><p>Tetu Industries · maquette d'espace client, données fictives.</p><p class="ft-mail">E-mail&nbsp;: <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
+  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></footer>
+</body>
+</html>
