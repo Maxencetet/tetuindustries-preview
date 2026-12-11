@@ -1,0 +1,20 @@
+/* =========================================================
+   V1 — pages intérieures (offre, accompagnement) : blocs prix.
+   Chargé après styles.css, AVANT v1.css. Variables uniquement.
+   ========================================================= */
+.cmp-launch{display:block;margin-top:4px;font-family:var(--f-mono);font-size:.8125rem;font-weight:400;letter-spacing:0;color:var(--ink-2)}
+
+.o-launch-note{margin-top:2rem;font-size:.9375rem;color:var(--ink);padding-left:1rem;border-left:3px solid var(--verm)}
+
+.o-options{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,24px);row-gap:1rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--ink)}
+.o-opt-h{grid-column:1/-1;font-family:var(--f-display);font-weight:600;font-size:1.25rem;letter-spacing:-.02em}
+.o-opt-list{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,24px)}
+.o-opt-list li{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.o-opt-list li small{font-size:.875rem;color:var(--ink-2)}
+.o-opt-list b{font-family:var(--f-display);font-weight:600;white-space:nowrap}
+.o-opt-note{grid-column:1/-1;font-size:.9375rem;color:var(--ink-2)}
+@media (min-width:900px){
+  .o-opt-h{grid-column:1/5}
+  .o-opt-list,.o-opt-note{grid-column:5/13}
+  .o-opt-list li{grid-column:span 6}
+}

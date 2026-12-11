@@ -1,0 +1,684 @@
+/* =========================================================
+   Tetu Industries v7a — main.js (cœur commun à toutes les pages)
+   - Lenis + GSAP ScrollTrigger synchronisés (gsap.ticker, lagSmoothing(0))
+   - split de lignes maison (pas de SplitText)
+   - curseur (pointer: fine), boutons magnétiques, tilt, transitions de page
+   - header compact, menu mobile, compteurs, FAQ animée, reveals
+   Le CSS par défaut est l'état final lisible : ce fichier ne fait que
+   poser des états de départ quand le mouvement est autorisé.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var d = document;
+  var h = d.documentElement;
+  var w = window;
+
+  var mqReduce = w.matchMedia('(prefers-reduced-motion: reduce)');
+  var mqFine = w.matchMedia('(hover: hover) and (pointer: fine)');
+  var mqDesktop = w.matchMedia('(min-width: 900px)');
+
+  var gsap = w.gsap;
+  var ST = w.ScrollTrigger;
+  var hasGsap = typeof gsap !== 'undefined' && !!gsap;
+  var hasST = hasGsap && typeof ST !== 'undefined' && !!ST;
+
+  var TI = (w.TI = w.TI || {});
+  TI.scenes = TI.scenes || [];
+  TI.reduce = mqReduce.matches;
+  TI.hasGsap = hasGsap;
+  TI.hasST = hasST;
+  TI.lenis = null;
+  TI.isDesktop = function () { return mqDesktop.matches; };
+
+  function releaseHero() {
+    if (w.__tiFallback) clearTimeout(w.__tiFallback);
+    h.classList.remove('js-anim');
+  }
+
+  /* ---------------------------------------------------------
+     Split de lignes maison
+     --------------------------------------------------------- */
+  function splitLines(el) {
+    if (!el || el.__split) return el && el.__split;
+    var original = el.innerHTML;
+    var words = [];
+
+    (function walk(node, wrappers) {
+      Array.prototype.forEach.call(node.childNodes, function (n) {
+        if (n.nodeType === 3) {
+          // on ne coupe pas sur les espaces insécables ( )
+          n.textContent.split(/([ \t\n\r]+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^[ \t\n\r]+$/.test(part)) words.push({ space: true });
+            else words.push({ text: part, wrappers: wrappers });
+          });
+        } else if (n.nodeName === 'BR') {
+          words.push({ br: true });
+        } else if (n.nodeType === 1) {
+          walk(n, wrappers.concat(n));
+        }
+      });
+    })(el, []);
+
+    var visual = d.createElement('span');
+    visual.setAttribute('aria-hidden', 'true');
+    visual.className = 'split-v';
+    var units = [];
+    words.forEach(function (wd) {
+      if (wd.space) { visual.appendChild(d.createTextNode(' ')); return; }
+      if (wd.br) { var b = d.createElement('br'); visual.appendChild(b); units.push({ br: true }); return; }
+      var s = d.createElement('span');
+      s.className = 'sw';
+      var node = d.createTextNode(wd.text);
+      for (var i = wd.wrappers.length - 1; i >= 0; i--) {
+        var c = wd.wrappers[i].cloneNode(false);
+        c.removeAttribute('id');
+        c.appendChild(node);
+        node = c;
+      }
+      s.appendChild(node);
+      visual.appendChild(s);
+      units.push({ el: s });
+    });
+
+    var sr = d.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = el.textContent.replace(/\s+/g, ' ').trim();
+
+    el.innerHTML = '';
+    el.appendChild(sr);
+    el.appendChild(visual);
+
+    // regroupe par ligne visuelle
+    var lines = [];
+    var current = null;
+    var lastTop = null;
+    units.forEach(function (u) {
+      if (u.br) { current = null; lastTop = null; return; }
+      var top = Math.round(u.el.offsetTop);
+      if (current === null || lastTop === null || Math.abs(top - lastTop) > 4) {
+        current = [];
+        lines.push(current);
+        lastTop = top;
+      }
+      current.push(u.el);
+    });
+
+    visual.innerHTML = '';
+    var inners = [];
+    lines.forEach(function (ws) {
+      var ln = d.createElement('span');
+      ln.className = 'ln';
+      var inner = d.createElement('span');
+      inner.className = 'ln-i';
+      ws.forEach(function (sp, i) {
+        if (i) inner.appendChild(d.createTextNode(' '));
+        inner.appendChild(sp);
+      });
+      ln.appendChild(inner);
+      visual.appendChild(ln);
+      inners.push(inner);
+    });
+
+    var api = {
+      lines: inners,
+      revert: function () {
+        if (!el.__split) return;
+        el.innerHTML = original;
+        el.__split = null;
+      }
+    };
+    el.__split = api;
+    return api;
+  }
+  TI.splitLines = splitLines;
+
+  function splitWords(el) {
+    if (!el || el.__words) return el && el.__words;
+    var original = el.innerHTML;
+    var text = el.textContent;
+    var sr = d.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = text.replace(/\s+/g, ' ').trim();
+    var vis = d.createElement('span');
+    vis.setAttribute('aria-hidden', 'true');
+    var out = [];
+    text.split(/([ \t\n\r]+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^[ \t\n\r]+$/.test(part)) { vis.appendChild(d.createTextNode(' ')); return; }
+      var s = d.createElement('span');
+      s.className = 'w-word';
+      s.textContent = part;
+      vis.appendChild(s);
+      out.push(s);
+    });
+    el.innerHTML = '';
+    el.appendChild(sr);
+    el.appendChild(vis);
+    var api = { words: out, revert: function () { el.innerHTML = original; el.__words = null; } };
+    el.__words = api;
+    return api;
+  }
+  TI.splitWords = splitWords;
+
+  /* ---------------------------------------------------------
+     Lenis + ScrollTrigger
+     --------------------------------------------------------- */
+  var scrollListeners = [];
+  TI.onScroll = function (fn) { scrollListeners.push(fn); };
+  function emitScroll(y) { for (var i = 0; i < scrollListeners.length; i++) scrollListeners[i](y); }
+
+  function setupLenis() {
+    if (TI.reduce || !hasGsap || typeof w.Lenis !== 'function') return;
+    var lenis = new w.Lenis({
+      duration: 1.15,
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.3
+    });
+    TI.lenis = lenis;
+    if (hasST) lenis.on('scroll', ST.update);
+    lenis.on('scroll', function (e) { emitScroll(e.scroll); });
+    gsap.ticker.add(function (time) { if (TI.lenis) TI.lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  function nativeScrollFallback() {
+    if (TI.lenis) return;
+    var ticking = false;
+    w.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      w.requestAnimationFrame(function () { ticking = false; emitScroll(w.scrollY || w.pageYOffset); });
+    }, { passive: true });
+  }
+
+  function headerOffset() {
+    return mqDesktop.matches ? 90 : 76;
+  }
+
+  function scrollToEl(el, immediate) {
+    if (!el) return;
+    if (TI.lenis) {
+      TI.lenis.scrollTo(el, { offset: el.id === 'main' ? 0 : -headerOffset() + (el.matches('section') ? headerOffset() : 0), duration: immediate ? 0 : 1.4, immediate: !!immediate, force: true });
+    } else {
+      var y = el.getBoundingClientRect().top + (w.scrollY || w.pageYOffset) - (el.matches('section') ? 0 : headerOffset());
+      w.scrollTo({ top: y, behavior: immediate || TI.reduce ? 'auto' : 'smooth' });
+    }
+    if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName)) {
+      el.setAttribute('tabindex', '-1');
+    }
+    try { el.focus({ preventScroll: true }); } catch (e) { /* noop */ }
+  }
+  TI.scrollToEl = scrollToEl;
+
+  /* ---------------------------------------------------------
+     Transitions de page + ancres
+     --------------------------------------------------------- */
+  function internalUrl(a, e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+    if (a.target && a.target !== '_self') return null;
+    if (a.hasAttribute('download')) return null;
+    var url;
+    try { url = new URL(a.href, w.location.href); } catch (err) { return null; }
+    if (url.protocol !== w.location.protocol) return null;
+    if (/^https?:$/.test(url.protocol) && url.host !== w.location.host) return null;
+    var dir = w.location.pathname.replace(/[^\/]*$/, '');
+    if (url.pathname.indexOf(dir) !== 0) return null;
+    if (!/\.html$/.test(url.pathname) && !/\/$/.test(url.pathname)) return null;
+    return url;
+  }
+
+  function samePage(url) {
+    var here = w.location.pathname.replace(/\/$/, '/index.html');
+    var there = url.pathname.replace(/\/$/, '/index.html');
+    return here === there;
+  }
+
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var url = internalUrl(a, e);
+    if (!url) return;
+
+    if (samePage(url) && url.hash) {
+      var id = decodeURIComponent(url.hash.slice(1));
+      var target = d.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        closeMenu(false);
+        scrollToEl(target);
+        if (w.history && w.history.pushState) w.history.pushState(null, '', url.hash);
+      }
+      return;
+    }
+    if (samePage(url) && !url.hash) {
+      // lien vers la page courante : remonter en haut
+      e.preventDefault();
+      closeMenu(false);
+      if (TI.lenis) TI.lenis.scrollTo(0, { duration: 1.2 }); else w.scrollTo({ top: 0, behavior: TI.reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    if (TI.reduce) return; // navigation native
+    e.preventDefault();
+    closeMenu(false);
+    try { w.sessionStorage.setItem('ti-pt', '1'); } catch (err) { /* noop */ }
+    h.classList.add('is-leaving');
+    w.setTimeout(function () { w.location.href = url.href; }, 430);
+  });
+
+  w.addEventListener('pageshow', function (e) {
+    if (e.persisted) h.classList.remove('is-leaving', 'is-arriving');
+  });
+  if (h.classList.contains('is-arriving')) {
+    w.setTimeout(function () { h.classList.remove('is-arriving'); }, 800);
+  }
+
+  /* ---------------------------------------------------------
+     Header compact + menu mobile
+     --------------------------------------------------------- */
+  var hd = d.querySelector('[data-hd]');
+  var burger = d.querySelector('.burger');
+  var nav = d.getElementById('nav');
+  var menuOpen = false;
+  var lastY = 0;
+
+  function onHeaderScroll(y) {
+    if (!hd) return;
+    hd.classList.toggle('is-compact', y > 24);
+    var focusInside = hd.contains(d.activeElement);
+    if (y > 320 && y > lastY + 6 && !menuOpen && !focusInside) hd.classList.add('is-hidden');
+    else if (y < lastY - 6 || y <= 320 || focusInside) hd.classList.remove('is-hidden');
+    lastY = y;
+  }
+  TI.onScroll(onHeaderScroll);
+  if (hd) hd.addEventListener('focusin', function () { hd.classList.remove('is-hidden'); });
+
+  function setMenu(open) {
+    if (!burger || !nav) return;
+    menuOpen = open;
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var label = burger.querySelector('.sr-only');
+    if (label) label.textContent = open ? 'Fermer le menu' : 'Ouvrir le menu';
+    nav.classList.toggle('is-open', open);
+    d.body.style.overflow = open ? 'hidden' : '';
+    if (TI.lenis) { if (open) TI.lenis.stop(); else TI.lenis.start(); }
+    if (open) {
+      if (hasGsap && !TI.reduce) {
+        gsap.fromTo(nav.querySelectorAll('li'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .05, delay: .15 });
+      }
+      var first = nav.querySelector('a');
+      if (first) w.setTimeout(function () { first.focus(); }, 60);
+    }
+  }
+  function closeMenu(returnFocus) {
+    if (!menuOpen) return;
+    setMenu(false);
+    if (returnFocus && burger) burger.focus();
+  }
+  if (burger) {
+    burger.addEventListener('click', function () { setMenu(!menuOpen); });
+  }
+  d.addEventListener('keydown', function (e) {
+    if (!menuOpen) return;
+    if (e.key === 'Escape') { closeMenu(true); return; }
+    if (e.key === 'Tab' && nav) {
+      var items = [burger].concat(Array.prototype.slice.call(nav.querySelectorAll('a')));
+      var i = items.indexOf(d.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+    }
+  });
+  var mqMenu = w.matchMedia('(min-width: 1181px)');
+  var onDesk = function () { if (mqMenu.matches) closeMenu(false); };
+  if (mqMenu.addEventListener) mqMenu.addEventListener('change', onDesk);
+
+  /* ---------------------------------------------------------
+     Curseur custom (pointer: fine, hors reduced-motion)
+     --------------------------------------------------------- */
+  function setupCursor() {
+    var c = d.querySelector('.cursor');
+    if (!c || !mqFine.matches || TI.reduce) return;
+    h.classList.add('has-cursor');
+    var dot = c.querySelector('.c-dot');
+    var ring = c.querySelector('.c-ring');
+    var label = c.querySelector('.c-label');
+    var mx = -100, my = -100, rx = -100, ry = -100;
+    c.classList.add('is-hidden');
+
+    w.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+      if (c.classList.contains('is-hidden')) { rx = mx; ry = my; c.classList.remove('is-hidden'); }
+    }, { passive: true });
+    h.addEventListener('mouseleave', function () { c.classList.add('is-hidden'); });
+    d.addEventListener('mousedown', function () { c.classList.add('is-down'); });
+    d.addEventListener('mouseup', function () { c.classList.remove('is-down'); });
+    d.addEventListener('pointerover', function (e) {
+      var t = e.target.closest && e.target.closest('[data-cursor],a,button,summary,label,[role="tab"]');
+      if (!t) { c.classList.remove('is-link', 'is-label'); return; }
+      var txt = t.getAttribute('data-cursor');
+      if (txt) { label.textContent = txt; c.classList.add('is-label'); c.classList.remove('is-link'); }
+      else { c.classList.add('is-link'); c.classList.remove('is-label'); }
+    });
+    d.addEventListener('pointerout', function (e) {
+      if (!e.relatedTarget) c.classList.remove('is-link', 'is-label');
+    });
+
+    function loop() {
+      rx += (mx - rx) * 0.2;
+      ry += (my - ry) * 0.2;
+      ring.style.transform = 'translate3d(' + rx.toFixed(2) + 'px,' + ry.toFixed(2) + 'px,0)';
+    }
+    if (hasGsap) gsap.ticker.add(loop);
+    else (function raf() { loop(); w.requestAnimationFrame(raf); })();
+  }
+
+  /* ---------------------------------------------------------
+     Micro-interactions : fill qui suit la souris, magnétique, tilt
+     --------------------------------------------------------- */
+  function setupPointerFx() {
+    // fill radial des boutons depuis le point d'entrée (toutes plateformes à souris)
+    d.querySelectorAll('.btn').forEach(function (b) {
+      b.addEventListener('pointerenter', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.setProperty('--x', (e.clientX - r.left) + 'px');
+        b.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      });
+      b.addEventListener('pointerleave', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.setProperty('--x', (e.clientX - r.left) + 'px');
+        b.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    if (!hasGsap || TI.reduce || !mqFine.matches) return;
+
+    d.querySelectorAll('[data-magnetic]').forEach(function (el) {
+      var strength = el.classList.contains('btn-round') ? 0.42 : 0.28;
+      var xTo = gsap.quickTo(el, 'x', { duration: 0.7, ease: 'power3.out' });
+      var yTo = gsap.quickTo(el, 'y', { duration: 0.7, ease: 'power3.out' });
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        xTo((e.clientX - (r.left + r.width / 2)) * strength);
+        yTo((e.clientY - (r.top + r.height / 2)) * strength);
+      });
+      el.addEventListener('pointerleave', function () {
+        gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
+      });
+    });
+
+    d.querySelectorAll('[data-tilt]').forEach(function (el) {
+      var rxTo = gsap.quickTo(el, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+      var ryTo = gsap.quickTo(el, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+      gsap.set(el, { transformPerspective: 1000 });
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        rxTo((0.5 - py) * 6);
+        ryTo((px - 0.5) * 8);
+      });
+      el.addEventListener('pointerleave', function () { rxTo(0); ryTo(0); });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     FAQ animée (details natifs sans JS)
+     --------------------------------------------------------- */
+  var refreshTimer = null;
+  function softRefresh() {
+    if (!hasST) return;
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(function () { ST.refresh(); }, 120);
+  }
+  TI.softRefresh = softRefresh;
+
+  function setupFaq() {
+    d.querySelectorAll('[data-faq] details').forEach(function (det) {
+      var sum = det.querySelector('summary');
+      var body = det.querySelector('.faq-a');
+      if (!sum || !body) return;
+      sum.addEventListener('click', function (e) {
+        if (TI.reduce || !hasGsap) return;
+        e.preventDefault();
+        if (det.open) {
+          gsap.to(body, { height: 0, duration: 0.45, ease: 'power3.inOut', onComplete: function () { det.open = false; body.style.height = ''; softRefresh(); } });
+        } else {
+          det.open = true;
+          gsap.fromTo(body, { height: 0 }, { height: 'auto', duration: 0.65, ease: 'expo.out', onComplete: function () { body.style.height = ''; softRefresh(); } });
+          var p = body.querySelector('p');
+          if (p) gsap.fromTo(p, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', delay: 0.08 });
+        }
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Intro du h1 (masques de lignes)
+     --------------------------------------------------------- */
+  function heroIntro() {
+    /* LCP : le h1 et les [data-hero-in] (.lead inclus) sont visibles dès le 1er paint,
+       sans masque ni fondu. Seul l'indicateur de scroll (non LCP) apparaît en fondu. */
+    var wasAnim = h.classList.contains('js-anim');
+    releaseHero();
+    if (!hasGsap || TI.reduce || !wasAnim) return;
+    var hint = d.querySelector('.hero-scroll');
+    if (hint) gsap.to(hint, { opacity: 1, duration: 0.8, delay: 1, ease: 'expo.out' });
+  }
+
+  /* ---------------------------------------------------------
+     Reveals génériques, compteurs, citation mot à mot
+     --------------------------------------------------------- */
+  function formatNum(n, fmt) {
+    var s = String(Math.round(n));
+    if (fmt === 'space') s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return s;
+  }
+
+  /* Compteurs (0712) : la valeur finale est écrite dans le HTML et n'est jamais remplacée par « 0 » d'avance.
+     - un compteur déjà visible (ou dépassé) quand les scènes démarrent n'est pas animé ;
+     - l'animation ne réécrit le texte qu'une fois déclenchée ;
+     - filet de sécurité : 3 s après le déclenchement, à l'impression (beforeprint) ou au démontage
+       de la scène, la valeur finale est écrite et l'animation arrêtée. */
+  var counters = [];
+  function finishCounter(c) {
+    if (c.done) return;
+    c.done = true;
+    if (c.timer) clearTimeout(c.timer);
+    if (c.tw) { try { c.tw.kill(); } catch (e) { /* noop */ } }
+    c.el.textContent = formatNum(c.to, c.fmt);
+  }
+  function finishAllCounters() { counters.forEach(finishCounter); }
+  TI.finishCounters = finishAllCounters;
+  w.addEventListener('beforeprint', finishAllCounters);
+  if (w.matchMedia) {
+    var mqPrint = w.matchMedia('print');
+    var onPrint = function (e) { if (e.matches) finishAllCounters(); };
+    if (mqPrint.addEventListener) mqPrint.addEventListener('change', onPrint);
+    else if (mqPrint.addListener) mqPrint.addListener(onPrint);
+  }
+
+  /* LCP / premier écran (G1 03/12) : ce qui est déjà visible au chargement n'a pas d'entrée animée. */
+  function inFirstScreen(el) {
+    return el.getBoundingClientRect().top < (w.innerHeight || d.documentElement.clientHeight);
+  }
+
+  function setupReveals(mm) {
+    mm.add('(prefers-reduced-motion: no-preference)', function () {
+      var splits = [];
+      d.querySelectorAll('[data-split]:not([data-split="hero"])').forEach(function (el) {
+        if (inFirstScreen(el)) return;
+        var s = splitLines(el);
+        if (!s) return;
+        splits.push(s);
+        gsap.fromTo(s.lines, { yPercent: 112, rotate: 2.5 }, {
+          yPercent: 0, rotate: 0, duration: 1.15, ease: 'expo.out', stagger: 0.08,
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          onComplete: function () { s.revert(); }
+        });
+      });
+
+      d.querySelectorAll('[data-reveal]').forEach(function (el) {
+        if (inFirstScreen(el)) return;
+        gsap.fromTo(el, { y: 40, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 1.1, ease: 'expo.out',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+        });
+      });
+
+      d.querySelectorAll('[data-count]').forEach(function (el) {
+        var to = parseFloat(el.getAttribute('data-count'));
+        if (!isFinite(to)) return;
+        // déjà à l'écran (ou au-dessus) : on garde la valeur finale du HTML, sans animation
+        if (inFirstScreen(el)) return;
+        var fmt = el.getAttribute('data-format');
+        var c = { el: el, to: to, fmt: fmt, done: false, timer: 0, tw: null };
+        var o = { v: 0 };
+        c.tw = gsap.to(o, {
+          v: to, duration: to > 100 ? 1.8 : 1.1, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          onStart: function () { c.timer = setTimeout(function () { finishCounter(c); }, 3000); },
+          onUpdate: function () { if (!c.done) el.textContent = formatNum(o.v, fmt); },
+          onComplete: function () { finishCounter(c); }
+        });
+        counters.push(c);
+      });
+
+      d.querySelectorAll('[data-words]').forEach(function (el) {
+        var s = splitWords(el);
+        splits.push(s);
+        gsap.fromTo(s.words, { opacity: 0.78 }, {
+          opacity: 1, ease: 'none', stagger: 0.1,
+          scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 50%', scrub: true }
+        });
+      });
+
+      return function () {
+        splits.forEach(function (s) { if (s && s.revert) s.revert(); });
+        finishAllCounters();
+        counters = [];
+        d.querySelectorAll('[data-count]').forEach(function (el) {
+          el.textContent = formatNum(parseFloat(el.getAttribute('data-count')), el.getAttribute('data-format'));
+        });
+      };
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Initialisation
+     --------------------------------------------------------- */
+  function whenFontsReady(cb) {
+    var done = false;
+    function go() { if (!done) { done = true; cb(); } }
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(go, go);
+    setTimeout(go, 900);
+  }
+
+  /* Correctif accueil (appel B, 03/12) : sur l'accueil, les scènes ScrollTrigger et les fonds de la scène 1
+     démarrent après le premier rendu (inactivité après load) ou à la première interaction, et une scène par
+     tâche pour ne pas créer une tâche longue. Les autres pages gardent l'initialisation directe. */
+  var isHome = d.body && d.body.classList.contains('page-home');
+  function afterFirstRender(cb) {
+    var done = false, evs = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'scroll'];
+    function go() {
+      if (done) return; done = true;
+      evs.forEach(function (e) { w.removeEventListener(e, go, true); });
+      cb();
+    }
+    evs.forEach(function (e) { w.addEventListener(e, go, { capture: true, passive: true }); });
+    // LCP accueil (03/12) : après load, on attend deux frames peintes (le h1 est à l'écran) avant l'inactivité
+    function whenIdle() { if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 300); }
+    function idle() {
+      if (w.requestAnimationFrame) w.requestAnimationFrame(function () { w.requestAnimationFrame(whenIdle); });
+      else whenIdle();
+    }
+    if (d.readyState === 'complete') idle(); else w.addEventListener('load', idle);
+  }
+  function nextSlot(fn) { if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 200 }); else setTimeout(fn, 16); }
+
+  function init() {
+    setupPointerFx();
+    setupFaq();
+    if (isHome) afterFirstRender(function () {
+      var b = d.querySelector('[data-build]');
+      if (b) b.classList.add('is-near');
+    });
+
+    if (!hasGsap) {
+      releaseHero();
+      nativeScrollFallback();
+      return;
+    }
+    if (hasST) gsap.registerPlugin(ST);
+    setupLenis();
+    nativeScrollFallback();
+    setupCursor();
+
+    whenFontsReady(function () {
+      heroIntro();
+      if (!hasST) return;
+      var hasHash = w.location.hash && w.location.hash.length > 1;
+
+      function startScenes() {
+        var mm = gsap.matchMedia();
+        TI.mm = mm;
+        var queue = TI.scenes.slice();
+        function runOne(fn) {
+          try { fn(mm, TI); } catch (err) { if (w.console) console.warn('[TI] scène ignorée', err); }
+        }
+        function finish() {
+          setupReveals(mm);
+          if (typeof ST.sort === 'function') ST.sort();
+          ST.refresh();
+          // ancre à l'arrivée (ex. index.html#offre depuis une autre page)
+          if (hasHash) {
+            var t = d.getElementById(decodeURIComponent(w.location.hash.slice(1)));
+            if (t) setTimeout(function () { ST.refresh(); scrollToEl(t, true); }, 60);
+          }
+        }
+        if (!isHome || hasHash) {
+          // scènes propres à la page (scroll.js), dans l'ordre du document
+          queue.forEach(runOne);
+          finish();
+          return;
+        }
+        (function step() {
+          var fn = queue.shift();
+          if (!fn) { finish(); return; }
+          runOne(fn);
+          nextSlot(step);
+        })();
+      }
+
+      if (isHome && !hasHash) afterFirstRender(startScenes);
+      else startScenes();
+    });
+
+    // Accueil : pas de refresh global (mise en page de toute la page) à load tant qu'aucune scène n'existe ;
+    // startScenes() fait son propre refresh après le premier rendu.
+    w.addEventListener('load', function () { if (hasST && (!isHome || TI.mm)) ST.refresh(); });
+
+    var onReduce = function () {
+      TI.reduce = mqReduce.matches;
+      if (TI.reduce && TI.lenis) { TI.lenis.destroy(); TI.lenis = null; nativeScrollFallback(); }
+    };
+    if (mqReduce.addEventListener) mqReduce.addEventListener('change', onReduce);
+  }
+
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+/* Barre CTA mobile (passe 2, 27/11) : apparaît après le premier écran, se cache sur la section finale */
+(function(){var b=document.querySelector('[data-mbar]');if(!b)return;var fin=document.querySelector('.final, #rdv');var past=false,atEnd=false;
+function upd(){b.classList.toggle('is-on',past&&!atEnd)}
+window.addEventListener('scroll',function(){var p=window.scrollY>window.innerHeight*0.8;if(p!==past){past=p;upd()}},{passive:true});
+if(fin&&'IntersectionObserver' in window){new IntersectionObserver(function(e){atEnd=e[0].isIntersecting;upd()},{threshold:0.2}).observe(fin)}})();
+
+/* « Voir le site » : les liens vers les boutiques de démonstration sont désormais en dur (URL publiées, passe 4 du 02/12). */

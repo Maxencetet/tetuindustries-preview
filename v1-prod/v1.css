@@ -1,0 +1,90 @@
+/* =====================================================================
+   Tetu Industries · V1 production (11/12/2026, Eiffel)
+   Chargé EN DERNIER sur toutes les pages. Fond net, aucune texture, aucun dégradé.
+   COULEURS (une couleur = un rôle) :
+   --paper   #FAFAF8  fond principal : blanc à peine chaud, moins dur qu'un blanc pur pour de longues lectures
+   --paper-2 #F0F1EC  surface secondaire : cartes, bandeaux, sépare les blocs sans trait épais
+   --paper-3 #E2E4DE  états neutres : badges, pistes, fonds de champs
+   --ink     #111418  encre principale quasi noire (17,9:1 sur le fond)
+   --ink-2   #3A414B  encre secondaire : chapôs, légendes (10,0:1)
+   --ink-3   #565E69  encre tertiaire : mentions, libellés (6,3:1)
+   --act     #34C77B  SEULE couleur d'action (fonds des boutons et éléments actifs) : vert de la famille Shopify = le métier ; texte encre dessus 8,4:1
+   --act-ink #00704F  la même couleur en version texte pour les liens sur fond clair (5,9:1)
+   --line    #D5D8D2  bordures fines 1 px
+   POLICES :
+   IBM Plex Sans (variable, 51 Ko, déjà sur le serveur) pour tout : grotesque technique, très lisible, sérieux sans être froid
+   IBM Plex Mono pour prix, libellés et chiffres : même famille, chiffres alignés, ton « atelier »
+   ===================================================================== */
+@font-face{font-family:"Plex Sans";src:url("assets/fonts/IBMPlexSans-Variable.woff2") format("woff2");font-weight:100 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Plex Sans Fb";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:101%;ascent-override:102%;descent-override:27%;line-gap-override:0%}
+:root{
+  --paper:#FAFAF8;--paper-2:#F0F1EC;--paper-3:#E2E4DE;
+  --ink:#111418;--ink-2:#3A414B;--ink-3:#565E69;
+  --act:#34C77B;--act-hover:#2BB06B;--act-ink:#00704F;
+  --verm:var(--act);--verm-light:var(--act);--verm-ink:var(--act-ink);--accent:var(--act);--accent-ink:var(--act-ink);--on-accent:#111418;
+  --line:#D5D8D2;--shadow:rgba(17,20,24,.10);
+  --f-display:"Plex Sans","Plex Sans Fb",system-ui,sans-serif;
+  --f-body:"Plex Sans","Plex Sans Fb",system-ui,sans-serif;
+  --f-serif:"Plex Sans","Plex Sans Fb",system-ui,sans-serif;
+  --f-mono:"Plex Mono",ui-monospace,monospace;
+  --grain:none;--fibers:none;--tex-papier:none;--tex-verge:none;
+  --maxw:1240px;--gut:clamp(20px,4vw,56px);
+  --fs-3:1.0625rem;
+}
+html,body{background:var(--paper)!important;background-image:none!important}
+body{color:var(--ink);font-family:var(--f-body);font-size:var(--fs-3);line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before,body::after,.hero::before,.hero::after{content:none!important;display:none!important;background-image:none!important}
+/* toute texture héritée (tour 4, v7a) neutralisée */
+h1,h2,h3,.h1,.h2,.o-name,.fact-n,.final h2{font-family:var(--f-display);letter-spacing:-.02em;font-stretch:100%}
+h1,.h1{font-weight:700;line-height:1.05}
+h2,.h2{font-weight:650;line-height:1.1}
+h3{font-weight:600}
+em,.h2 em,h1 em,h2 em,.hero h1 em{font-family:inherit;font-style:normal;color:var(--ink-2);font-weight:inherit}
+.kicker,.o-tag,.o-launch span,.ft-h,.mono{font-family:var(--f-mono);letter-spacing:.02em}
+small,.fine,.ft-legal,.ft-small,.kicker,.o-tag{font-size:max(13px,var(--fs-1))}
+.wrap{width:min(100% - 2*var(--gut),var(--maxw));margin-inline:auto}
+/* surfaces nettes : bordure fine + ombre courte, plus de rotation ni de papier */
+.o-card,.ph,.mb-card,.ac-ph,.faq details,.card,.p-card{background:var(--paper-2);border:1px solid var(--line);box-shadow:none;transform:none}
+.o-card.o-sig,.o-sig{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.o-sig *{color:inherit}
+.o-sig .o-launch span,.o-sig .o-tag{color:#C9CED6}
+/* action : une seule couleur, réservée aux CTA et liens */
+a{color:var(--act-ink)}
+.btn-verm,.btn-ink,.mbar a,.ft-rdv,.hd-cta,.btn-act{background:var(--act)!important;border-color:var(--act)!important;color:#111418!important}
+.btn-verm:hover,.btn-ink:hover,.hd-cta:hover{background:var(--act-hover)!important}
+.btn-line{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.btn-line *,.btn-verm *,.btn-ink *{color:inherit}
+:focus-visible{outline:3px solid var(--act)!important;outline-offset:3px}
+/* textes non interactifs qui utilisaient la couleur d'accent : repassés en encre */
+/* ---------- FOOTER V1 « Gaufrage » (validé par Max), fond encre uni ---------- */
+footer.ft{container-type:inline-size;--ft-w:min(100cqi - 2 * var(--gut),var(--maxw));position:relative;background:var(--ink)!important;color:#F2F3EF;
+  padding-top:calc(var(--sp-5) + 4px);padding-bottom:calc(var(--ft-w) / 7 * .85 + clamp(20px,3vw,40px) + var(--sp-4))}
+footer.ft::before{content:none!important}
+footer.ft::after{content:""!important;display:block!important;position:absolute;left:0;right:0;top:0;height:4px;background:var(--act)}
+footer.ft .ft-grid{position:relative;z-index:1}
+footer.ft .ft-id{background:#1A1E24;border:1px solid #2C323A;box-shadow:none}
+footer.ft .ft-legal{font-family:var(--f-mono);font-size:13px;line-height:1.75;color:#D3D7DD}
+footer.ft .ft-h{color:#AEB5BF;font-size:13px}
+footer.ft .ft-small{color:#C3C8CF}
+footer.ft a{color:#F2F3EF}
+footer.ft .ft-rdv{color:#111418!important}
+footer.ft .ft-word{position:absolute;z-index:0;left:0;right:0;bottom:clamp(10px,2vw,28px);display:block;width:var(--ft-w);margin:0 auto;
+  font-family:var(--f-display);font-size:calc(var(--ft-w) / 7);line-height:.82;letter-spacing:-.04em;font-weight:700;font-stretch:100%;text-align:left;white-space:nowrap;
+  overflow:visible;pointer-events:none;user-select:none;-webkit-text-stroke:0;color:var(--ink);
+  text-shadow:-1px -1px 0 #2A3038,1px 1px 0 rgba(0,0,0,.6),2px 3px 0 rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* navigation et textes : encre ; la couleur d'action reste sur CTA, liens de contenu et focus */
+.hd a,header a,.hd-nav a,nav a{color:var(--ink)}
+header .hd-cta,header .btn-verm,header .btn-ink{color:#111418!important}
+blockquote,blockquote p,.quote p,q,i,cite{font-style:normal}
+/* éléments posés sur une surface encre : texte clair (jamais la couleur d'action sur fond sombre) */
+[class*="dark"] *,.o-sig .o-launch,.o-sig .o-launch *{color:#F2F3EF}
+.hero-facts b{color:inherit}
+p,li,.sec-lead,.hero-lead{letter-spacing:0}
+em,.h1 em,.malt-q{font-style:normal}
+/* liens posés sur un aplat de la couleur d'action : encre soulignée (8,4:1) */
+.rdv-card a,.o-plus a:not(.btn),.s1 a,.s6 a,.who a,.ap-card a,[class*="-hi"] a{color:var(--ink);text-decoration:underline}
+.o-launch span{color:var(--act-ink)}
+.o-sig .o-launch span{color:var(--act)}
+.ac-ph.ac-3 b,.ac-ph.ac-3 .ac-price{color:#F2F3EF}
+.o-launch-note{color:inherit}
