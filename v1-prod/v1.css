@@ -88,3 +88,7 @@ em,.h1 em,.malt-q{font-style:normal}
 .o-sig .o-launch span{color:var(--act)}
 .ac-ph.ac-3 b,.ac-ph.ac-3 .ac-price{color:#F2F3EF}
 .o-launch-note{color:inherit}
+.s4{background:var(--ink)!important;color:#F2F3EF}
+.s4 h3{color:#F2F3EF}.s4 p{color:#D3D7DD}
+.s4 .step-out>span:first-child{color:var(--act)}
+.o-plus .o-launch span,.o-evo .o-launch span,.o-audit .o-launch span{color:var(--act-ink)!important}
