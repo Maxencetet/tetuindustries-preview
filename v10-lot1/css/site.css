@@ -128,7 +128,8 @@ button{font:inherit;color:inherit}
   .nav-web-barre{display:flex;gap:6px;align-items:center;height:28px;padding:0 12px;border-bottom:1px solid #2E2E33}
   .nav-web-barre i{width:8px;height:8px;border-radius:50%;background:#3F3F46}
   .nav-web img{width:100%;aspect-ratio:720/450;object-fit:cover;object-position:top;opacity:.92}
-  .ctrl{max-width:none;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 16px;text-align:left;padding-left:64px}
+  .ctrl{max-width:none;display:grid;grid-template-columns:auto 1fr;align-items:start;gap:4px 24px;text-align:left;padding-left:0;margin-top:28px}
+  .ctrl .nums{margin-left:-8px}
   .ctrl .nums{justify-content:flex-start}
 }
 @media (max-width:899px){.nav-web{display:none}.tel{width:200px;padding:7px;border-radius:32px}.piste{border-radius:26px}.tel::before{top:13px;width:52px;height:15px;margin-left:-26px}.ctrl{margin-top:8px}.hero-demo{margin-top:20px}}
