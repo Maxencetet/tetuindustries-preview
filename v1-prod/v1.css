@@ -92,3 +92,67 @@ em,.h1 em,.malt-q{font-style:normal}
 .s4 h3{color:#F2F3EF}.s4 p{color:#D3D7DD}
 .s4 .step-out>span:first-child{color:var(--act)}
 .o-plus .o-launch span,.o-evo .o-launch span,.o-audit .o-launch span{color:var(--act-ink)!important}
+
+/* ===== PASSE 11/12 17h : hiérarchie texte unique + boutons homogènes ===== */
+:root{--t1:#111418;--t2:#3A414B;--t3:#565E69;--lnk:#00704F;--d1:#F2F3EF;--d2:#D3D7DD;--d3:#AEB5BF;--dlnk:#34C77B}
+/* — fond clair : titres/texte principal t1, secondaire t2, mentions t3, liens de contenu lnk — */
+body{color:var(--t1)}
+body :is(h1,h2,h3,h4,h5,h6,strong,b,dt,th,.o-name,.o-price,.h1,.h2,.step-n,.n,.k,.kn){color:var(--t1)!important}
+body :is(p,li,dd,td,.lead,.sec-lead,.hero-lead,.o-delay,.o-list li,.cmp-list li){color:var(--t2)}
+body :is(.kicker,.o-tag,.fine,small,figcaption,.cmp-tag,.o-launch span,.layers-cap,.mb-proj,.mb-note,.planche-cap,.shop-cap,.build-cap,[class$="-cap"],[class$="-note"]){color:var(--t3)!important}
+body main a:not(.btn):not(.link-arrow-keep):not(.skip){color:var(--lnk)}
+body :is(.hd,header,.hd-nav) a:not(.btn):not(.hd-cta){color:var(--t1)}
+/* — fond sombre : principal d1, secondaire d2, mentions d3, liens dlnk — */
+body :is(.o-sig,.s4,figure.quote,.malt-mini,.facts,.mbp-side,.ac-ph.ac-3,footer.ft,.ft-id) :is(h1,h2,h3,h4,strong,b,dt,th,.o-name,.o-price,.step-n,.n,.kn,.k){color:var(--d1)!important}
+body :is(.o-sig,.s4,figure.quote,.malt-mini,.facts,.mbp-side,.ac-ph.ac-3,footer.ft,.ft-id) :is(p,li,dd,td,.o-delay,.fact-l,.quote-meta,.quote-src,.ac-price,.o-launch,.ft-legal){color:var(--d2)!important}
+body :is(.o-sig,.s4,figure.quote,.malt-mini,.facts,.mbp-side,.ac-ph.ac-3,footer.ft,.ft-id) :is(.kicker,.o-tag,.o-launch span,small,figcaption,.ft-h,.ft-small,[class$="-cap"],[class$="-note"],[class$="-by"]){color:var(--d3)!important}
+body :is(.o-sig,.s4,.malt-mini,.mbp-side) a:not(.btn){color:var(--dlnk)}
+body footer.ft a:not(.ft-rdv){color:var(--d1)}
+/* liens posés sur un aplat d'action : encre */
+body main :is(.rdv-card,.o-plus,.s1,.s6,.who,.ap-card,[class*="-hi"]) a:not(.btn):not(.link-arrow-keep):not(.skip){color:var(--t1)}
+body :is(.rdv-card,.s1,.s6,.ap-card) :is(p,li,small,.rdv-note,.kicker){color:var(--t1)!important}
+/* ===== BOUTONS : un seul système ===== */
+.btn,.hd-cta,.mbar a,.ft-rdv{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.75rem 1.5rem;border:1.5px solid var(--t1);border-radius:999px;font:600 1rem/1.25 var(--f-body);letter-spacing:0;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn-sm,.hd-cta,.mbar a,.ft-rdv{min-height:44px;padding:.55rem 1.2rem;font-size:.9375rem}
+.btn-lg{min-height:56px;padding:.9rem 1.8rem;font-size:1.0625rem}
+.btn::before{display:none!important}
+.btn-txt{display:block;height:auto!important;overflow:visible!important;line-height:1.25}
+.btn-txt>span{display:inline!important;text-shadow:none!important;transform:none!important}
+.btn-ico{width:1.6rem;height:1.6rem;margin:0 -.5rem 0 0;background:var(--t1);color:var(--act)}
+.btn-verm,.btn-ink,.hd-cta,.mbar a,.ft-rdv,.btn-act{background:var(--act)!important;border-color:var(--act)!important;color:var(--t1)!important;box-shadow:none!important}
+.btn-verm:hover,.btn-ink:hover,.hd-cta:hover,.mbar a:hover,.ft-rdv:hover{background:var(--act-hover)!important;border-color:var(--act-hover)!important;color:var(--t1)!important}
+.btn-line{background:transparent!important;border-color:var(--t1)!important;color:var(--t1)!important;box-shadow:none!important}
+.btn-line:hover,.btn-line:focus-visible{background:var(--t1)!important;color:var(--d1)!important}
+body :is(.o-sig,.s4,.malt-mini,.mbp-side,footer.ft) .btn-line{border-color:var(--d1)!important;color:var(--d1)!important}
+body :is(.o-sig,.s4,.malt-mini,.mbp-side,footer.ft) .btn-line:hover{background:var(--d1)!important;color:var(--t1)!important}
+.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--t1)!important;outline-offset:3px}
+body :is(.o-sig,.s4,.malt-mini,.mbp-side,footer.ft,.s1) :focus-visible{outline-color:var(--d1)!important}
+.btn.btn-ink:focus-visible,.btn-verm:focus-visible{box-shadow:0 0 0 3px #FAFAF8!important}
+/* boutons des cartes offres : pleine largeur, alignés en pied de carte */
+.o-card>.btn,.cmp-act .btn{width:100%;align-self:stretch;margin-top:auto}
+.cmp-act{margin-top:var(--sp-4,24px)}
+.btn-row{gap:.75rem;align-items:stretch}
+@media (max-width:480px){.btn-row .btn,.hero .btn,.scene-cta .btn{width:100%}.btn{white-space:normal}}
+
+/* surfaces sombres auto-portées */
+body :is(.kn,.who.me dt,.shop-count,.shop-count b,.method-rail b,.mbar b,.hero-facts li:first-child,.hero-facts li:first-child *,.demo-bar,.demo-bar *,.malt-mini,.malt-mini :is(span,b,i,p)){color:var(--d1)!important}
+body :is(.malt-by,.malt-mini .malt-by){color:var(--d3)!important}
+body :is(.malt-stars,.malt-mini .malt-stars){color:var(--dlnk)!important}
+body footer.ft nav a:not(.ft-rdv){color:var(--d1)}
+
+body :is(.callout b,.mbar,.mbar p){color:var(--d1)!important}
+body .mbar p{color:var(--d2)!important}
+body :is(.s4 .step,.s4 .step *):is(h3,b,strong){color:var(--d1)!important}
+body footer.ft a:not(.ft-rdv),body footer.ft a[aria-current]{color:var(--d1)!important}
+body :is(figure.quote,.malt-mini,.s4,.o-sig) a.link-arrow{color:var(--dlnk)!important}
+body .btn-round,body .btn-round *{color:var(--t1)!important}
+body .btn-round{background:var(--act);border:1.5px solid var(--act)}
+body .btn-round:hover{background:var(--act-hover)}
+body .nav a[aria-current="page"]{background:transparent!important;color:var(--t1)!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+body .never-card:first-child{background:var(--ink)}
+body .never-card:first-child h3{color:var(--d1)!important}
+body .never-card:first-child p{color:var(--d2)!important}
+/* mobile : les 4 cartes d'offres s'empilent (elles se superposaient sous 900 px) */
+@media (max-width:899px){.offers{display:grid;grid-template-columns:1fr;grid-template-areas:none;row-gap:var(--sp-3,16px)}.o-sig,.o-plus,.o-evo,.o-audit{grid-area:auto!important;grid-column:1/-1!important;grid-row:auto!important}}
+body .demo-tag{color:var(--t3)!important}
