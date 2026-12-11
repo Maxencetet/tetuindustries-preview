@@ -156,3 +156,11 @@ body .never-card:first-child p{color:var(--d2)!important}
 /* mobile : les 4 cartes d'offres s'empilent (elles se superposaient sous 900 px) */
 @media (max-width:899px){.offers{display:grid;grid-template-columns:1fr;grid-template-areas:none;row-gap:var(--sp-3,16px)}.o-sig,.o-plus,.o-evo,.o-audit{grid-area:auto!important;grid-column:1/-1!important;grid-row:auto!important}}
 body .demo-tag{color:var(--t3)!important}
+
+/* ===== MINI-PASSE 11/12 17h15 : hero ===== */
+@media (min-width:1100px){
+  .hero .hero-copy{grid-column:1/7}
+  .hero .hero-visual{grid-column:7/13}
+  .hero .h1{max-width:none;font-size:clamp(2.6rem,3.75vw,3.375rem);line-height:1.06;text-wrap:balance}
+}
+.hero-visual .malt-mini{position:static!important;display:grid;width:min(100%,360px);max-width:360px;margin:16px 0 0 auto;left:auto;right:auto;bottom:auto;transform:none}
