@@ -1,5 +1,5 @@
 /* Tetu Industries — v10 Lot 1 — piste A « Éditorial démonstratif » */
-@font-face{font-family:"Space Grotesk";src:url(../assets/fonts/SpaceGrotesk-Variable.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(../assets/fonts/SpaceGrotesk-Variable.woff2) format("woff2");font-weight:300 700;font-display:optional}
 @font-face{font-family:"IBM Plex Sans";src:url(../assets/fonts/IBMPlexSans-Variable.woff2) format("woff2");font-weight:100 700;font-display:optional}
 @font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-Regular.woff2) format("woff2");font-weight:400;font-display:optional}
 @font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-Medium.woff2) format("woff2");font-weight:500;font-display:optional}
