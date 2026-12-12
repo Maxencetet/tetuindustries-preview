@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Retouches — Carnet de chantier (aperçu) — Tetu Industries</title>
+<link rel="icon" href="../assets/logos/favicon.png">
+<link rel="preload" href="../assets/fonts/DMSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Unbounded-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Newsreader-Italic-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<p class="demo-bar">Aperçu de l'espace&nbsp;: carnet d'exemple, rien n'est envoyé.</p>
+<header class="hd"><div class="page hd-in"><img src="../assets/logo/logo-ti-noir.svg" width="34" height="36" alt=""><p class="hd-t"><b>Carnet de chantier</b><span>Maison Exemple <span class="fict">carnet d'exemple</span></span></p>
+  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></header>
+<nav class="onglets" aria-label="Espace client"><div class="page">
+  <ul><li><a href="suivi.html">Avancement</a></li><li><a href="retouches.html" aria-current="page">Retouches</a></li><li><a href="factures.html"><span class="lg">Devis et factures</span><span class="ct">Factures</span></a></li><li><a href="appel.html"><span class="lg">Réserver un appel</span><span class="ct">Appel</span></a></li></ul>
+</div></nav>
+<main class="page" id="contenu">
+  <p class="sur">Retouches · <span class="fict">carnet d'exemple</span></p>
+  <h1>Une demande <em>par problème.</em></h1>
+  <p class="chapo">Dites-moi sur quelle page, ce qui ne va pas et ce que vous voudriez à la place. Chaque demande reçoit un statut, visible ici.</p>
+
+  <h2 id="t-new">Nouvelle demande</h2>
+  <form class="form" action="#" aria-labelledby="t-new">
+    <div><label for="r-page">Page concernée</label>
+      <select id="r-page"><option>Accueil</option><option>Collection</option><option selected>Fiche produit</option><option>Panier</option><option>À propos</option><option>Contact</option><option>Autre, je précise ci-dessous</option></select></div>
+    <div><label for="r-desc">Ce qui ne va pas</label>
+      <textarea id="r-desc" autocomplete="off" aria-describedby="r-desc-h" placeholder="Ex.&nbsp;: sur téléphone, le prix passe sous la photo et on ne le voit pas sans faire défiler."></textarea>
+      <p class="hint" id="r-desc-h">Une phrase suffit. Si vous avez une idée de ce que vous voudriez à la place, ajoutez-la.</p></div>
+    <div><p class="champ">Capture d'écran</p>
+      <input class="fichier" id="r-capture" type="file" accept="image/png,image/jpeg" aria-describedby="r-capture-h">
+      <label class="btn" for="r-capture">Ajouter une capture d'écran</label>
+      <p class="hint" id="r-capture-h">PNG ou JPG, facultatif. Dans cet aperçu, le fichier reste sur votre appareil.</p></div>
+    <fieldset><legend>Urgence</legend>
+      <div class="choix">
+        <label><input type="radio" id="u-1" name="urgence-demo" value="bloquant"> Bloquant&nbsp;: on ne peut plus commander</label>
+        <label><input type="radio" id="u-2" name="urgence-demo" value="genant" checked> Gênant, mais la boutique fonctionne</label>
+        <label><input type="radio" id="u-3" name="urgence-demo" value="plus-tard"> Quand vous aurez le temps</label>
+      </div></fieldset>
+    <p class="actions"><button class="btn btn-ink" type="button">Envoyer la demande</button> <a class="btn" href="mailto:contact@tetuindustries.com?subject=Demande%20de%20retouche&amp;body=Bonjour%20Maxence%2C%0D%0A%0D%0ABoutique%20%3A%20%0D%0APage%20concern%C3%A9e%20%3A%20%0D%0ACe%20qui%20ne%20va%20pas%2C%20et%20ce%20que%20vous%20voudriez%20%C3%A0%20la%20place%20%3A%20%0D%0A%0D%0A(Joignez%20vos%20captures%20d'%C3%A9cran%20%C3%A0%20ce%20message.)%0D%0A%0D%0AMerci.">Demander par e-mail</a></p>
+    <p class="hint">Aperçu&nbsp;: «&nbsp;Envoyer la demande&nbsp;» n'envoie rien, aucune donnée ne quitte la page. «&nbsp;Demander par e-mail&nbsp;» ouvre votre messagerie avec un message prérempli.</p>
+  </form>
+
+  <h2>Ce qui se passe ensuite</h2>
+  <ol class="ensuite">
+    <li>Je lis votre demande et je vous réponds par e-mail.</li>
+    <li>Si elle est comprise dans votre devis, ou dans le forfait évolution après la mise en ligne, je la fais. Sinon, je vous le dis avant de commencer, avec un prix.</li>
+    <li>Quand c'est fait, vous vérifiez sur la boutique. La demande passe en «&nbsp;Faite&nbsp;», avec deux lignes sur ce qui a changé.</li>
+  </ol>
+
+  <h2>Vos demandes</h2>
+  <ul class="liste">
+    <li class="ligne"><span class="etat cours">En cours</span><h3>Fiche produit&nbsp;: le prix passe sous la photo sur téléphone</h3><p class="meta">Envoyée le 3&nbsp;décembre · gênant · correction prévue d'ici vendredi, sur le lien de prévisualisation</p></li>
+    <li class="ligne"><span class="etat fait">Faite</span><h3>Accueil&nbsp;: retirer le bandeau promotionnel</h3><p class="meta">Envoyée le 25&nbsp;novembre · faite le 26, accueil version 2 · comprise dans le devis</p></li>
+    <li class="ligne"><span class="etat fait">Faite</span><h3>Accueil&nbsp;: photo de la collection d'hiver en grand</h3><p class="meta">Envoyée le 25&nbsp;novembre · faite le 26, accueil version 2 · comprise dans le devis</p></li>
+  </ul>
+  <p class="hint">Demandes, dates et statuts d'exemple.</p>
+</main>
+<footer class="ft"><div class="page"><img src="../assets/logo/logo-ti-ivoire.svg" width="34" height="36" alt=""><p>Tetu Industries · aperçu de l'espace client. TVA non applicable, art. 293 B du CGI.</p><p class="ft-mail">E-mail&nbsp;: <a href="mailto:contact@tetuindustries.com">contact@tetuindustries.com</a></p>
+  <ul class="sortie"><li><a href="../index.html">Retour au site</a></li><li><a href="login.html">Se déconnecter</a></li></ul></div></footer>
+</body>
+</html>
