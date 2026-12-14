@@ -206,4 +206,67 @@ if(reduce||!("IntersectionObserver" in window)){rv.forEach(function(e){e.classLi
 else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});rv.forEach(function(e,i){io.observe(e)});window.__revealAll=function(){rv.forEach(function(e){e.classList.add("in")})}}
 var stage=$(".stage");
 if(stage&&!reduce&&window.matchMedia("(hover:hover)").matches){stage.addEventListener("mousemove",function(e){var r=stage.getBoundingClientRect();stage.style.setProperty("--px",((e.clientX-r.left)/r.width-.5)*26+"px");stage.style.setProperty("--py",((e.clientY-r.top)/r.height-.5)*20+"px")})}
+
+/* ---------- v3 : ambiance par âge, parent / enseignant, démo du tatouage ---------- */
+var KEYS={"34":"3-4","56":"5-6","78":"7-8","910":"9-10"};
+var INFO={
+"34":{n:"Pioupiou",m:"Cui-cui ! On tient le crayon et on dessine des vagues ?",t:"Tenir le crayon, trier, reconnaître les formes",p:"3-4 ans"},
+"56":{n:"Gaston",m:"Coa ! Des syllabes, des nombres… on joue ?",t:"Lire ses premiers mots et compter jusqu’à 20",p:"5-6 ans"},
+"78":{n:"Nino",m:"Je lis, je compte, j’explore. Tu viens ?",t:"Comprendre des textes, calculer en jeux, explorer",p:"7-8 ans"},
+"910":{n:"Roxane",m:"Une énigme ? Je trouve la solution avant toi !",t:"Raisonner, résoudre des énigmes, apprivoiser les tables",p:"9-10 ans"}};
+var curAge="56",aud="parent";
+try{curAge=sessionStorage.getItem("pa-age")||"56";aud=sessionStorage.getItem("pa-aud")||"parent"}catch(e){}
+var qs3=new URLSearchParams(location.search);
+var qa=qs3.get("age");if(qa&&INFO[qa.replace("-","")])curAge=qa.replace("-","");
+var qaud=qs3.get("aud");if(qaud==="ens"||qaud==="parent")aud=qaud;
+function pcard(p){var a=AGES[p.age]||AGES["5-6"];var pr=aud==="ens"?p.cl:p.price;var th=THEMES[p.th]||"Pack";return '<article class="card new" style="--bg:'+a.s+'"><a href="produit.html?id='+p.id+'"><div class="cv">'+cover(p)+'<span class="quick">Voir l’intérieur</span></div></a><div><h3><a href="produit.html?id='+p.id+'">'+esc(p.t)+'</a></h3><div class="meta"><span>'+th+' · '+p.pages+' pages</span><span class="price">'+EUR(pr)+'</span></div></div></article>'}
+function applyAge(k){
+  curAge=k;document.body.setAttribute("data-age",k);
+  try{sessionStorage.setItem("pa-age",k)}catch(e){}
+  $$(".agebtn").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.age===k?"true":"false")});
+  $$(".mpose").forEach(function(m){m.classList.toggle("on",m.dataset.m===k)});
+  $$(".ftr .fpeek use").forEach(function(u){u.setAttribute("href","#m"+k)});
+  var I_=INFO[k],r=KEYS[k];
+  var bn=$("#b-name");if(bn){bn.textContent=I_.n;$("#b-msg").textContent=I_.m;var bb=$("#bubble");bb.style.animation="none";void bb.offsetWidth;bb.style.animation=""}
+  var lead=$("#h-lead");
+  if(lead)lead.textContent=aud==="ens"?"Des fiches à photocopier et à projeter pour vos élèves de "+I_.p+" : "+I_.t.toLowerCase()+". Licence classe incluse.":"Des ateliers courts et clairs pour les "+I_.p+" : "+I_.t.toLowerCase()+". Téléchargés, imprimés, prêts en deux minutes.";
+  var cta=$("#h-cta");if(cta){cta.textContent="Voir les ateliers "+I_.p;cta.href="collection.html?age="+r+(aud==="ens"?"&usage=classe":"")}
+  var cb=$(".cover-behind div");if(cb){var fp=P.filter(function(x){return x.age===r})[0];if(fp)cb.innerHTML=cover(fp)}
+  var g=$("#age-grid");
+  if(g){
+    var list=P.filter(function(x){return x.age===r});
+    g.innerHTML=list.map(pcard).join("")+pcard(PACK);
+    $("#ba-eye").textContent="Pour les "+I_.p;
+    $("#ba-title").textContent="Les ateliers de "+I_.n;
+    $("#ba-sub").textContent=I_.t+".";
+    $("#ba-all").href="collection.html?age="+r;
+    $("#lic-line").textContent=aud==="ens"?"Prix affichés : licence classe (photocopies et projection pour votre classe).":"Prix affichés : licence familiale (impression à la maison pour vos enfants).";
+  }
+}
+function applyAud(a){aud=a;try{sessionStorage.setItem("pa-aud",a)}catch(e){}$$("[data-aud]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.aud===a?"true":"false")});applyAge(curAge)}
+$$(".agebtn").forEach(function(b){b.addEventListener("click",function(){applyAge(b.dataset.age)})});
+$$("[data-aud]").forEach(function(b){b.addEventListener("click",function(){applyAud(b.dataset.aud)})});
+if(qa||sessionStorage.getItem("pa-age")||$(".agebtn"))applyAud(aud);
+
+/* démo du tatouage */
+var td=$(".tdoc");
+if(td){
+  var tp=byId(qs3.get("id")||td.dataset.pid)||byId("je-dechiffre");
+  $("#t-art").innerHTML=inner(tp,2);
+  var nm=$("#t-name"),ml=$("#t-mail"),tt=$("#t-text"),wmk=$("#t-wm"),pf=$(".pencil-fly"),timer=null;
+  var full=function(){var n=nm.value.trim()||"Prénom Nom",m=ml.value.trim()||"e-mail";return "Fichier réservé à "+n+" · "+m+" · commande n° 2026-0042"};
+  var typeIt=function(){
+    var txt=full();clearInterval(timer);
+    if(reduce){tt.textContent=txt;wmk.classList.add("done");return}
+    var i=0;wmk.classList.remove("done");pf.classList.add("on");
+    timer=setInterval(function(){i++;tt.textContent=txt.slice(0,i);var w=wmk.getBoundingClientRect().width;pf.style.left=Math.min(w-30,10+i*(w-50)/txt.length)+"px";
+      if(i>=txt.length){clearInterval(timer);wmk.classList.add("done");pf.classList.remove("on")}},26)};
+  var live=function(){clearInterval(timer);pf.classList.remove("on");wmk.classList.add("done");tt.textContent=full()};
+  nm.addEventListener("input",live);ml.addEventListener("input",live);
+  $("#t-go").addEventListener("click",function(){if(!nm.value)nm.value="Camille Martin";if(!ml.value)ml.value="camille@exemple.fr";typeIt()});
+  tt.textContent=full();
+  var seen=false;var first=function(){if(seen)return;seen=true;nm.value="Camille Martin";ml.value="camille@exemple.fr";typeIt()};
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){first();o.disconnect()}},{threshold:.5}).observe(td)}else first();
+  window.__tattoo=first;
+}
 })();
