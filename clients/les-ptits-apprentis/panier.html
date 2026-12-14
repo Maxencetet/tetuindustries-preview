@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon panier — Les P’tits Apprentis</title>
+<meta name="description" content="Votre panier et paiement.">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="announce">Téléchargement <b>immédiat</b> après paiement · Fichiers tatoués à votre nom · Paiement Stripe ou PayPal</div>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Les P'tits Apprentis, accueil"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="13" fill="#1D2A4A"/><text x="23" y="34" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="32" fill="#FBF6EC">P</text><circle cx="35" cy="12" r="4.5" fill="#F2C14E"/><rect x="10" y="39" width="26" height="2.4" rx="1.2" fill="#6FB297"/></svg><span><b>Les P’tits Apprentis</b><small>Ateliers à imprimer</small></span></a>
+<nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="collection.html">La boutique</a><a href="collection.html?usage=classe">En classe</a><a href="a-propos.html">À propos</a></nav>
+<div class="hdr-actions">
+<a class="icon-btn" href="panier.html" data-open-cart aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" data-n="1">1</span></a>
+<button class="icon-btn burger" data-open-menu aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div></header>
+<nav class="mnav" aria-label="Menu mobile"><button class="icon-btn x" data-close aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><a href="index.html">Accueil</a><a href="collection.html">La boutique</a><a href="collection.html?usage=classe">En classe</a><a href="a-propos.html">À propos</a><a href="panier.html">Mon panier</a></nav>
+<div class="drawer-bg"></div>
+<aside class="cdrawer" id="cdrawer" aria-label="Panier"><header><h2>Votre panier</h2><button class="icon-btn" data-close aria-label="Fermer le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="cd-body" id="cd-body"></div>
+<div class="cd-foot"><div class="cd-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg><span>Lien de téléchargement immédiat après paiement</span></div><div class="srow tot" style="border:0;margin:0;padding-top:10px"><span>Total</span><b data-total style="font-family:var(--serif);font-size:1.6rem">0 €</b></div><a class="btn btn-primary btn-block" href="panier.html">Voir le panier et payer</a></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg width='20' height='20' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></div>
+<main id="main">
+
+<section class="phead"><div class="wrap"><nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span>/</span><span>Panier</span></nav><h1>Mon panier</h1></div></section>
+<div class="wrap cart-page">
+<div><div id="cart-lines"></div>
+<div class="promo" id="promo"><div class="mini" data-cover="pack-decouverte"></div><div><b>Ajouter le pack découverte</b><small>Quatre mini-ateliers, un par âge · 14,90 €</small></div><button data-add-pack>Ajouter</button></div>
+<p style="margin-top:28px"><a class="link" href="collection.html">Continuer mes achats</a></p></div>
+<aside class="summary"><h2>Récapitulatif</h2>
+<div class="srow"><span data-count>1 article</span><span data-total>0 €</span></div>
+<div class="srow"><span>Livraison</span><span>Aucune, 100 % numérique</span></div>
+<div class="srow tot"><span>Total</span><b data-total>0 €</b></div>
+<div id="pay-box"><div class="pay"><button class="btn btn-primary btn-block">Payer par carte (Stripe)</button><button class="btn btn-pp btn-block">Payer avec PayPal</button></div>
+<div class="sec-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg><span><b>Téléchargement immédiat.</b> Vos liens s’affichent dès le paiement et arrivent par e-mail.</span></div>
+<div class="sec-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Fichiers tatoués à votre nom. Prix en €, TVA du pays de l’acheteur incluse (guichet unique européen).</span></div></div>
+</aside></div>
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="index.html"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="13" fill="#1D2A4A"/><text x="23" y="34" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="32" fill="#FBF6EC">P</text><circle cx="35" cy="12" r="4.5" fill="#F2C14E"/><rect x="10" y="39" width="26" height="2.4" rx="1.2" fill="#6FB297"/></svg><span><b>Les P’tits Apprentis</b><small>Ateliers à imprimer</small></span></a><p>Des ateliers ludiques et pédagogiques à télécharger et imprimer, pour la maison et pour la classe.</p></div>
+<div><h4>Boutique</h4><ul><li><a href="collection.html?age=3-4">3-4 ans</a></li><li><a href="collection.html?age=5-6">5-6 ans</a></li><li><a href="collection.html?age=7-8">7-8 ans</a></li><li><a href="collection.html?age=9-10">9-10 ans</a></li></ul></div>
+<div><h4>Aide</h4><ul><li><a href="index.html#comment">Comment ça marche</a></li><li><a href="index.html#faq">Questions fréquentes</a></li><li><a href="panier.html">Mon panier</a></li><li><a href="a-propos.html">À propos</a></li></ul></div>
+<div><h4>Paiement</h4><div class="pay-text"><span>Stripe</span><span>PayPal</span></div><p style="font-size:.88rem">Paiement sécurisé. Vos fichiers arrivent tout de suite après la commande.</p></div>
+</div>
+<div class="bot"><span>© Les P’tits Apprentis · Mentions légales · CGV · Confidentialité (pages à venir)</span><span class="tetu">Proposition de maquette, Tetu Industries</span></div>
+</div></footer>
+<script src="script.js"></script>
+</body></html>

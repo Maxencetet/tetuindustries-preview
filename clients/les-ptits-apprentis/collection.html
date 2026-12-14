@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La boutique — Les P’tits Apprentis</title>
+<meta name="description" content="Tous les ateliers à imprimer, à filtrer par âge, thème et usage.">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="announce">Téléchargement <b>immédiat</b> après paiement · Fichiers tatoués à votre nom · Paiement Stripe ou PayPal</div>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Les P'tits Apprentis, accueil"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="13" fill="#1D2A4A"/><text x="23" y="34" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="32" fill="#FBF6EC">P</text><circle cx="35" cy="12" r="4.5" fill="#F2C14E"/><rect x="10" y="39" width="26" height="2.4" rx="1.2" fill="#6FB297"/></svg><span><b>Les P’tits Apprentis</b><small>Ateliers à imprimer</small></span></a>
+<nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="collection.html" aria-current="page">La boutique</a><a href="collection.html?usage=classe">En classe</a><a href="a-propos.html">À propos</a></nav>
+<div class="hdr-actions">
+<a class="icon-btn" href="panier.html" data-open-cart aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" data-n="1">1</span></a>
+<button class="icon-btn burger" data-open-menu aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div></header>
+<nav class="mnav" aria-label="Menu mobile"><button class="icon-btn x" data-close aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><a href="index.html">Accueil</a><a href="collection.html">La boutique</a><a href="collection.html?usage=classe">En classe</a><a href="a-propos.html">À propos</a><a href="panier.html">Mon panier</a></nav>
+<div class="drawer-bg"></div>
+<aside class="cdrawer" id="cdrawer" aria-label="Panier"><header><h2>Votre panier</h2><button class="icon-btn" data-close aria-label="Fermer le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="cd-body" id="cd-body"></div>
+<div class="cd-foot"><div class="cd-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg><span>Lien de téléchargement immédiat après paiement</span></div><div class="srow tot" style="border:0;margin:0;padding-top:10px"><span>Total</span><b data-total style="font-family:var(--serif);font-size:1.6rem">0 €</b></div><a class="btn btn-primary btn-block" href="panier.html">Voir le panier et payer</a></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg width='20' height='20' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></div>
+<main id="main">
+
+<section class="phead"><div class="wrap"><nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span>/</span><span>La boutique</span></nav><h1>Tous les ateliers</h1><p class="lead">Filtrez par âge, par thème, ou selon l’usage : à la maison ou en classe.</p></div></section>
+<div class="wrap coll">
+<aside class="filters" id="filters" aria-label="Filtres">
+<div class="drawer-head"><h2>Filtres</h2><button class="icon-btn" data-close aria-label="Fermer les filtres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="fgroup"><h4>Âge</h4><label class="opt"><input type="checkbox" name="age" value="3-4"><span class="box"></span><i style="background:#F2C14E"></i>3-4 ans</label><label class="opt"><input type="checkbox" name="age" value="5-6"><span class="box"></span><i style="background:#6FB297"></i>5-6 ans</label><label class="opt"><input type="checkbox" name="age" value="7-8"><span class="box"></span><i style="background:#7FAEE0"></i>7-8 ans</label><label class="opt"><input type="checkbox" name="age" value="9-10"><span class="box"></span><i style="background:#EE8A6B"></i>9-10 ans</label></div>
+<div class="fgroup"><h4>Thème</h4><label class="opt"><input type="checkbox" name="th" value="graphisme"><span class="box"></span>Graphisme</label><label class="opt"><input type="checkbox" name="th" value="lecture"><span class="box"></span>Lecture</label><label class="opt"><input type="checkbox" name="th" value="maths"><span class="box"></span>Maths</label><label class="opt"><input type="checkbox" name="th" value="logique"><span class="box"></span>Logique</label><label class="opt"><input type="checkbox" name="th" value="sciences"><span class="box"></span>Sciences</label></div>
+<div class="fgroup"><h4>Usage</h4><label class="opt"><input type="checkbox" name="use" value="maison"><span class="box"></span>À la maison</label><label class="opt"><input type="checkbox" name="use" value="classe"><span class="box"></span>En classe</label></div>
+<div class="drawer-foot"><button class="btn btn-primary btn-block" data-close>Voir les <span data-count-res>10 ateliers</span></button><p style="text-align:center;margin-top:10px"><button class="rm" data-reset>Tout effacer</button></p></div>
+</aside>
+<div>
+<div class="toolbar"><span class="count" data-count-res>10 ateliers</span>
+<div class="tools"><button class="btn-filter" data-open-filters><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Filtrer</button>
+<label class="sr" for="sort">Trier par</label><select id="sort"><option value="pop">Trier : sélection</option><option value="age">Âge croissant</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div></div>
+<div class="active-chips" id="chips"></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+<div class="rv" style="margin-top:70px;background:var(--miel-s);border-radius:var(--r);padding:36px 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><div><h3 style="font-size:1.6rem">Vous hésitez ?</h3><p style="color:var(--ink2)">Le pack découverte réunit quatre mini-ateliers, un par tranche d’âge.</p></div><a class="btn btn-primary" href="produit.html?id=pack-decouverte">Voir le pack · 14,90 €</a></div>
+</div></div>
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="index.html"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="13" fill="#1D2A4A"/><text x="23" y="34" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="32" fill="#FBF6EC">P</text><circle cx="35" cy="12" r="4.5" fill="#F2C14E"/><rect x="10" y="39" width="26" height="2.4" rx="1.2" fill="#6FB297"/></svg><span><b>Les P’tits Apprentis</b><small>Ateliers à imprimer</small></span></a><p>Des ateliers ludiques et pédagogiques à télécharger et imprimer, pour la maison et pour la classe.</p></div>
+<div><h4>Boutique</h4><ul><li><a href="collection.html?age=3-4">3-4 ans</a></li><li><a href="collection.html?age=5-6">5-6 ans</a></li><li><a href="collection.html?age=7-8">7-8 ans</a></li><li><a href="collection.html?age=9-10">9-10 ans</a></li></ul></div>
+<div><h4>Aide</h4><ul><li><a href="index.html#comment">Comment ça marche</a></li><li><a href="index.html#faq">Questions fréquentes</a></li><li><a href="panier.html">Mon panier</a></li><li><a href="a-propos.html">À propos</a></li></ul></div>
+<div><h4>Paiement</h4><div class="pay-text"><span>Stripe</span><span>PayPal</span></div><p style="font-size:.88rem">Paiement sécurisé. Vos fichiers arrivent tout de suite après la commande.</p></div>
+</div>
+<div class="bot"><span>© Les P’tits Apprentis · Mentions légales · CGV · Confidentialité (pages à venir)</span><span class="tetu">Proposition de maquette, Tetu Industries</span></div>
+</div></footer>
+<script src="script.js"></script>
+</body></html>
